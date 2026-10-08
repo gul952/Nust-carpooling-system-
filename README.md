@@ -1,0 +1,28 @@
+# NUST Carpool
+
+A NUST-exclusive, ID-verified carpool **matching** platform. Students offer rides, find rides, or do both, for regular commutes and one-time events. Matches stay anonymous until both sides accept.
+
+See [`docs/SPEC.md`](docs/SPEC.md) for the full rules, [`PROGRESS.md`](PROGRESS.md) for build status, and [`DECISIONS.md`](DECISIONS.md) for why things are the way they are.
+
+## Stack (all free, no card)
+
+Next.js · TypeScript · Tailwind · Postgres (Neon) + Prisma · Leaflet + OpenStreetMap · Tesseract.js · Vitest · Vercel Hobby · Gmail SMTP
+
+## Getting started
+
+```bash
+npm install
+cp .env.example .env.local   # fill in later parts as needed
+npm run dev                  # http://localhost:3000
+```
+
+## Scripts
+
+| Command             | What it does                    |
+| ------------------- | ------------------------------- |
+| `npm run dev`       | Start the dev server            |
+| `npm test`          | Run unit tests                  |
+| `npm run typecheck` | TypeScript check                |
+| `npm run lint`      | ESLint                          |
+| `npm run format`    | Prettier                        |
+| `npm run check`     | Typecheck + lint + test + build |
