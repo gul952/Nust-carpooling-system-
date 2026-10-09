@@ -1,0 +1,23 @@
+name: Data · OSM lookup
+# Research helper: queries OpenStreetMap (Overpass) from GitHub's network and publishes
+# the table to the ci-logs branch. Data (c) OpenStreetMap contributors (ODbL).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query Overpass
+        run: |
+          set -o pipefail
+          python3 scripts/osm-lookup.py 2>&1 | tee run.log
+      - name: Publish log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-log.py "osm-lookup-${{ github.run_number }}" run.log
