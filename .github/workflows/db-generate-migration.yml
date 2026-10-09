@@ -48,14 +48,16 @@ jobs:
             else
               FROM="--from-migrations prisma/migrations"
             fi
-            mkdir -p "$DIR"
-            npx prisma migrate diff $FROM --to-schema prisma/schema.prisma --script --output "$DIR/migration.sql"
+            npx prisma migrate diff $FROM --to-schema prisma/schema.prisma --script --output /tmp/migration.sql
             echo "provider = \"postgresql\"" > prisma/migrations/migration_lock.toml
-            echo "--- generated $DIR/migration.sql ---"
-            wc -l "$DIR/migration.sql"
-            if grep -q "empty migration" "$DIR/migration.sql" || [ ! -s "$DIR/migration.sql" ]; then
-              echo "No schema changes; removing empty migration."
-              rm -rf "$DIR"
+            echo "--- generated SQL ---"
+            wc -l /tmp/migration.sql
+            if grep -q "empty migration" /tmp/migration.sql || [ ! -s /tmp/migration.sql ]; then
+              echo "No schema changes; nothing to commit."
+            else
+              mkdir -p "$DIR"
+              mv /tmp/migration.sql "$DIR/migration.sql"
+              echo "wrote $DIR/migration.sql"
             fi
           } 2>&1 | tee run.log
       - name: Commit migration
