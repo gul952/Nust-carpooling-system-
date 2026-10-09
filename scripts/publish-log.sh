@@ -2,6 +2,7 @@
 # Publish a scrubbed workflow log to the private `ci-logs` branch so it can be
 # read without downloading raw Actions logs. Usage: publish-log.sh <name> <file>
 set -euo pipefail
+trap 'echo "::error title=publish-log failed::line $LINENO: $BASH_COMMAND"' ERR
 NAME="$1"; FILE="$2"
 [ -f "$FILE" ] || { echo "no log file, skipping"; exit 0; }
 
