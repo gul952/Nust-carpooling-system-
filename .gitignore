@@ -42,3 +42,6 @@ next-env.d.ts
 
 # allow the committed template
 !.env.example
+
+# generated Prisma client (created by postinstall)
+/src/generated
