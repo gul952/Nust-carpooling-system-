@@ -1,0 +1,43 @@
+name: DB · Deploy (migrate + seed)
+# Applies committed migrations to the Neon database, optionally seeds reference
+# data, then checks the live schema matches prisma/schema.prisma (drift check).
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "Seed reference data (idempotent)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apply migrations
+        run: |
+          set -o pipefail
+          npx prisma migrate deploy 2>&1 | tee -a run.log
+      - name: Seed reference data
+        if: ${{ inputs.seed }}
+        run: |
+          set -o pipefail
+          npx tsx prisma/seed.ts 2>&1 | tee -a run.log
+      - name: Drift check (live DB vs schema.prisma)
+        run: |
+          set -o pipefail
+          npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code 2>&1 | tee -a run.log
+      - name: Publish log
+        if: always()
+        run: scripts/publish-log.sh "deploy-${{ github.run_number }}" run.log
