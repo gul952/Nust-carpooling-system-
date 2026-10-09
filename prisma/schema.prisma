@@ -94,6 +94,8 @@ enum PlaceKind {
   SECTOR
   NUST_GATE
   NUST_DEPARTMENT
+  /// Library, HQ, cafeterias, sports complex, metro station, etc.
+  NUST_LANDMARK
 }
 
 enum LocationRole {
@@ -105,6 +107,7 @@ enum LocationKind {
   NUST_GENERAL
   NUST_GATE
   NUST_DEPARTMENT
+  NUST_LANDMARK
   SECTOR
   MAP_POINT
   CUSTOM
@@ -139,9 +142,11 @@ model Place {
   code      String         @unique
   kind      PlaceKind
   name      String
-  /// Approximate centre. Seed values are estimates and can be corrected.
+  /// Centre point. verified = true when the coordinate comes from OpenStreetMap data;
+  /// false for estimates that still need checking.
   lat       Float
   lng       Float
+  verified  Boolean        @default(false)
   locations TripLocation[]
 
   @@index([kind])
