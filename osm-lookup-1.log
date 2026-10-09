@@ -1,0 +1,508 @@
+=== CAMPUS (named features in bbox 33.625,72.970,33.665,73.010 ) ===
+  endpoint failed: https://overpass-api.de/api/interpreter: HTTP Error 504: Gateway Timeout
+  endpoint failed: https://overpass.kumi.systems/api/interpreter: HTTP Error 500: Internal Server Error
+  endpoint failed: https://overpass.private.coffee/api/interpreter: HTTP Error 500: Internal Server Error
+559 features
+ | n7913313555 | 33.64606 | 72.98064 | barrier=gate
+ | n2200269370 | 33.64614 | 72.98057 | barrier=gate
+205 | w1273471696 | 33.63611 | 72.98172 | building=yes
+206 | w1273471697 | 33.6362 | 72.98172 | building=yes
+207 | w1273471694 | 33.6362 | 72.98196 | building=yes
+208 | w1273471693 | 33.63609 | 72.98195 | building=yes
+209 | w1273471692 | 33.63603 | 72.98195 | building=yes
+21 | w1085050749 | 33.64858 | 72.97115 | building=house
+210 | w1273471691 | 33.63596 | 72.98195 | building=yes
+211 | w1273471690 | 33.63589 | 72.98195 | building=yes
+212 | w1273471689 | 33.6358 | 72.98195 | building=yes
+3 AK Brohi Rd | w453650168 | 33.65412 | 73.00946 | highway=tertiary
+3 AK Brohi Rd | w23049022 | 33.65442 | 73.01173 | highway=tertiary
+4 Season Foods | n6186163285 | 33.65003 | 72.97083 | amenity=restaurant
+7 | w1085050750 | 33.64855 | 72.96993 | building=house
+Admin Office | w387676863 | 33.64463 | 72.98482 | building=yes
+AFIE | w1435865703 | 33.63503 | 72.9832 | building=school
+AK Brohi Road | w9894057 | 33.66467 | 73.00069 | highway=tertiary
+AK Brohi Road | w23554383 | 33.66474 | 73.00083 | highway=tertiary
+Al Falah Car Wash | n9942287872 | 33.6554 | 72.97202 | amenity=car_wash
+Al-Barkat Business Centre | w967599587 | 33.65078 | 72.97158 | building=commercial
+Al-Rashid Associates | n8951612483 | 33.65059 | 72.97163 | office=estate_agent
+Allah Ho Restaurant | n4422265789 | 33.62563 | 72.97029 | amenity=restaurant
+Allied Bank Ltd - ATM Only | n3093742233 | 33.64539 | 72.97565 | amenity=bank
+Amna Hostel | n10153853634 | 33.644 | 72.99522 | tourism=hostel
+ARAMCO Fuel Station (company operated) | w1452456075 | 33.64412 | 72.97327 | amenity=fuel,operator=ARAMCO
+ASAB | w208827279 | 33.64636 | 72.98786 | amenity=university,building=school
+ASAB Animal House | w209841365 | 33.64805 | 72.98802 | tourism=zoo
+ASAB Greenhouse | w1213411464 | 33.64652 | 72.98744 | building=yes
+Attar 1 | w209090693 | 33.63988 | 72.98928 | tourism=hostel
+Attar Hostel Area | w209090692 | 33.64001 | 72.98926 | 
+Attar Hostels Road | w209093821 | 33.63992 | 72.98841 | highway=service
+Auto Repair Market | w1084937959 | 33.65521 | 72.97193 | amenity=marketplace
+Awais ul Rehman Khokhar | w1433971945 | 33.63043 | 72.98234 | highway=residential
+Awami Hotel & Restaurant | n4880262574 | 33.66299 | 72.99145 | amenity=restaurant
+Awami Resturant | n6186157085 | 33.65046 | 72.9709 | amenity=restaurant
+Ayesha Hostel | r16442296 | 33.64503 | 72.99447 | building=residential,tourism=hostel
+Azmat Niazi | w233419001 | 33.66133 | 72.97528 | building=yes
+Backyard | w1479498246 | 33.64483 | 72.98811 | 
+Bakeman | n6186157086 | 33.65034 | 72.9714 | shop=convenience
+Basket Ball Court | w209670695 | 33.6443 | 72.9924 | leisure=playground
+Basketball Court | w209856437 | 33.63929 | 72.98656 | leisure=playground
+Basketball Court | w735224164 | 33.64551 | 72.98965 | leisure=pitch
+Bhittai Mess 1 | w1149587770 | 33.64033 | 72.98851 | building=yes
+Bin Habib Super Store | n6186154785 | 33.65028 | 72.97146 | shop=convenience
+Bismillah Naan Centre | n6219189985 | 33.66452 | 72.99794 | shop=convenience
+Book Street Book Store | n9950185931 | 33.65034 | 72.97133 | shop=books
+Boys salon | w1213687805 | 33.63971 | 72.98788 | building=yes
+C1 BENCHES | w1480357635 | 33.64663 | 72.99057 | leisure=park
+C1 Canopy | w1479492092 | 33.64645 | 72.99092 | leisure=park
+C2 Parking | w260237334 | 33.64227 | 72.988 | amenity=parking
+C2 ROAD | n2198465014 | 33.643 | 72.98843 | 
+C3 Cafe | n13410243119 | 33.64186 | 72.99386 | amenity=cafe
+c4 | w670479588 | 33.63572 | 72.98906 | amenity=cafe
+Capital Hostel for Girls | w670478587 | 33.64162 | 72.98058 | 
+Capital House | w1253905399 | 33.63714 | 72.97466 | 
+Carwaan Tyres Decoration workshop | n9950203076 | 33.65611 | 72.97114 | shop=tyres
+CEMTECH | w1479492228 | 33.6461 | 72.99936 | building=industrial
+Central Ac Chiller | w209650973 | 33.64267 | 72.98951 | 
+Central Ac Chiller | w209670519 | 33.64485 | 72.99088 | building=yes
+Central Library Cafe | w670473305 | 33.64181 | 72.99176 | amenity=cafe,building=yes
+Central Library Parking | w670475711 | 33.64168 | 72.99254 | amenity=parking
+CIE Building | w260070652 | 33.64243 | 72.98327 | building=yes,office=educational_institution
+CIH - Capital International Hospital | w1152882077 | 33.64986 | 72.97664 | building=yes
+CIPS 2 | w1359811158 | 33.64541 | 72.98729 | building=yes
+CIPS construction | n2201295155 | 33.64589 | 72.98591 | 
+Coffee Lounge | n13155098601 | 33.64758 | 72.99084 | amenity=cafe
+collection pond | w652165544 | 33.64225 | 73.00318 | 
+Concordia 2 (C2) | w209650351 | 33.643 | 72.98812 | amenity=cafe,building=yes
+Concordia 2 Cafe | n2200204230 | 33.64302 | 72.98827 | amenity=cafe
+Concordia-1 | w208966900 | 33.6465 | 72.99024 | amenity=cafe,building=yes
+corn khoka | w1481032812 | 33.64214 | 72.98548 | building=retail
+D Type Foundation Apartments | w496319663 | 33.66506 | 73.00449 | building=apartments
+Dean parking | w868229244 | 33.64497 | 72.98789 | 
+District Courts Complex (New Katchehri) Islamabad | w1271273973 | 33.66521 | 73.00719 | amenity=courthouse,building=yes
+Dr. A.Q Khan School | w1085062481 | 33.65814 | 72.96964 | building=school
+Dreamland Hostel | n13124408601 | 33.64347 | 72.97718 | tourism=hostel
+DZR Center | w1519589328 | 33.66395 | 72.99481 | building=office
+Electrobes | n7500052685 | 33.6346 | 72.98461 | shop=electronics
+entrance | w1149587591 | 33.6402 | 72.98842 | highway=service
+Entrance Cafe | n6278647723 | 33.64871 | 72.99959 | amenity=cafe
+Epic Fish and Shinwari | n5669954421 | 33.64539 | 72.97846 | amenity=restaurant
+Exam center | w567649271 | 33.64174 | 72.98368 | building=yes
+Exam center | n5463538298 | 33.64208 | 72.98372 | 
+f block | w1164031679 | 33.63513 | 72.9828 | highway=residential
+F Block, Paris City | w1279575386 | 33.63523 | 72.98136 | 
+F G Model School | w496319661 | 33.66412 | 72.99857 | amenity=school,operator=Federal Government
+Faculty Lounge | n2192126529 | 33.6454 | 72.9885 | amenity=cafe
+Faqir Aipee Road | w28485677 | 33.65496 | 73.0112 | highway=secondary
+Faqir Aipee Road | w11704411 | 33.658 | 73.00916 | highway=secondary
+Fatima Hostels Area | w209835585 | 33.64527 | 72.99413 | tourism=hostel
+Fatima I | w1213729204 | 33.6428 | 72.98584 | building=yes
+Fatima II | r16449233 | 33.6429 | 72.98643 | building=yes,tourism=hostel
+Fatima III | w1035938240 | 33.64326 | 72.98565 | building=apartments
+Federal Courts Complex | w496319666 | 33.6598 | 72.99682 | amenity=courthouse,building=yes
+Federal Insurance Ombudsman Regional Office | n13274059601 | 33.65988 | 72.99681 | amenity=courthouse
+Federal Insurance Ombudsman Regional Office Islamabad | n13275345001 | 33.6599 | 72.99682 | amenity=courthouse
+FGEHA Society Office | w967623124 | 33.6502 | 72.97082 | building=yes,office=Society_Office
+Filetered Water Point | w1479507183 | 33.6393 | 72.98558 | 
+Football Ground | w1034403732 | 33.64529 | 72.99028 | leisure=pitch
+Football Ground | w1237803016 | 33.64541 | 72.99 | leisure=pitch,operator=NUST
+Football Grounds | w1034445883 | 33.64446 | 72.98394 | leisure=pitch,operator=Basmah
+Football Grounds | w1038351309 | 33.6445 | 72.98363 | leisure=pitch,operator=Basmah
+Football Grounds | w1038351310 | 33.64453 | 72.98333 | leisure=pitch,operator=Basmah
+footpath | w209655563 | 33.64321 | 72.98712 | highway=footway
+footpath | w941556497 | 33.64326 | 72.98758 | highway=footway
+Footpath | w1364449584 | 33.64501 | 72.98851 | 
+G-11 | w533322743 | 33.66884 | 72.99829 | 
+G-12 West nust station | n10825687204 | 33.64991 | 72.98258 | highway=bus_stop,ref=5
+G-12 west nust station | n9182623597 | 33.65002 | 72.98249 | highway=bus_stop,ref=5
+G13 Link Road | w27728423 | 33.66062 | 72.9723 | highway=residential
+Galaxy Boys Hostsel | n13656605201 | 33.64189 | 72.97957 | tourism=hostel
+Gannay Ka Juice | w1479505164 | 33.64587 | 72.98961 | amenity=cafe,building=yes
+Gate 1 | w1085692691 | 33.64898 | 72.99904 | building=yes,office=security
+Gate 10 | w1085692690 | 33.64878 | 72.99919 | building=yes,office=security
+Gate 16 NUST | n13130495601 | 33.64296 | 72.98886 | amenity=university
+Gate-01 | n9948211672 | 33.64899 | 72.99898 | 
+Gehleez Marquee | w1271382357 | 33.63741 | 72.98251 | building=yes
+Ghazali 1 | w209090803 | 33.64013 | 72.98792 | tourism=hostel
+Ghazali 2 | w209091616 | 33.6406 | 72.98756 | tourism=hostel
+Ghazali Hostel Area | w209091615 | 33.64041 | 72.9877 | 
+ghulam hussain flat | n8544485961 | 33.64339 | 72.97704 | 
+Golra Mor | n248789061 | 33.62505 | 72.97016 | highway=crossing
+Golra Road | w23056048 | 33.62347 | 72.97031 | highway=secondary
+Golra Road | w978737018 | 33.62532 | 72.96995 | highway=secondary
+Golra Road | w8573337 | 33.63325 | 72.96735 | highway=secondary
+Grass | w1479498245 | 33.64512 | 72.988 | 
+Green Area Masjid Route | w1479505182 | 33.64477 | 72.98635 | leisure=park
+Greenery | w1479495220 | 33.6492 | 72.98986 | 
+gulshan plaza | n5216159221 | 33.62555 | 72.97033 | shop=supermarket
+Gym and Badminton Court | w1159186155 | 33.64147 | 72.99452 | 
+Hagler Bailly Pakistan (EMA Laboratory) | n6521262008 | 33.65042 | 72.9715 | 
+Hajveri Hostel | r16448908 | 33.63919 | 72.986 | building=yes,tourism=hostel
+Hamza Street | w1159109380 | 33.63569 | 72.98443 | highway=residential
+HBL Cricket Ground | w923253334 | 33.64355 | 72.98277 | leisure=pitch
+HBL nets | w1257368930 | 33.64348 | 72.98384 | leisure=pitch
+HBL nets | w1364458412 | 33.6435 | 72.98388 | leisure=pitch
+home | n7193296985 | 33.62525 | 72.9747 | tourism=hostel
+Hostel | n11271491210 | 33.64104 | 72.98045 | 
+Hot N Spicy | n6186153592 | 33.65024 | 72.97114 | amenity=restaurant
+House 513 , Street 9 Zia Ur Rehman | n8379608917 | 33.66219 | 72.99731 | tourism=motel
+I-12 | w1408824388 | 33.6277 | 73.00176 | operator=CDA
+I-12 (PHA Flats) | n6680896289 | 33.62696 | 73.00474 | tourism=apartment
+I-12 (PHA Flats) | n6640272185 | 33.62738 | 73.00468 | tourism=apartment
+IAEC | w208969441 | 33.64409 | 72.98778 | building=university
+IAEC & RIMMS Car Parking | w209666241 | 33.6441 | 72.98724 | amenity=parking
+ib academy | n5083536021 | 33.6497 | 73.00816 | office=company
+IESE (Institute of Environmental Sciences and Engineering) | r16441515 | 33.6479 | 72.98972 | building=university
+IESE COURT | w1481148852 | 33.648 | 72.9893 | leisure=pitch
+IESE Parking | n13514244369 | 33.64772 | 72.98903 | amenity=parking
+IGIS | w1253900709 | 33.64499 | 72.98827 | building=yes,office=educational_institution
+IGIS Ground | r9325709 | 33.64465 | 72.98955 | 
+IGIS lawn ll | w209849377 | 33.64467 | 72.98849 | leisure=park
+IGIS Parking | w209846155 | 33.64511 | 72.98874 | amenity=parking
+IGIS road | w1364449583 | 33.64489 | 72.98884 | 
+IGIS Road | w208960115 | 33.64586 | 72.98773 | highway=service
+IGIS Road | w848044705 | 33.64626 | 72.98962 | highway=service
+IGIS Shed | w735197801 | 33.64519 | 72.98862 | amenity=shelter,building=shed
+Imam Tirmizi Mosque | w558044277 | 33.66291 | 73.00269 | amenity=place_of_worship,building=yes
+Indus Loop | w273360485 | 33.64428 | 72.98964 | highway=unclassified
+Indus Loop | w260876121 | 33.64549 | 72.98562 | highway=unclassified
+Indus Loop round about | w670473222 | 33.64549 | 72.98562 | 
+Innovation Drive | w208968723 | 33.64317 | 72.98382 | highway=unclassified
+Iqbal Mess | w1359821158 | 33.64066 | 72.9862 | building=yes
+Iqbal Square | n8570579979 | 33.64545 | 72.98556 | 
+Iqra Apartments | w209838290 | 33.64684 | 72.99358 | 
+Islamabad Graveyard II | w436946349 | 33.6604 | 73.01137 | amenity=grave_yard
+Islamabad Model School and College for Girls G-11/1 | w1308562366 | 33.66326 | 72.99382 | building=college
+Islamabad Model School and College for Girls G-11/1 | w260129292 | 33.66349 | 72.99387 | amenity=college,operator=Federal Government
+Isra Apartments | n5348544222 | 33.64218 | 73.00041 | tourism=apartment
+Isra Appartment Parking | w1036457769 | 33.6429 | 72.9997 | amenity=parking
+Isra Appartments | w241253508 | 33.64295 | 72.99897 | building=yes
+Jamia Masjid | w1085692716 | 33.65991 | 73.00974 | amenity=place_of_worship,building=yes
+Jamia Masjid Abu Ayub Ansari | n6219190086 | 33.66166 | 72.99526 | amenity=place_of_worship
+Jango | n6278729085 | 33.6394 | 72.98802 | amenity=cafe
+Karim Bakhsh Street | w700231520 | 33.63566 | 72.98529 | highway=residential
+Karyana store | n13202409529 | 33.63549 | 72.98489 | shop=yes
+Khadija Hostel | w1152594118 | 33.64455 | 72.99484 | building=yes
+Khadija tul Kubra Masjid PHA Appartements G-11/4 Islamabad | w608328653 | 33.66515 | 73.0024 | amenity=place_of_worship,building=yes
+KK Residences | w1159109328 | 33.63903 | 72.98367 | building=yes
+Landmark III Tower | w1159109323 | 33.63882 | 72.9837 | building=yes
+Lawn Tennis Court | w1152739642 | 33.64403 | 72.98424 | leisure=pitch
+Liaquat | w209188521 | 33.63954 | 72.98883 | tourism=hostel
+Luqman Avenue | w209973769 | 33.64749 | 72.99649 | highway=unclassified
+Luqman Avenue | w260876143 | 33.64758 | 72.99642 | highway=unclassified
+Madina Paint & Hardware | n4880262569 | 33.66458 | 72.99026 | shop=hardware
+Maryam Mess | w1213453948 | 33.64387 | 72.99471 | building=yes
+Maryam Mess | n13410174703 | 33.64388 | 72.9947 | amenity=fast_food
+Masjid | w1153465311 | 33.64237 | 72.99576 | building=mosque
+Masjid e quba | w1436390204 | 33.63625 | 72.98097 | amenity=place_of_worship,building=yes
+Masjid-e-Rehmat | w208960114 | 33.64405 | 72.98599 | building=mosque
+Medical School | n10702572913 | 33.64858 | 72.99486 | 
+Meharabadi Hardware Market | w1085062487 | 33.65186 | 72.97427 | 
+Najeeb Pharmacy | n9925726786 | 33.65048 | 72.97183 | amenity=pharmacy
+Najeeb Superstore | n9941141107 | 33.65053 | 72.97181 | shop=supermarket
+Naseerabad Road | w231200607 | 33.62165 | 72.97888 | highway=residential
+Nasir Auto Repair | n9941191125 | 33.65525 | 72.97203 | shop=car_repair,operator=Nasir
+National University Of Technology (NUTECH) | w436944674 | 33.62842 | 73.01089 | amenity=university
+NBS | w209851845 | 33.64446 | 72.99057 | amenity=parking
+NBS Ground | w209845731 | 33.64542 | 72.99002 | leisure=playground
+NBS Ground | n13514244371 | 33.64564 | 72.98993 | amenity=school
+NBS Lawn | w209832968 | 33.64486 | 72.99191 | leisure=park
+NBS Parking | n13514244372 | 33.6451 | 72.99117 | amenity=parking
+New Igis Parking | w209846720 | 33.64521 | 72.98808 | amenity=parking,operator=Igis
+NICE | w1237804937 | 33.64019 | 72.98543 | 
+NICE | w209189592 | 33.6407 | 72.98524 | amenity=university,building=school
+NICE Ground | w1035967214 | 33.64132 | 72.98569 | leisure=pitch
+NICE parking Area | w209190555 | 33.64119 | 72.98483 | amenity=parking
+NIT | r16448910 | 33.64048 | 72.98467 | amenity=university,building=school
+NIT Lawn | w209190033 | 33.64041 | 72.98464 | 
+Noor Lodge | n9892483611 | 33.64959 | 72.97682 | tourism=hotel
+NPA | n6338029385 | 33.64976 | 73.00156 | amenity=police
+NSTP Cafe | w1056121375 | 33.64646 | 72.99693 | amenity=cafe,building=yes
+NSTP Parking | n13512491586 | 33.64591 | 72.99696 | amenity=parking
+NUST Auditorium | w209836876 | 33.64328 | 72.99324 | building=university
+NUST Business School | r16441514 | 33.6441 | 72.99134 | building=university
+NUST Central Library | w1056118368 | 33.64204 | 72.99251 | amenity=library,building=yes
+NUST Convocation Ground | w1152594082 | 33.64285 | 72.99228 | 
+NUST Creative Learning School | w1152601619 | 33.64502 | 73.00206 | building=school
+NUST Football Ground | w1210145531 | 33.64512 | 72.9837 | leisure=pitch
+NUST Gate | n13155069301 | 33.64255 | 72.98257 | amenity=university
+NUST Gate 10 | n9182614325 | 33.64643 | 73.00155 | barrier=gate
+NUST Gate 15 | n13142988701 | 33.64209 | 72.98571 | amenity=university
+NUST Gate 4 | n13155069201 | 33.64107 | 72.98367 | amenity=university
+NUST Gate no. 2, H-12, Islamabad | n13124408501 | 33.6461 | 72.98058 | amenity=university
+NUST Grid Station | w1148401430 | 33.6485 | 72.9912 | 
+NUST Ibrahim Mess | w208959445 | 33.64532 | 72.98839 | building=yes
+Nust Lake | w209858451 | 33.63999 | 72.99 | 
+Nust Law School | w1473385368 | 33.6437 | 72.99249 | building=university
+Nust Link Road | w1213450042 | 33.63616 | 72.99395 | highway=unclassified
+NUST Link Road | w260065508 | 33.64949 | 72.99995 | highway=secondary
+NUST Link Road | w260070650 | 33.64957 | 73.00008 | highway=secondary
+NUST Main Office | w209141896 | 33.64255 | 72.99307 | building=university
+Nust Medical Center | w209859224 | 33.64412 | 72.99787 | amenity=hospital
+NUST Metro Bus Area | w1375600682 | 33.65552 | 72.99312 | amenity=bus_station,building=bus_station
+NUST Metro Bus Station | n9182623575 | 33.65535 | 72.99298 | highway=bus_stop,ref=4,operator=Capital Mass Transit Authority
+NUST Metro Bus Station | n9182623600 | 33.65549 | 72.99285 | highway=bus_stop,ref=4,operator=Capital Mass Transit Authority
+NUST Metro Bus Station | r18956209 | 33.65604 | 72.99407 | 
+NUST Metro Bus Station North | n12736736612 | 33.65688 | 72.99285 | highway=bus_stop
+NUST Metro Bus Station South | n12736736613 | 33.65602 | 72.99462 | highway=bus_stop
+NUST Old Gym | w209832837 | 33.64492 | 72.99321 | building=yes,leisure=fitness_centre
+NUST Reception | w209868342 | 33.64878 | 72.9996 | 
+NUST Saddle Club | w670480052 | 33.63735 | 72.9925 | leisure=horse_riding
+Nust School of Health Sciences | w1150520234 | 33.64822 | 72.99494 | building=school
+NUST Science and Technology Park | w1364609715 | 33.64622 | 72.99644 | 
+NUST Security CheckPost | n10702474633 | 33.64597 | 72.98013 | 
+NUST Trail | n13512491585 | 33.64794 | 72.99674 | leisure=park
+NUST VILLAS | n2200224153 | 33.64167 | 72.99766 | building=house
+Nust villas | w241253507 | 33.64277 | 72.99804 | building=yes
+NUST volley ball | w670471045 | 33.64573 | 72.9898 | leisure=pitch
+p1 | w652165539 | 33.64184 | 73.0037 | 
+p2 | w652165540 | 33.64189 | 73.00376 | 
+p3 | w652165541 | 33.64193 | 73.00382 | 
+p4 | w652165542 | 33.64197 | 73.00389 | 
+p6 | w652165537 | 33.64203 | 73.00373 | 
+P7 | w656070626 | 33.64199 | 73.00368 | 
+P8 | w656070627 | 33.64195 | 73.0036 | 
+Pakistan Restaurant | n4728058990 | 33.62551 | 72.97048 | amenity=restaurant
+parking area | w1237807072 | 33.63701 | 72.99065 | 
+Peer Mehr Ali Shah Masjid | w1435865700 | 33.63569 | 72.98489 | amenity=place_of_worship,building=yes
+PHA Apartments  "D" Type Flats,  (Sector I-12 Project) | n6621790686 | 33.62736 | 73.00471 | tourism=apartment
+PHA Apartments (I-12) N-BLOCK | n8559730418 | 33.62748 | 73.00508 | tourism=apartment
+PHA Appartments Children's Playground | w608321008 | 33.66482 | 73.00263 | leisure=park,tourism=attraction
+PHA Appartments Children's Playground | w608321005 | 33.66509 | 73.00284 | leisure=park,tourism=attraction
+PHA C-Type Apartments | w496319662 | 33.66477 | 73.00216 | building=apartments
+PHA Flats | w1408824387 | 33.6271 | 73.00492 | 
+PHA Flats C-Type | n13382677238 | 33.66071 | 72.99427 | 
+PHA Flats C-Type | n13807525301 | 33.66459 | 73.00127 | tourism=apartment
+PHA Flats C-Type Apartments | n5763598364 | 33.66459 | 73.00127 | 
+PHA Flats Internal Collony Road | w608324278 | 33.66482 | 73.00326 | highway=residential
+Plantation Site 804 | w1561054933 | 33.65007 | 72.9804 | 
+Police Foundation Metro Station | n9182623554 | 33.66336 | 73.00825 | highway=bus_stop,ref=3,operator=Capital Mass Transit Authority
+Police Foundation Metro Station | n10825690520 | 33.66348 | 73.00818 | highway=bus_stop,ref=3,operator=Capital Mass Transit Authority
+Post Office Mosque | n4430279289 | 33.62744 | 72.97092 | amenity=place_of_worship,building=mosque
+Prayer Area | w1085082352 | 33.64513 | 72.97598 | amenity=place_of_worship,building=yes
+Public Park | w23557506 | 33.6637 | 72.99909 | leisure=playground
+Punjab Market | w1085913990 | 33.65038 | 72.97127 | 
+QIH | w1211695230 | 33.6247 | 72.97285 | highway=service
+Quaid-e-Azam International Hospital | w235084098 | 33.62508 | 72.97303 | amenity=hospital
+Rahmat Sidewalk | w1256471914 | 33.64025 | 72.98625 | highway=footway
+Rahmat to Zakarya | w1256471915 | 33.63994 | 72.98625 | highway=footway
+Rayyan boys hostel | n6153567185 | 33.64096 | 72.98058 | tourism=hostel
+Razi 1 | r16449234 | 33.6396 | 72.98689 | tourism=hostel
+Razi Hostel Area | w209855481 | 33.63992 | 72.98665 | 
+Razi Play Ground | w1256473184 | 33.63954 | 72.98637 | leisure=pitch
+Rector house | n13571780606 | 33.6431 | 72.99493 | leisure=park
+Rector House | n11242321135 | 33.64311 | 72.99554 | 
+Rehman Baba Express 48DN: Peshawar Cantt → Karachi Cantt | r19834928 | 29.4036 | 70.57691 | ref=48DN,operator=Pakistan Railways
+Rehmat | r16448907 | 33.64005 | 72.98657 | tourism=hostel
+RETRO | w670478873 | 33.63935 | 72.98812 | amenity=cafe,building=yes
+RIMMS | w209668231 | 33.64436 | 72.98705 | building=university
+Road Blocked | w240227593 | 33.66469 | 72.9904 | barrier=yes
+Rock Lizzard Park | w472326220 | 33.64818 | 72.97476 | leisure=park,operator=FGEHA
+Royal Biryani House | n6186153590 | 33.65088 | 72.97154 | amenity=restaurant
+Rumi Foot Path | w1213442951 | 33.64548 | 72.99197 | highway=footway
+Rumi Hostel | n2505816487 | 33.64558 | 72.99201 | tourism=hostel
+Rumi Hostel Area | w209832437 | 33.64553 | 72.99201 | tourism=hostel
+Rumi hostels | w208960605 | 33.64309 | 72.986 | tourism=hostel
+Rumi I | w209832802 | 33.64579 | 72.99185 | tourism=hostel
+Rumi II | w209832719 | 33.64559 | 72.99239 | building=yes,tourism=hostel
+S3H | w536942055 | 33.64436 | 72.993 | building=yes
+SADA | w738027653 | 33.64597 | 72.98881 | building=university
+SADA Parking Lot | w1359817911 | 33.64655 | 72.98907 | amenity=parking
+Sada Student Parking | n13514244370 | 33.64655 | 72.98907 | amenity=parking
+SADA walon ki jhoprian | w1479507994 | 33.64566 | 72.98908 | building=house
+Saif Road | w27728798 | 33.65317 | 72.97995 | highway=residential
+Saim Street | w1469648360 | 33.65927 | 72.9843 | highway=residential
+Salon | w1214392841 | 33.64135 | 72.99726 | building=yes
+Sapphire Heights 2 | w1159109329 | 33.63882 | 72.98282 | building=apartments
+Scholar Avenue | w209668232 | 33.64407 | 72.98875 | highway=service
+Scholar Avenue | w209668233 | 33.64434 | 72.9889 | highway=service
+School of Chemical and Materials Engineering | w1035942966 | 33.6491 | 72.99303 | building=yes
+School of Mechanical and Manufacturing Engineering | w530126713 | 33.63618 | 72.98939 | building=university,operator=NUST
+SCME Canteen | w208966637 | 33.64941 | 72.99352 | amenity=public_building,building=yes
+SCME Cricket Ground | w209858574 | 33.64806 | 72.99254 | leisure=playground
+SCME Faculty Parking | n13512491584 | 33.64852 | 72.99319 | amenity=parking
+SECCS | n13124880201 | 33.64286 | 72.99021 | amenity=school
+sedimentation pond | w652165543 | 33.64176 | 73.00377 | 
+Seecs Backyard | w1483591824 | 33.64254 | 72.99112 | 
+SEECS Car parking | w209651866 | 33.64316 | 72.98962 | amenity=parking
+SEECS Faculty Block | w209836754 | 33.64296 | 72.99073 | building=university
+SEECS PG Block | w661630147 | 33.64262 | 72.99056 | building=university
+SEECS UG Block | w661630148 | 33.6423 | 72.99033 | building=university
+Service Road East-H-11 | w364743105 | 33.66125 | 73.01209 | highway=secondary
+Service Road East-H-11 | w364742847 | 33.66241 | 73.00999 | highway=secondary
+Service Road South | w1010275137 | 33.65064 | 72.98084 | highway=secondary
+Service Road South G11 | w539481330 | 33.65759 | 72.99481 | highway=secondary
+Service Road South G11 | w1375600687 | 33.65767 | 72.99506 | highway=secondary
+Service Road South G11 | w1375600688 | 33.65808 | 72.99499 | highway=secondary
+Service Road South G11 | w844314744 | 33.65849 | 72.99592 | highway=secondary
+Service Road South G11 | w453648575 | 33.66268 | 73.00367 | highway=secondary
+Service Road South G11 | w721102903 | 33.66306 | 73.00462 | highway=secondary
+shafi janjua road | n4728036392 | 33.62535 | 72.97478 | tourism=viewpoint
+Shandoor Boys Hostel | n7217872285 | 33.64992 | 72.97635 | tourism=hostel
+Shangrila Comforts | w1159109326 | 33.63817 | 72.98437 | building=yes
+Shawarma Ladz | n13512491583 | 33.64776 | 72.99067 | amenity=fast_food
+Short Cut | w209093819 | 33.64121 | 72.98935 | highway=footway
+SINES | w1056121374 | 33.64611 | 72.99787 | building=yes
+Sir Syed Mess | w1213729216 | 33.64125 | 72.98687 | 
+Skating Rink | w1152789400 | 33.64053 | 72.99568 | leisure=pitch
+Sky Girls Hostel (Sector B) | n13799992362 | 33.62989 | 72.97416 | tourism=hostel
+small_lawn | w1034444875 | 33.64551 | 72.98895 | 
+SMME | n6278729086 | 33.63632 | 72.98941 | 
+SMME workshop | w209972583 | 33.63612 | 72.9907 | amenity=university,building=school
+SNS ground | w1257369449 | 33.63661 | 72.99181 | leisure=pitch
+SNS NETS | w1479505177 | 33.63667 | 72.99085 | leisure=pitch
+SNS New Building | w1359812880 | 33.64862 | 72.99425 | leisure=pitch
+SNS Old Building | n13130545201 | 33.63684 | 72.99022 | amenity=school
+South Asian Sourcing Pvt Ltd | n8074834728 | 33.65078 | 72.97155 | office=company
+South Edge cafe | n2781836682 | 33.64175 | 72.99374 | amenity=cafe
+South Edge Café | w1256889785 | 33.64188 | 72.99394 | building=yes
+Sports Complex | w1148401429 | 33.64126 | 72.9956 | leisure=park
+Squash court | w1152605115 | 33.64095 | 72.9871 | building=yes
+St 3 | w822538585 | 33.65118 | 72.97539 | highway=residential
+Street 1 | w1159109394 | 33.6326 | 72.98256 | highway=residential
+Street 10 | w1159109388 | 33.63624 | 72.98093 | highway=residential
+Street 12 | w1273491451 | 33.63586 | 72.98057 | highway=residential
+Street 125 | w23033795 | 33.66407 | 73.00384 | highway=residential
+Street 13 | w1436201571 | 33.6353 | 72.98056 | highway=living_street
+Street 136 | w27728546 | 33.64782 | 72.97307 | highway=residential
+Street 137 | w27728651 | 33.64956 | 72.97105 | highway=residential
+Street 138 | w27728593 | 33.64957 | 72.97268 | highway=residential
+Street 139 | w27728534 | 33.64726 | 72.97059 | highway=residential
+Street 139 | w27728547 | 33.6483 | 72.97263 | highway=residential
+Street 139 | w468896134 | 33.64938 | 72.97471 | highway=residential
+Street 14 | w1159109389 | 33.63587 | 72.98014 | highway=residential
+Street 140 | w815872377 | 33.64785 | 72.97056 | highway=residential
+Street 141 | w27728544 | 33.64874 | 72.97231 | highway=residential
+Street 143 | w27728758 | 33.65093 | 72.97284 | highway=residential
+Street 144 | w27728596 | 33.65026 | 72.97288 | highway=residential
+Street 145 | w27728530 | 33.64903 | 72.97168 | highway=residential
+Street 146 | w27728526 | 33.64891 | 72.97024 | highway=residential
+Street 148 | w27728647 | 33.65009 | 72.96958 | highway=residential
+Street 148 | w23031237 | 33.66531 | 73.00305 | highway=residential
+Street 149 | w27728525 | 33.65063 | 72.97085 | highway=residential
+Street 15 | w1164031677 | 33.63537 | 72.98015 | highway=residential
+Street 150 | w27728650 | 33.65065 | 72.9697 | highway=residential
+Street 151 | w27728655 | 33.6514 | 72.96916 | highway=residential
+Street 152 | w27728641 | 33.65232 | 72.96958 | highway=residential
+Street 153 | w27728684 | 33.65183 | 72.97009 | highway=residential
+Street 154 | w27728609 | 33.65234 | 72.97054 | highway=residential
+Street 154 | w23031398 | 33.66448 | 72.99834 | highway=residential
+Street 155 | w27728613 | 33.6526 | 72.97104 | highway=residential
+Street 155 | w23031385 | 33.66424 | 73.0001 | highway=residential
+Street 156 | w27728616 | 33.65211 | 72.97102 | highway=residential
+Street 156 | w23031413 | 33.66431 | 72.99887 | highway=residential
+Street 156 | w23031507 | 33.66498 | 72.99837 | highway=residential
+Street 157 | w23031391 | 33.66297 | 72.9989 | highway=residential
+Street 157 | w23033827 | 33.66381 | 72.99831 | highway=residential
+Street 157 | w23031504 | 33.66478 | 72.99758 | highway=residential
+Street 158 | w27728617 | 33.65269 | 72.97169 | highway=residential
+Street 158 | w23031444 | 33.66296 | 72.99762 | highway=residential
+Street 158 | w23037848 | 33.66429 | 72.99663 | highway=residential
+Street 159 | w23031448 | 33.66277 | 72.99841 | highway=residential
+Street 159 | w23033858 | 33.66341 | 72.99965 | highway=residential
+Street 16 | w1159109390 | 33.63586 | 72.97974 | highway=residential
+Street 160 | w27728411 | 33.65418 | 72.96989 | highway=residential
+Street 160 | w23031387 | 33.66349 | 72.99895 | highway=residential
+Street 161 | w27728410 | 33.65517 | 72.97003 | highway=residential
+Street 161 | w23031414 | 33.66338 | 72.99796 | highway=residential
+Street 161 | w23033829 | 33.66403 | 72.9992 | highway=residential
+Street 162 | w23031453 | 33.66452 | 72.9993 | highway=residential
+Street 163 | w23031450 | 33.66369 | 72.99774 | highway=residential
+Street 165 | w27728299 | 33.65582 | 72.96958 | highway=residential
+Street 165 | w23033818 | 33.66442 | 72.99719 | highway=residential
+Street 166 | w23031508 | 33.66473 | 72.99696 | highway=residential
+Street 166 | w23037850 | 33.66537 | 72.9982 | highway=residential
+Street 167 | w23031469 | 33.66547 | 72.99759 | highway=residential
+Street 172 | w23031519 | 33.66514 | 72.99629 | highway=residential
+Street 52 | w701407524 | 33.6407 | 73.01015 | highway=residential
+Street 687 | w27728656 | 33.65342 | 72.96998 | highway=tertiary
+Street 687 | w27728415 | 33.65357 | 72.96999 | highway=tertiary
+Street 689 | w822463108 | 33.65767 | 72.96897 | highway=secondary
+Street 689 | w822463102 | 33.65777 | 72.96905 | highway=secondary
+Street 786 | w27728442 | 33.64866 | 72.96895 | highway=tertiary
+Street 786 | w27728531 | 33.64872 | 72.96908 | highway=tertiary
+Street 787 | w822463105 | 33.65123 | 72.97385 | highway=secondary
+Street 787 | w822463106 | 33.65129 | 72.97396 | highway=secondary
+Street 8 | w700231518 | 33.63588 | 72.98136 | highway=residential
+Street 9 | w1164031675 | 33.63506 | 72.98134 | highway=residential
+street road | w920178238 | 33.64336 | 72.9762 | highway=residential
+Supex Wheel Alignment | n9950203077 | 33.65505 | 72.97199 | shop=car_repair
+Swimming Pool | w1152789399 | 33.64192 | 72.99478 | building=yes
+Swimming Pool Area | w1159186156 | 33.64117 | 72.99399 | building=yes
+T&T Colony | w230936758 | 33.62592 | 72.97186 | highway=residential
+T&T Colony | w230936755 | 33.62615 | 72.97274 | 
+T&T Colony | w230936762 | 33.62629 | 72.97259 | 
+Taj Ali's House (New) | n11827023369 | 33.66422 | 72.98764 | tourism=apartment
+Tufan Plaza | w1435844791 | 33.63612 | 72.98462 | building=house
+USPCAS-E | w1035898772 | 33.64225 | 72.98441 | building=yes
+Vise Comm | n8951637863 | 33.65054 | 72.97166 | office=Call_Centre
+Yaseen IQC Home | n6969161392 | 33.62969 | 72.97304 | amenity=bar
+Zahid Iqbal Centre | w967599588 | 33.65066 | 72.97167 | building=commercial
+Zainab Hostel | w209835326 | 33.64557 | 72.99406 | building=yes,tourism=hostel
+Zaiqa Restaurant | n4880262567 | 33.66499 | 72.98994 | amenity=restaurant
+Zakariya Hostel | r16448909 | 33.63969 | 72.98565 | building=yes,tourism=hostel
+Zubair Shah Road | w617266395 | 33.64159 | 72.97199 | highway=residential
+Zubair Shah Road | w530126735 | 33.64175 | 72.97738 | highway=residential
+Zubair Shah Road | w617266397 | 33.64178 | 72.97419 | highway=residential
+Zubair Shah Road | w530126734 | 33.64201 | 72.97968 | highway=residential
+Азиатский маршрут AH4 | r192267 | 39.91713 | 79.96666 | ref=AH4
+اسلام آباد ماڈل کالج برائے لڑکوں | w496319665 | 33.66207 | 72.99624 | amenity=college,operator=Federal Government
+اسٹریٹ 1 | w887640745 | 33.66014 | 72.9964 | highway=residential
+اسٹریٹ 1 | w23037859 | 33.66212 | 73.00013 | highway=residential
+اسٹریٹ 10 | w6356199 | 33.66294 | 72.99427 | highway=residential
+اسٹریٹ 11 | w1164031674 | 33.63522 | 72.98101 | highway=residential
+اسٹریٹ 11 | w23033809 | 33.66401 | 72.99347 | highway=residential
+اسٹریٹ 12 | w23557083 | 33.66403 | 72.9914 | highway=residential
+اسٹریٹ 12 | w23039367 | 33.66541 | 72.99035 | highway=residential
+اسٹریٹ 13 | w23033748 | 33.66401 | 72.99255 | highway=residential
+
+=== SECTORS ===
+50 features
+D-3 | w706825502 | 33.61363 | 73.19139 | 
+D-6 | w706825501 | 33.6167 | 73.18611 | 
+E-11/1 | n4662904039 | 33.69523 | 72.97098 | place=neighbourhood
+E-11/2 | n4662904038 | 33.70096 | 72.9728 | place=neighbourhood
+E-11/3 | n4662904037 | 33.70259 | 72.97768 | place=neighbourhood
+E-11/4 | w564708807 | 33.69782 | 72.98314 | landuse=residential
+E-11/4 | n4662904036 | 33.6982 | 72.98453 | place=neighbourhood
+F-11 | w721235900 | 33.68234 | 72.98806 | place=locality
+F-6/1 | w19802967 | 33.7243 | 73.07355 | landuse=residential
+F-6/2 | w19802933 | 33.73068 | 73.06852 | landuse=residential
+F-6/3 | w19802995 | 33.73592 | 73.07733 | landuse=residential
+F-6/4 | w19802986 | 33.72819 | 73.08266 | landuse=residential
+F-7/1 | w18812505 | 33.71549 | 73.05589 | landuse=residential
+F-7/2 | w18812629 | 33.72134 | 73.05074 | place=neighbourhood,landuse=residential
+F-7/3 | w18812702 | 33.72648 | 73.05901 | place=neighbourhood,landuse=residential
+F-7/4 | w18812763 | 33.7205 | 73.064 | place=neighbourhood,landuse=residential
+F-8 | n4327955390 | 33.71041 | 73.04055 | 
+F-8/1 | w18811995 | 33.70704 | 73.03625 | landuse=residential
+F-8/2 | w18812042 | 33.7139 | 73.03331 | landuse=residential
+F-8/3 | w18812183 | 33.71605 | 73.04304 | landuse=residential
+F-8/4 | w18812236 | 33.70922 | 73.04589 | landuse=residential
+G-11 | w533322743 | 33.66884 | 72.99829 | place=locality
+G-14/4 | w1085909145 | 33.64094 | 72.9528 | landuse=residential
+G-6/1 | w22328801 | 33.70978 | 73.08353 | landuse=residential
+G-6/2 | w22328792 | 33.71637 | 73.07902 | landuse=residential
+G-6/3 | w22328802 | 33.72097 | 73.08831 | landuse=residential
+G-6/4 | w22328805 | 33.71437 | 73.09315 | landuse=residential
+G-7/1 | w21499945 | 33.69994 | 73.0679 | landuse=residential
+G-7/2 | w19803090 | 33.70655 | 73.06237 | landuse=residential
+G-7/3 | w19803093 | 33.71136 | 73.07073 | landuse=residential
+G-7/4 | w21500049 | 33.7048 | 73.07606 | landuse=residential
+I-12 | w1408824388 | 33.6277 | 73.00176 | landuse=construction
+I-14 | r13773094 | 33.61091 | 72.96785 | boundary=administrative,admin_level=8
+I-14/1 | w974914719 | 33.60469 | 72.96565 | place=quarter
+I-14/2 | w974914718 | 33.61247 | 72.95993 | place=quarter
+I-14/3 | w974954166 | 33.6167 | 72.97007 | place=quarter
+I-14/4 | w974939238 | 33.60798 | 72.97229 | place=quarter
+I-15 | n9488769448 | 33.60152 | 72.95206 | place=suburb
+I-15/1 | w1072196603 | 33.59568 | 72.94921 | place=quarter
+I-15/2 | w1072196604 | 33.60403 | 72.94451 | place=quarter
+I-15/2 | w1159562650 | 33.60407 | 72.94443 | place=quarter
+I-15/3 | w1082902682 | 33.60802 | 72.95332 | landuse=residential
+I-15/3 | w1082902683 | 33.60802 | 72.95325 | place=quarter
+I-15/3 | w1072196600 | 33.60811 | 72.95333 | place=quarter
+I-15/3 | n9610624262 | 33.61323 | 72.95346 | 
+I-15/4 | w1072196601 | 33.60124 | 72.9586 | place=quarter
+I-16/1 | w980560052 | 33.58649 | 72.93046 | place=quarter
+I-16/2 | w980560054 | 33.59495 | 72.92656 | place=quarter
+I-16/3 | w980560055 | 33.59906 | 72.9342 | place=quarter
+I-16/4 | w980560053 | 33.59057 | 72.93906 | place=quarter
