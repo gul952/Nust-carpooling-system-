@@ -17,12 +17,14 @@ PY
 
 TMP="$(mktemp -d)"
 REPO_URL="$(git config --get remote.origin.url)"
-git clone --quiet --depth 1 --branch ci-logs "$REPO_URL" "$TMP" 2>/dev/null || {
+# Reuse the credentials actions/checkout configured (clone does not inherit local config).
+HDR="$(git config --get http.https://github.com/.extraheader || true)"
+if git -c "http.https://github.com/.extraheader=$HDR" ls-remote --exit-code --heads "$REPO_URL" ci-logs >/dev/null 2>&1; then
+  git -c "http.https://github.com/.extraheader=$HDR" clone --quiet --depth 1 --branch ci-logs "$REPO_URL" "$TMP"
+else
   git init --quiet "$TMP"; git -C "$TMP" checkout --quiet -b ci-logs
   git -C "$TMP" remote add origin "$REPO_URL"
-}
-# Reuse the credentials checkout configured.
-HDR="$(git config --get http.https://github.com/.extraheader || true)"
+fi
 [ -n "$HDR" ] && git -C "$TMP" config http.https://github.com/.extraheader "$HDR"
 cp "$FILE" "$TMP/${NAME}.log"
 git -C "$TMP" config user.name "github-actions[bot]"
