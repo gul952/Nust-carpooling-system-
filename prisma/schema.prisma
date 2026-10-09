@@ -1,0 +1,337 @@
+// NUST Carpool database schema (Postgres / Neon).
+// Conventions:
+//  - Times are stored as minutes since midnight (0-1439), local Pakistan time.
+//  - Money is whole PKR.
+//  - For *FlexMinutes / radiusM: 0 = none, a positive number = that amount,
+//    NULL = "as much as possible" (unlimited). See docs/SPEC.md.
+//  - Exact coordinates are PRIVATE. Never return lat/lng from public APIs.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────── Enums ─────────────
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum DegreeLevel {
+  BACHELORS
+  MASTERS
+}
+
+enum Role {
+  STUDENT
+  ADMIN
+}
+
+/// Account-level status. REMOVED = admin soft-delete (kept for records, excluded from matching).
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  REMOVED
+}
+
+/// The student's main choice ("What are you looking for?").
+enum ParticipationMode {
+  OFFER
+  FIND
+  EITHER
+}
+
+/// Which side of a match a single trip is on.
+enum TripRole {
+  OFFER
+  FIND
+}
+
+enum TripType {
+  REGULAR
+  ONE_TIME
+}
+
+enum TripDirection {
+  TO_NUST
+  FROM_NUST
+  BOTH
+}
+
+enum TripStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum Day {
+  MON
+  TUE
+  WED
+  THU
+  FRI
+  SAT
+  SUN
+}
+
+enum VehicleType {
+  CAR
+  MOTORBIKE
+}
+
+/// Seeker preference. EITHER is only valid for FIND trips.
+enum VehiclePreference {
+  CAR
+  MOTORBIKE
+  EITHER
+}
+
+enum PlaceKind {
+  SECTOR
+  NUST_GATE
+  NUST_DEPARTMENT
+}
+
+enum LocationRole {
+  PICKUP
+  DROPOFF
+}
+
+enum LocationKind {
+  NUST_GENERAL
+  NUST_GATE
+  NUST_DEPARTMENT
+  SECTOR
+  MAP_POINT
+  CUSTOM
+}
+
+enum MatchStatus {
+  SYSTEM_SUGGESTED
+  REQUEST_SENT
+  PENDING
+  DECLINED
+  MUTUALLY_ACCEPTED
+  CONFIRMED
+  CANCELLED
+}
+
+enum MatchSource {
+  SYSTEM_SUGGESTED
+  STUDENT_REQUESTED
+  ADMIN_CREATED
+}
+
+// ───────────── Reference data (seeded) ─────────────
+
+model Department {
+  code     String    @id
+  name     String
+  students Student[]
+}
+
+model Place {
+  id        String         @id @default(cuid())
+  code      String         @unique
+  kind      PlaceKind
+  name      String
+  /// Approximate centre. Seed values are estimates and can be corrected.
+  lat       Float
+  lng       Float
+  locations TripLocation[]
+
+  @@index([kind])
+}
+
+// ───────────── Students and auth ─────────────
+
+model Student {
+  id              String             @id @default(cuid())
+  email           String             @unique
+  name            String
+  departmentCode  String
+  department      Department         @relation(fields: [departmentCode], references: [code])
+  batch           Int
+  degreeLevel     DegreeLevel
+  gender          Gender
+  role            Role               @default(STUDENT)
+  accountStatus   AccountStatus      @default(ACTIVE)
+  mode            ParticipationMode?
+  emailVerifiedAt DateTime?
+  passwordHash    String?
+  removedAt       DateTime?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  trips            Trip[]
+  sessions         Session[]
+  verifications    EmailVerification[]
+  adminActions     AdminAction[]       @relation("AdminActor")
+  adminTargeted    AdminAction[]       @relation("AdminTarget")
+  requestedMatches Match[]             @relation("MatchRequester")
+
+  @@index([accountStatus, gender])
+  @@index([departmentCode, batch])
+}
+
+model EmailVerification {
+  id         String    @id @default(cuid())
+  studentId  String
+  student    Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([studentId])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  studentId String
+  student   Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([studentId])
+}
+
+// ───────────── Trips ─────────────
+
+model Trip {
+  id        String        @id @default(cuid())
+  studentId String
+  student   Student       @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  role      TripRole
+  tripType  TripType
+  direction TripDirection
+  status    TripStatus    @default(ACTIVE)
+
+  /// ONE_TIME trips only.
+  eventName String?
+  eventDate DateTime? @db.Date
+
+  /// OFFER: vehicle the provider drives.
+  vehicleType       VehicleType?
+  /// OFFER: seats offered in total, and seats still open.
+  totalSeats        Int?
+  seatsAvailable    Int?
+  /// FIND: preferred vehicle.
+  vehiclePreference VehiclePreference?
+
+  /// Private fare range in PKR. Never exposed on cards.
+  fareMin Int
+  fareMax Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  schedule        ScheduleSlot[]
+  locations       TripLocation[]
+  providerMatches Match[]        @relation("ProviderTrip")
+  seekerMatches   Match[]        @relation("SeekerTrip")
+
+  @@index([studentId])
+  @@index([status, role, tripType])
+  @@index([eventDate])
+}
+
+/// One row per day for REGULAR trips. ONE_TIME trips use a single row with day = NULL.
+model ScheduleSlot {
+  id                 String @id @default(cuid())
+  tripId             String
+  trip               Trip   @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  day                Day?
+  /// Minutes since midnight. NULL = no travel in that direction on this day.
+  goingMinutes       Int?
+  leavingMinutes     Int?
+  /// 0 = none, N = +/- N minutes, NULL = as much as possible.
+  goingFlexMinutes   Int?
+  leavingFlexMinutes Int?
+
+  @@unique([tripId, day])
+  @@index([tripId])
+}
+
+/// Pickup and drop-off areas. A trip can have several rows of each role
+/// (e.g. a provider servicing G-13/1, G-13/2 and G-14, and dropping at SEECS and the Main Gate).
+model TripLocation {
+  id      String       @id @default(cuid())
+  tripId  String
+  trip    Trip         @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  role    LocationRole
+  kind    LocationKind
+  placeId String?
+  place   Place?       @relation(fields: [placeId], references: [id])
+  /// PRIVATE exact point (map pick or custom). NULL for NUST_GENERAL.
+  lat     Float?
+  lng     Float?
+  label   String?
+  /// 0..N metres, NULL = as much as possible.
+  radiusM Int?
+
+  @@index([tripId, role])
+  @@index([placeId])
+}
+
+// ───────────── Matches ─────────────
+
+model Match {
+  id                String @id @default(cuid())
+  providerTripId    String
+  providerTrip      Trip   @relation("ProviderTrip", fields: [providerTripId], references: [id], onDelete: Cascade)
+  seekerTripId      String
+  seekerTrip        Trip   @relation("SeekerTrip", fields: [seekerTripId], references: [id], onDelete: Cascade)
+  /// Denormalised for fast per-student queries and the privacy gate.
+  providerStudentId String
+  seekerStudentId   String
+
+  /// 0-100.
+  score        Int
+  /// Per-factor scores and per-day / per-direction detail.
+  scoreDetails Json?
+  /// Human-readable lines for the card.
+  explanation  Json?
+
+  source        MatchSource
+  status        MatchStatus
+  requestedById String?
+  requestedBy   Student?    @relation("MatchRequester", fields: [requestedById], references: [id], onDelete: SetNull)
+
+  providerAcceptedAt DateTime?
+  seekerAcceptedAt   DateTime?
+  requestedAt        DateTime?
+  respondedAt        DateTime?
+  confirmedAt        DateTime?
+  cancelledAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([providerTripId, seekerTripId])
+  @@index([providerStudentId, status])
+  @@index([seekerStudentId, status])
+  @@index([status, score])
+}
+
+// ───────────── Admin audit ─────────────
+
+model AdminAction {
+  id        String   @id @default(cuid())
+  adminId   String
+  admin     Student  @relation("AdminActor", fields: [adminId], references: [id])
+  targetId  String?
+  target    Student? @relation("AdminTarget", fields: [targetId], references: [id], onDelete: SetNull)
+  action    String
+  meta      Json?
+  createdAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([targetId])
+}
