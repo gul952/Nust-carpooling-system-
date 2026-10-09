@@ -1,0 +1,23 @@
+name: Data · OSM sector geocode
+# Research helper: geocodes Islamabad sector names via Nominatim from GitHub's network.
+# Data (c) OpenStreetMap contributors (ODbL).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  geocode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Geocode sectors
+        run: |
+          set -o pipefail
+          python3 scripts/nominatim-lookup.py 2>&1 | tee run.log
+      - name: Publish log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-log.py "osm-sectors-${{ github.run_number }}" run.log
