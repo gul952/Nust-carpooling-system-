@@ -397,12 +397,23 @@ describe("seed data", () => {
     }
     for (const p of PLACES) {
       await db.query(
-        `INSERT INTO "Place" ("id","code","kind","name","lat","lng") VALUES ($1,$2,$3,$4,$5,$6)`,
-        [`seed_${p.code}`, p.code, p.kind, p.name, p.lat, p.lng],
+        `INSERT INTO "Place" ("id","code","kind","name","lat","lng","verified") VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+        [`seed_${p.code}`, p.code, p.kind, p.name, p.lat, p.lng, p.verified],
       );
     }
     const r = await db.query<{ n: number }>(`SELECT count(*)::int AS n FROM "Place"`);
     expect(r.rows[0].n).toBe(PLACES.length);
+  });
+
+  it("lets a trip location reference a seeded NUST landmark (and requires a place for it)", async () => {
+    const t = await addTrip(await addStudent());
+    const insert = (placeId: string | null) =>
+      db.query(
+        `INSERT INTO "TripLocation" ("id","tripId","role","kind","placeId") VALUES ($1,$2,'DROPOFF','NUST_LANDMARK',$3)`,
+        [id("l"), t, placeId],
+      );
+    await expect(insert("seed_LM_CENTRAL_LIBRARY")).resolves.toBeTruthy();
+    await expect(insert(null)).rejects.toThrow();
   });
 
   it("lets a trip location reference a seeded sector", async () => {

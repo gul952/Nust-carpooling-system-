@@ -30,3 +30,7 @@ npm run dev                  # http://localhost:3000
 ## Database
 
 Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and seeding run from the **Actions** tab (_DB · Deploy_), using the `DATABASE_URL` and `DIRECT_URL` repository secrets.
+
+## Data attribution
+
+Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app must credit OpenStreetMap.
