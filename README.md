@@ -26,3 +26,7 @@ npm run dev                  # http://localhost:3000
 | `npm run lint`      | ESLint                          |
 | `npm run format`    | Prettier                        |
 | `npm run check`     | Typecheck + lint + test + build |
+
+## Database
+
+Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and seeding run from the **Actions** tab (_DB · Deploy_), using the `DATABASE_URL` and `DIRECT_URL` repository secrets.
