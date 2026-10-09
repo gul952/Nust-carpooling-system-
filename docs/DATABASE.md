@@ -29,7 +29,7 @@ Postgres on Neon (free plan, Singapore). Schema: `prisma/schema.prisma`. Migrati
 - OFFER trips need vehicle and seats; FIND trips need a vehicle preference and no provider fields.
 - ONE_TIME trips need `eventDate`; REGULAR trips carry no event fields.
 - Schedule minutes in range, at least one direction per slot, flexibility not negative.
-- Location kinds carry the right fields (place, coordinates or label).
+- Location kinds carry the right fields (a place for gate, department, landmark and sector; coordinates for map points; a label for custom).
 - Match score 0-100, different students and trips, **status MUTUALLY_ACCEPTED/CONFIRMED requires both sides accepted** (privacy gate).
 
 ## Working with the database

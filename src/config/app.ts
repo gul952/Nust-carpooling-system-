@@ -31,5 +31,5 @@ export const DAYS = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"] as const;
  */
 export const ALLOWED_EMAIL_DOMAINS = ["nust.edu.pk", "seecs.edu.pk"] as const;
 
-/** NUST H-12 campus centre, used as the default map centre. */
-export const NUST_CENTER = { lat: 33.6425, lng: 72.993 } as const;
+/** NUST H-12 campus centre (midpoint of the mapped gates), default map centre. */
+export const NUST_CENTER = { lat: 33.6445, lng: 72.9925 } as const;
