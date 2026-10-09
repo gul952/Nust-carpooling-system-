@@ -40,4 +40,6 @@ jobs:
           npx prisma migrate diff --from-config-datasource --to-schema prisma/schema.prisma --exit-code 2>&1 | tee -a run.log
       - name: Publish log
         if: always()
-        run: scripts/publish-log.sh "deploy-${{ github.run_number }}" run.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-log.py "deploy-${{ github.run_number }}" run.log

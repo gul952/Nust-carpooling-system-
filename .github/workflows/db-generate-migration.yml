@@ -69,4 +69,6 @@ jobs:
           fi
       - name: Publish log
         if: always()
-        run: scripts/publish-log.sh "generate-migration-${{ github.run_number }}" run.log
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-log.py "generate-migration-${{ github.run_number }}" run.log
