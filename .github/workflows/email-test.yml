@@ -1,0 +1,36 @@
+name: Email · SMTP test
+# Sends one test email through the Gmail account in the SMTP_USER / SMTP_PASS secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      to:
+        description: "Recipient (default: the sending account itself)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      SMTP_USER: ${{ secrets.SMTP_USER }}
+      SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      TEST_TO: ${{ inputs.to }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Send test email
+        run: |
+          set -o pipefail
+          node scripts/send-test-email.mjs 2>&1 | tee run.log
+      - name: Publish log
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/publish-log.py "email-test-${{ github.run_number }}" run.log
