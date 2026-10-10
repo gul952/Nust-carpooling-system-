@@ -26,7 +26,7 @@ Postgres on Neon (free plan, Singapore). Schema: `prisma/schema.prisma`. Migrati
 
 - Fare: `fareMin >= 0` and `fareMax >= fareMin`.
 - Seats: 1-8 total, `0 <= seatsAvailable <= totalSeats`, motorbike = 1 seat.
-- OFFER trips need vehicle and seats; FIND trips need a vehicle preference and no provider fields.
+- **Trip status DRAFT** may be incomplete (no fare, vehicle or seats). ACTIVE and INACTIVE (matchable) trips must have a fare range and their role's vehicle fields (OFFER: vehicle and seats; FIND: vehicle preference). Fields of the other role must always be empty. Fare is both-or-neither.
 - ONE_TIME trips need `eventDate`; REGULAR trips carry no event fields.
 - Schedule minutes in range, at least one direction per slot, flexibility not negative.
 - Location kinds carry the right fields (a place for gate, department, landmark and sector; coordinates for map points; a label for custom).
