@@ -2,6 +2,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { SESSION_DAYS, getStudentBySessionToken } from "@/lib/auth/service";
 import { getAuthDeps } from "@/lib/auth/deps";
+import { AuthHttpError } from "@/lib/auth/http";
 
 export const SESSION_COOKIE = "nc_session";
 
@@ -35,3 +36,10 @@ export const getCurrentStudent = cache(async () => {
 });
 
 export type CurrentStudent = NonNullable<Awaited<ReturnType<typeof getCurrentStudent>>>;
+
+/** For route handlers: the signed-in student, or a 401. */
+export async function requireCurrentStudent() {
+  const student = await getCurrentStudent();
+  if (!student) throw new AuthHttpError(401, "UNAUTHENTICATED", "Please log in.");
+  return student;
+}

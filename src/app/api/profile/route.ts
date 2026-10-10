@@ -1,0 +1,12 @@
+import { apiRoute, jsonOk, parseBody } from "@/lib/auth/http";
+import { requireCurrentStudent } from "@/lib/auth/session-cookie";
+import { getDb } from "@/lib/db";
+import { updateProfile } from "@/lib/profile/service";
+import { updateProfileSchema } from "@/lib/profile/validation";
+
+export const POST = apiRoute(async (request) => {
+  const student = await requireCurrentStudent();
+  const input = await parseBody(request, updateProfileSchema);
+  await updateProfile(getDb(), student.id, input);
+  return jsonOk();
+});
