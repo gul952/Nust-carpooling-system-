@@ -34,3 +34,7 @@ Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and see
 ## Data attribution
 
 Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app must credit OpenStreetMap.
+
+## Authentication
+
+See [`docs/AUTH.md`](docs/AUTH.md). Deployment steps and environment variables: [`docs/DEPLOY.md`](docs/DEPLOY.md).
