@@ -90,17 +90,21 @@ export function Choice<T extends string>({
   value,
   options,
   onChange,
+  columns = 2,
 }: {
   name: string;
   legend: string;
   value: T | "";
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
+  columns?: 2 | 3;
 }) {
   return (
     <fieldset className="flex flex-col gap-1.5">
       <legend className="mb-1.5 text-sm font-medium">{legend}</legend>
-      <div className="grid grid-cols-2 gap-2">
+      <div
+        className={`grid gap-2 ${columns === 3 ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2"}`}
+      >
         {options.map((o) => (
           <label
             key={o.value}
