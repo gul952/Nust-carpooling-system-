@@ -65,11 +65,13 @@ export async function parseBody<S extends z.ZodType>(
 }
 
 /** Wraps a POST handler: same-origin check plus uniform JSON error responses. */
-export function apiRoute(handler: (request: Request) => Promise<Response>) {
-  return async (request: Request): Promise<Response> => {
+export function apiRoute<C = unknown>(
+  handler: (request: Request, ctx: C) => Promise<Response>,
+) {
+  return async (request: Request, ctx: C): Promise<Response> => {
     try {
       assertSameOrigin(request);
-      return await handler(request);
+      return await handler(request, ctx);
     } catch (err) {
       if (err instanceof ValidationError) {
         return jsonError(422, "VALIDATION", err.message, { fields: err.fields });
