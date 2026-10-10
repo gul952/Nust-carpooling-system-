@@ -10,7 +10,7 @@ export function LogoutButton() {
   const [busy, setBusy] = useState(false);
   return (
     <Button
-      variant="secondary"
+      variant="ghost"
       disabled={busy}
       onClick={async () => {
         setBusy(true);
