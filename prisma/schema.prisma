@@ -64,6 +64,8 @@ enum TripDirection {
 }
 
 enum TripStatus {
+  /// Still being filled in by the wizard. Never matched. Fare/vehicle may be empty.
+  DRAFT
   ACTIVE
   INACTIVE
 }
@@ -231,9 +233,9 @@ model Trip {
   /// FIND: preferred vehicle.
   vehiclePreference VehiclePreference?
 
-  /// Private fare range in PKR. Never exposed on cards.
-  fareMin Int
-  fareMax Int
+  /// Private fare range in PKR (both set or both empty). Never exposed on cards. Required once live.
+  fareMin Int?
+  fareMax Int?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
