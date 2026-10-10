@@ -75,9 +75,19 @@ Flow: `/register` (scan ID → confirm details → gender, degree, NUST email, p
 - API: `POST /api/profile`, `/api/profile/mode`, `/api/profile/availability` (same-origin only, signed-in only).
 - Verified: 125 tests (11 new integration tests on the profile logic), and a live HTTP run that confirmed gender, email and role cannot be changed even when sent in the request.
 
-## Next: Part 4 (Trip wizard: basics and schedule)
+## Part 4: Trip wizard, basics and schedule (done)
 
-Starts without further input: trip type (regular or one-time/event), direction, the day-by-day weekly grid with per-slot times and flexibility, and event fields.
+- **DRAFT trips.** A trip is saved as `DRAFT` with its schedule; Parts 5 and 6 add locations, vehicle and fare as further steps. Two new migrations: `DRAFT` status with optional fare, and CHECK constraints so incomplete data is allowed **only** for drafts (an ACTIVE/INACTIVE trip must have fare and its role's vehicle fields).
+- **Pages:** `/trips` (list with Edit/Delete), `/trips/new`, `/trips/[id]/edit`. "My trips" in the header and on the dashboard.
+- **Form:** role (only students who chose Either pick; others are fixed), regular or one-time, direction (to / from / both), then either the weekly grid (tick days; each day has its own going/leaving time and flexibility; "Copy Monday to Tue-Fri") or the event block (name, date, times). Rules and wording in `docs/TRIPS.md`.
+- **Logic** (`src/lib/trips`): `schedule.ts` (validation, Pakistan-time event dates, flexibility encoding, schedule summaries), `form.ts` (form state to payload and back), `service.ts` (create/read/update/delete with ownership checks).
+- **API:** `POST /api/trips`, `PUT` and `DELETE /api/trips/[id]`.
+- Verified: 166 tests (19 schedule, 16 trip service, 6 new draft-constraint tests), and a live run with two users: validation errors, role limits, cross-user edit/delete returning 404, and no trip data leaking to another student's edit page.
+- Not in this part (by design): pickup/drop-off locations (Part 5), vehicle, seats and fare (Part 6). Draft trips cannot be matched or activated until those exist.
+
+## Next: Part 5 (Location system)
+
+Starts without further input: map picker (Leaflet + OpenStreetMap), sector/gate/department/landmark dropdowns from the seeded places, custom location, pickup radius, multiple selected regions, and NUST drop-off options. Exact points stay private.
 
 ## Needs from the owner (deployment, any time)
 
