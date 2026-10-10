@@ -66,9 +66,18 @@ Flow: `/register` (scan ID → confirm details → gender, degree, NUST email, p
 - Verified: 114 tests (unit, plus 21 integration tests using a real Prisma client over in-memory Postgres). A live end-to-end run over HTTP exercised register, verify, session, logout, and the security cases. Gmail sending confirmed from GitHub Actions (**Email · SMTP test** workflow).
 - Admin: an email listed in `ADMIN_EMAILS` becomes `ADMIN` when it verifies (the admin UI is Part 12).
 
-## Next: Part 3 (Student profile and account)
+## Part 3: Student profile and account (done)
 
-Starts without further input: profile page with editable fields, active/inactive availability, and the Offer / Find / Either choice.
+- Signed-in area lives in the `(app)` route group with a shared header (Dashboard, Profile, Log out). Each page reads the session behind `<Suspense>`.
+- **Dashboard**: first-time students see "What are you looking for?" (Offer a ride / Find a ride / Either, wording from the plan). After that: availability switch, current choice with a Change link, and a placeholder for trips.
+- **Profile** (`/profile`): identity (email and gender shown read-only), editable name, department, batch and degree level (with the same email cross-check warnings as registration), availability switch, and the Offer/Find/Either choice.
+- **Availability** sets `Student.accountStatus` to ACTIVE or INACTIVE. Inactive students can still log in; the matching engine (Part 7) will exclude them. They cannot make themselves REMOVED.
+- API: `POST /api/profile`, `/api/profile/mode`, `/api/profile/availability` (same-origin only, signed-in only).
+- Verified: 125 tests (11 new integration tests on the profile logic), and a live HTTP run that confirmed gender, email and role cannot be changed even when sent in the request.
+
+## Next: Part 4 (Trip wizard: basics and schedule)
+
+Starts without further input: trip type (regular or one-time/event), direction, the day-by-day weekly grid with per-slot times and flexibility, and event fields.
 
 ## Needs from the owner (deployment, any time)
 
