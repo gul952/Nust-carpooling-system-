@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { AvailabilityToggle } from "@/components/AvailabilityToggle";
+import { ModePicker } from "@/components/ModePicker";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
-import { LogoutButton } from "./LogoutButton";
+import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -10,19 +13,19 @@ export const metadata: Metadata = { title: "Dashboard" };
 // while the static shell renders immediately.
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-2xl flex-1 px-6 py-12">
-      <Suspense fallback={<DashboardSkeleton />}>
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+      <Suspense fallback={<Skeleton />}>
         <DashboardContent />
       </Suspense>
     </main>
   );
 }
 
-function DashboardSkeleton() {
+function Skeleton() {
   return (
     <div aria-busy="true" aria-label="Loading your dashboard" className="animate-pulse">
-      <div className="bg-border h-7 w-48 rounded" />
-      <div className="bg-border/60 mt-8 h-44 rounded-md" />
+      <div className="bg-border h-7 w-56 rounded" />
+      <div className="bg-border/60 mt-8 h-48 rounded-md" />
     </div>
   );
 }
@@ -30,37 +33,47 @@ function DashboardSkeleton() {
 async function DashboardContent() {
   const student = await getCurrentStudent();
   if (!student) redirect("/login");
+  const first = student.name.split(" ")[0];
 
-  const rows: [string, string][] = [
-    ["Department", student.departmentCode],
-    ["Batch", String(student.batch)],
-    ["Degree", student.degreeLevel === "BACHELORS" ? "Bachelor's" : "Master's"],
-    ["Email", student.email],
-  ];
+  if (!student.mode) {
+    return (
+      <section className="mx-auto max-w-lg">
+        <h1 className="text-2xl font-bold tracking-tight">Welcome, {first}</h1>
+        <p className="text-success mt-1 text-sm">NUST email verified ✓</p>
+        <h2 className="mt-8 text-xl font-semibold">What are you looking for?</h2>
+        <p className="text-muted mt-1 mb-4 text-sm">
+          You can change this any time from your profile.
+        </p>
+        <ModePicker current={null} saveLabel="Continue" />
+      </section>
+    );
+  }
 
   return (
     <>
-      <div className="flex items-start justify-between gap-4">
+      <h1 className="text-2xl font-bold tracking-tight">Welcome, {first}</h1>
+      <p className="text-success mt-1 text-sm">NUST email verified ✓</p>
+
+      <section className="border-border bg-surface mt-8 rounded-md border p-5">
+        <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
+      </section>
+
+      <section className="border-border bg-surface mt-4 flex items-center justify-between gap-4 rounded-md border p-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            Welcome, {student.name.split(" ")[0]}
-          </h1>
-          <p className="text-success mt-1 text-sm">NUST email verified ✓</p>
+          <p className="text-muted text-sm">You are</p>
+          <p className="font-semibold">{MODE_LABEL[student.mode as Mode]}</p>
         </div>
-        <LogoutButton />
-      </div>
-      <dl className="divide-border border-border bg-surface mt-8 divide-y rounded-md border">
-        {rows.map(([k, v]) => (
-          <div key={k} className="flex justify-between gap-4 px-4 py-3 text-sm">
-            <dt className="text-muted">{k}</dt>
-            <dd className="font-medium">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="text-muted mt-8 text-sm">
-        Your account is ready. Choosing whether to offer or find rides, and creating
-        trips, comes next.
-      </p>
+        <Link
+          href="/profile#looking-for"
+          className="text-brand text-sm font-medium underline"
+        >
+          Change
+        </Link>
+      </section>
+
+      <section className="border-border text-muted mt-4 rounded-md border border-dashed p-5 text-sm">
+        Creating trips and seeing matches comes next.
+      </section>
     </>
   );
 }

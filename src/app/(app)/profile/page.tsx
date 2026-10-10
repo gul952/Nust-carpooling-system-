@@ -1,0 +1,114 @@
+import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { AvailabilityToggle } from "@/components/AvailabilityToggle";
+import { ModePicker } from "@/components/ModePicker";
+import { DEPARTMENTS } from "@/config/departments";
+import { getCurrentStudent } from "@/lib/auth/session-cookie";
+import type { Mode } from "@/lib/profile/labels";
+import { DetailsForm } from "./DetailsForm";
+
+export const metadata: Metadata = { title: "Profile" };
+
+export default function ProfilePage() {
+  return (
+    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+      <h1 className="text-2xl font-bold tracking-tight">Your profile</h1>
+      <Suspense
+        fallback={
+          <div
+            aria-busy="true"
+            className="bg-border/60 mt-8 h-96 animate-pulse rounded-md"
+          />
+        }
+      >
+        <ProfileContent />
+      </Suspense>
+    </main>
+  );
+}
+
+async function ProfileContent() {
+  const student = await getCurrentStudent();
+  if (!student) redirect("/login");
+
+  return (
+    <div className="mt-8 flex flex-col gap-8">
+      <section
+        aria-labelledby="identity"
+        className="border-border bg-surface rounded-md border p-5"
+      >
+        <h2 id="identity" className="text-lg font-semibold">
+          Identity
+        </h2>
+        <dl className="divide-border mt-3 divide-y text-sm">
+          <Row label="NUST email" value={`${student.email}`} note="Verified ✓" />
+          <Row label="Gender" value={student.gender === "MALE" ? "Male" : "Female"} />
+        </dl>
+        <p className="text-muted mt-3 text-xs">
+          Your email and gender can&apos;t be edited here. Gender decides who you can be
+          matched with. If either is wrong, contact the administrator.
+        </p>
+      </section>
+
+      <section
+        aria-labelledby="details"
+        className="border-border bg-surface rounded-md border p-5"
+      >
+        <h2 id="details" className="text-lg font-semibold">
+          Your details
+        </h2>
+        <p className="text-muted mt-1 mb-4 text-sm">
+          Shown on your anonymous card: department, batch and degree.
+        </p>
+        <DetailsForm
+          departments={DEPARTMENTS}
+          email={student.email}
+          initial={{
+            name: student.name,
+            departmentCode: student.departmentCode,
+            batch: String(student.batch),
+            degreeLevel: student.degreeLevel,
+          }}
+        />
+      </section>
+
+      <section
+        aria-labelledby="availability"
+        className="border-border bg-surface rounded-md border p-5"
+      >
+        <h2 id="availability" className="sr-only">
+          Availability
+        </h2>
+        <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
+      </section>
+
+      <section
+        id="looking-for"
+        aria-labelledby="looking"
+        className="border-border bg-surface scroll-mt-6 rounded-md border p-5"
+      >
+        <h2 id="looking" className="text-lg font-semibold">
+          What are you looking for?
+        </h2>
+        <p className="text-muted mt-1 mb-4 text-sm">
+          This decides which kinds of trips and matches you see. Your existing trips are
+          kept.
+        </p>
+        <ModePicker current={(student.mode as Mode | null) ?? null} />
+      </section>
+    </div>
+  );
+}
+
+function Row({ label, value, note }: { label: string; value: string; note?: string }) {
+  return (
+    <div className="flex justify-between gap-4 py-2.5">
+      <dt className="text-muted">{label}</dt>
+      <dd className="text-right font-medium">
+        {value}
+        {note && <span className="text-success ml-2 text-xs font-normal">{note}</span>}
+      </dd>
+    </div>
+  );
+}
