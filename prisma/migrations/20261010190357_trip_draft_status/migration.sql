@@ -1,0 +1,6 @@
+-- AlterEnum
+ALTER TYPE "TripStatus" ADD VALUE 'DRAFT';
+
+-- AlterTable
+ALTER TABLE "Trip" ALTER COLUMN "fareMin" DROP NOT NULL,
+ALTER COLUMN "fareMax" DROP NOT NULL;
