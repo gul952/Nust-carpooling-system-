@@ -56,12 +56,34 @@ The Prisma schema engine cannot download in the dev sandbox, so migrations are p
 3. `git pull`, add any hand-written CHECK constraints as a further migration, extend `tests/migrations.test.ts`.
 4. Dispatch **DB · Deploy**. Read the result in `ci-logs` (`deploy-N.log`).
 
-## Next: Part 2 (Registration and verification)
+## Part 2: Registration and verification (done)
 
-Needs from the owner (Part 2 can start with the first only; email sending needs the rest):
+Flow: `/register` (scan ID → confirm details → gender, degree, NUST email, password) → emailed 6-digit code → `/verify` → signed in → `/dashboard`. Also `/login`. Details in `docs/AUTH.md`.
 
-1. A **dedicated Gmail account** with 2-Step Verification on, plus a 16-character **App Password** (Google Account → Security → App passwords). Send it here, or add repo secrets `SMTP_USER` and `SMTP_PASS` yourself.
-2. Optional: a masked sample email from a non-SEECS department (NBS, S3H, etc.).
+- ID scan: Tesseract.js runs **in the browser**; the photo is never uploaded. It only pre-fills the form, and "skip and enter manually" always works. Parser tested on real Tesseract output of synthetic cards.
+- Email: allowed domains are `nust.edu.pk` (and subdomains) and `seecs.edu.pk`, extendable with the `EXTRA_EMAIL_DOMAINS` env var. Addresses like `gsaleem.bsds24seecs@seecs.edu.pk` are parsed to cross-check department, batch and degree, with warnings (never blocks).
+- Security: scrypt password hashes; codes are HMAC-hashed, expire in 15 min, max 5 attempts, 60 s resend cooldown, 5 codes per hour; sessions are opaque tokens (hash stored), 30 days, `HttpOnly` + `SameSite=Lax`; same-origin check on every POST; login errors do not reveal whether an account exists.
+- Verified: 114 tests (unit, plus 21 integration tests using a real Prisma client over in-memory Postgres). A live end-to-end run over HTTP exercised register, verify, session, logout, and the security cases. Gmail sending confirmed from GitHub Actions (**Email · SMTP test** workflow).
+- Admin: an email listed in `ADMIN_EMAILS` becomes `ADMIN` when it verifies (the admin UI is Part 12).
+
+## Next: Part 3 (Student profile and account)
+
+Starts without further input: profile page with editable fields, active/inactive availability, and the Offer / Find / Either choice.
+
+## Needs from the owner (deployment, any time)
+
+Vercel setup so the site is reachable (steps in `docs/DEPLOY.md`). I cannot reach Vercel from my sandbox, so this part is clicks on your side:
+
+1. Sign in at vercel.com with GitHub (Hobby plan, no card), import this repo.
+2. Add the environment variables listed in `docs/DEPLOY.md` (use the pooled Neon URL).
+
+## Known gaps (tracked for later parts)
+
+- **No rate limiting on login or registration yet** (Part 14). Verification codes are already limited.
+- The ID parser is tested only on synthetic cards. A masked photo of a real NUST ID would let me tune it.
+- In-browser OCR (camera, model download) has not been exercised on a real phone.
+- NBS, S3H etc. may use other email domains; add them with `EXTRA_EMAIL_DOMAINS` once known.
+- `/dashboard` for a logged-out visitor streams a client redirect instead of a 307 (no data is exposed). Part 11 can add a proxy-level redirect.
 
 ## Seed data notes
 
@@ -73,7 +95,8 @@ Needs from the owner (Part 2 can start with the first only; email sending needs 
 
 ## Open items
 
-- Sample email from a non-SEECS department (NBS, S3H, etc.) to confirm the email pattern in Part 2.
+- Sample email from a non-SEECS department (NBS, S3H, etc.) to confirm domains and the pattern.
+- Revoke the Gmail app password shared in chat and create a fresh one (update the `SMTP_PASS` secret and Vercel).
 - Optional hardening: set `sslmode=verify-full` in the Neon secrets to silence a pg deprecation warning (current behaviour is already verify-full).
 - Rotate the Neon password (it was shared in chat) before real student data is stored; update `DATABASE_URL` and `DIRECT_URL` secrets afterwards.
 - Revoke the GitHub token shared in chat when the project is done.
