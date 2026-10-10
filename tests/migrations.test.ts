@@ -427,3 +427,116 @@ describe("seed data", () => {
     ).resolves.toBeTruthy();
   });
 });
+
+describe("draft trips", () => {
+  const insertTrip = (studentId: string, v: Record<string, unknown>) => {
+    const d = {
+      status: "DRAFT",
+      role: "OFFER",
+      tripType: "REGULAR",
+      direction: "TO_NUST",
+      vehicleType: null,
+      totalSeats: null,
+      seatsAvailable: null,
+      vehiclePreference: null,
+      fareMin: null,
+      fareMax: null,
+      ...v,
+    };
+    return db.query(
+      `INSERT INTO "Trip" ("id","studentId","role","tripType","direction","status","vehicleType","totalSeats",
+         "seatsAvailable","vehiclePreference","fareMin","fareMax","updatedAt")
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,now())`,
+      [
+        id("t"),
+        studentId,
+        d.role,
+        d.tripType,
+        d.direction,
+        d.status,
+        d.vehicleType,
+        d.totalSeats,
+        d.seatsAvailable,
+        d.vehiclePreference,
+        d.fareMin,
+        d.fareMax,
+      ],
+    );
+  };
+
+  it("allows a bare draft of either role (no vehicle, seats or fare yet)", async () => {
+    const s = await addStudent();
+    await expect(insertTrip(s, { role: "OFFER" })).resolves.toBeTruthy();
+    await expect(insertTrip(s, { role: "FIND" })).resolves.toBeTruthy();
+  });
+
+  it("still rejects a draft carrying the other role's fields", async () => {
+    const s = await addStudent();
+    await expect(insertTrip(s, { role: "FIND", vehicleType: "CAR" })).rejects.toThrow();
+    await expect(
+      insertTrip(s, { role: "OFFER", vehiclePreference: "CAR" }),
+    ).rejects.toThrow();
+  });
+
+  it("requires a fare to be both set or both empty, and a valid range", async () => {
+    const s = await addStudent();
+    await expect(insertTrip(s, { fareMin: 400 })).rejects.toThrow();
+    await expect(insertTrip(s, { fareMax: 500 })).rejects.toThrow();
+    await expect(insertTrip(s, { fareMin: 500, fareMax: 400 })).rejects.toThrow();
+    await expect(insertTrip(s, { fareMin: 400, fareMax: 500 })).resolves.toBeTruthy();
+  });
+
+  it("refuses to make an incomplete trip ACTIVE or INACTIVE", async () => {
+    const s = await addStudent();
+    await expect(insertTrip(s, { status: "ACTIVE", role: "OFFER" })).rejects.toThrow();
+    await expect(
+      insertTrip(s, { status: "INACTIVE", role: "FIND", vehiclePreference: "CAR" }),
+    ).rejects.toThrow(); // no fare
+    await expect(
+      insertTrip(s, { status: "ACTIVE", role: "OFFER", fareMin: 400, fareMax: 500 }),
+    ).rejects.toThrow(); // no vehicle
+  });
+
+  it("accepts complete live trips for both roles", async () => {
+    const s = await addStudent();
+    await expect(
+      insertTrip(s, {
+        status: "ACTIVE",
+        role: "OFFER",
+        vehicleType: "CAR",
+        totalSeats: 2,
+        seatsAvailable: 2,
+        fareMin: 400,
+        fareMax: 500,
+      }),
+    ).resolves.toBeTruthy();
+    await expect(
+      insertTrip(s, {
+        status: "ACTIVE",
+        role: "FIND",
+        vehiclePreference: "EITHER",
+        fareMin: 350,
+        fareMax: 450,
+      }),
+    ).resolves.toBeTruthy();
+  });
+
+  it("blocks promoting a draft to ACTIVE until it is complete", async () => {
+    const s = await addStudent();
+    await insertTrip(s, { role: "OFFER" });
+    const t = await db.query<{ id: string }>(
+      `SELECT id FROM "Trip" WHERE "studentId"=$1 LIMIT 1`,
+      [s],
+    );
+    const tid = t.rows[0].id;
+    await expect(
+      db.query(`UPDATE "Trip" SET status='ACTIVE' WHERE id=$1`, [tid]),
+    ).rejects.toThrow();
+    await expect(
+      db.query(
+        `UPDATE "Trip" SET status='ACTIVE',"vehicleType"='CAR',"totalSeats"=2,"seatsAvailable"=2,"fareMin"=400,"fareMax"=500 WHERE id=$1`,
+        [tid],
+      ),
+    ).resolves.toBeTruthy();
+  });
+});
