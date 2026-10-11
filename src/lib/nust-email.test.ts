@@ -98,8 +98,8 @@ describe("compareEmailWithDetails", () => {
 import { suggestionsFromEmail } from "./nust-email";
 
 describe("suggestionsFromEmail", () => {
-  it("returns department, batch and degree level for the owner's real address", () => {
-    expect(suggestionsFromEmail("gulwarina.bsds24seecs", ["SEECS", "NBS"])).toEqual({
+  it("returns department, batch and degree level for a typical SEECS address", () => {
+    expect(suggestionsFromEmail("aisha.bsds24seecs", ["SEECS", "NBS"])).toEqual({
       departmentCode: "SEECS",
       batch: 2024,
       degreeLevel: "BACHELORS",
