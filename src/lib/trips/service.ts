@@ -1,5 +1,11 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AuthHttpError } from "@/lib/auth/http";
+import {
+  LocationRuleError,
+  buildLocationRows,
+  type NormalizedLocations,
+  type PlaceInfo,
+} from "./locations";
 import type { NormalizedTrip } from "./schedule";
 
 export const MAX_TRIPS_PER_STUDENT = 10;
@@ -79,11 +85,14 @@ export function listTrips(db: PrismaClient, studentId: string) {
   return db.trip.findMany({
     where: { studentId },
     orderBy: { createdAt: "desc" },
-    include: { schedule: true },
+    include: {
+      schedule: true,
+      locations: { include: { place: { select: { name: true } } } },
+    },
   });
 }
 
-/** Replaces the trip's basics and schedule atomically (one nested Prisma write). */
+/** Replaces the trip's basics and schedule atomically, keeping saved locations meaningful. */
 export async function updateTrip(
   db: PrismaClient,
   actor: Actor,
@@ -100,30 +109,98 @@ export async function updateTrip(
       "A live trip can't switch between offering and requesting. Create a new trip.",
     );
   }
-  return db.trip.update({
-    where: { id: tripId },
-    data: {
-      role: input.role,
-      tripType: input.tripType,
-      direction: input.direction,
-      eventName: input.eventName,
-      eventDate: eventDateValue(input.eventDate),
-      // Fields of the previous role must not survive a role change.
-      ...(roleChanged
-        ? {
-            vehicleType: null,
-            totalSeats: null,
-            seatsAvailable: null,
-            vehiclePreference: null,
-          }
-        : {}),
-      schedule: { deleteMany: {}, create: slotData(input.slots) },
-    },
-    include: { schedule: true },
+  // Home/campus sides map to PICKUP/DROPOFF by direction (see locationRoles). Switching between
+  // "leaving NUST" and the other directions flips which role means home, so swap saved locations.
+  const flipsLocationRoles =
+    (existing.direction === "FROM_NUST") !== (input.direction === "FROM_NUST");
+
+  return db.$transaction(async (tx) => {
+    if (flipsLocationRoles) {
+      await tx.$executeRaw`UPDATE "TripLocation"
+        SET "role" = (CASE "role" WHEN 'PICKUP' THEN 'DROPOFF' ELSE 'PICKUP' END)::"LocationRole"
+        WHERE "tripId" = ${tripId}`;
+    }
+    return tx.trip.update({
+      where: { id: tripId },
+      data: {
+        role: input.role,
+        tripType: input.tripType,
+        direction: input.direction,
+        eventName: input.eventName,
+        eventDate: eventDateValue(input.eventDate),
+        // Fields of the previous role must not survive a role change.
+        ...(roleChanged
+          ? {
+              vehicleType: null,
+              totalSeats: null,
+              seatsAvailable: null,
+              vehiclePreference: null,
+            }
+          : {}),
+        schedule: { deleteMany: {}, create: slotData(input.slots) },
+      },
+      include: { schedule: true },
+    });
   });
 }
 
 export async function deleteTrip(db: PrismaClient, studentId: string, tripId: string) {
   const result = await db.trip.deleteMany({ where: { id: tripId, studentId } });
   if (result.count === 0) throw new TripError(404, "TRIP_NOT_FOUND", "Trip not found.");
+}
+
+// ───────────── Locations ─────────────
+
+/** All seeded places for the pickers (sectors, gates, departments, landmarks). */
+export function listPlaces(db: PrismaClient) {
+  return db.place.findMany({
+    orderBy: [{ kind: "asc" }, { name: "asc" }],
+    select: { id: true, code: true, kind: true, name: true, lat: true, lng: true },
+  });
+}
+
+/** Replaces all of a trip's locations atomically. */
+export async function setTripLocations(
+  db: PrismaClient,
+  studentId: string,
+  tripId: string,
+  input: NormalizedLocations,
+) {
+  const trip = await getOwnedTrip(db, studentId, tripId);
+  const codes = [
+    ...(input.home.anchor?.kind === "SECTOR" ? [input.home.anchor.placeCode] : []),
+    ...input.home.regionCodes,
+    ...input.campus.placeCodes,
+  ];
+  const places = await db.place.findMany({
+    where: { code: { in: codes } },
+    select: { id: true, code: true, kind: true, name: true },
+  });
+  const byCode = new Map<string, PlaceInfo>(places.map((p) => [p.code, p]));
+
+  let rows;
+  try {
+    rows = buildLocationRows(trip.direction, input, byCode);
+  } catch (err) {
+    if (err instanceof LocationRuleError)
+      throw new TripError(422, "INVALID_LOCATION", err.message);
+    throw err;
+  }
+  await db.$transaction([
+    db.tripLocation.deleteMany({ where: { tripId } }),
+    db.tripLocation.createMany({ data: rows.map((r) => ({ ...r, tripId })) }),
+  ]);
+}
+
+export async function getTripLocations(
+  db: PrismaClient,
+  studentId: string,
+  tripId: string,
+) {
+  await getOwnedTrip(db, studentId, tripId);
+  return db.tripLocation.findMany({
+    where: { tripId },
+    orderBy: [{ isPrimary: "desc" }, { id: "asc" }],
+    include: { place: { select: { code: true, name: true } } },
+  });
 }
