@@ -1,0 +1,33 @@
+Loaded Prisma config from prisma.config.ts.
+
+Prisma schema loaded from prisma/schema.prisma.
+Datasource "db": PostgreSQL database "neondb", schema "public" at "ep-late-wildflower-b3147rt7.c-4.ap-southeast-1.aws.neon.tech"
+
+8 migrations found in prisma/migrations
+
+Applying migration `20261011081527_trip_location_primary`
+Applying migration `20261011081600_location_primary_rules`
+
+┌─────────────────────────────────────────────────────────┐
+│  Update available 7.10.0 -> 8.0.0-rc.22                 │
+│                                                         │
+│  This is a major update - please follow the guide at    │
+│  https://pris.ly/d/major-version-upgrade                │
+│                                                         │
+│  Run the following to update                            │
+│    npm i --save-dev prisma@latest                       │
+│    npm i @prisma/client@latest                          │
+└─────────────────────────────────────────────────────────┘
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20261011081527_trip_location_primary/
+    └─ migration.sql
+  └─ 20261011081600_location_primary_rules/
+    └─ migration.sql
+
+All migrations have been successfully applied.
+Loaded Prisma config from prisma.config.ts.
+
+No difference detected.
+
