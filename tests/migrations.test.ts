@@ -326,7 +326,7 @@ describe("location rules", () => {
     ).resolves.toBeTruthy();
     await expect(loc(t, { kind: "CUSTOM" })).rejects.toThrow();
     await expect(
-      loc(t, { kind: "CUSTOM", label: "Near Sitara Market" }),
+      loc(t, { kind: "CUSTOM", label: "Near Sitara Market", lat: 33.65, lng: 72.96 }),
     ).resolves.toBeTruthy();
   });
   it("accepts null radius (as much as possible) and rejects negative", async () => {
@@ -538,5 +538,121 @@ describe("draft trips", () => {
         [tid],
       ),
     ).resolves.toBeTruthy();
+  });
+});
+
+describe("location rules for the Part 5 location system", () => {
+  const loc = (tripId: string, o: Record<string, unknown>) => {
+    const v = {
+      role: "PICKUP",
+      kind: "SECTOR",
+      placeId: "seed_SECTOR_G-13/1",
+      lat: null,
+      lng: null,
+      label: null,
+      radiusM: 2000,
+      isPrimary: false,
+      ...o,
+    };
+    return db.query(
+      `INSERT INTO "TripLocation" ("id","tripId","role","kind","placeId","lat","lng","label","radiusM","isPrimary")
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`,
+      [
+        id("l"),
+        tripId,
+        v.role,
+        v.kind,
+        v.placeId,
+        v.lat,
+        v.lng,
+        v.label,
+        v.radiusM,
+        v.isPrimary,
+      ],
+    );
+  };
+
+  it("allows one primary per trip and role, but not two", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(loc(t, { isPrimary: true })).resolves.toBeTruthy();
+    await expect(
+      loc(t, { isPrimary: true, placeId: "seed_SECTOR_G-13/2" }),
+    ).rejects.toThrow();
+    await expect(
+      loc(t, { isPrimary: false, placeId: "seed_SECTOR_G-13/2", radiusM: 0 }),
+    ).resolves.toBeTruthy();
+    await expect(
+      loc(t, {
+        role: "DROPOFF",
+        kind: "NUST_GENERAL",
+        placeId: null,
+        isPrimary: false,
+        radiusM: 0,
+      }),
+    ).resolves.toBeTruthy();
+  });
+
+  it("lets two different trips each have their own primary", async () => {
+    const s = await addStudent();
+    const [a, b] = [await addTrip(s), await addTrip(s)];
+    await expect(loc(a, { isPrimary: true })).resolves.toBeTruthy();
+    await expect(loc(b, { isPrimary: true })).resolves.toBeTruthy();
+  });
+
+  it("only sectors, map points and custom places can be primary", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(
+      loc(t, { role: "DROPOFF", kind: "NUST_GENERAL", placeId: null, isPrimary: true }),
+    ).rejects.toThrow();
+    await expect(
+      loc(t, {
+        role: "DROPOFF",
+        kind: "NUST_DEPARTMENT",
+        placeId: "seed_DEPT_SEECS",
+        isPrimary: true,
+      }),
+    ).rejects.toThrow();
+  });
+
+  it("requires coordinates for map points and custom places", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(
+      loc(t, { kind: "CUSTOM", placeId: null, label: "Sitara Market" }),
+    ).rejects.toThrow();
+    await expect(
+      loc(t, { kind: "MAP_POINT", placeId: null, lat: 33.65 }),
+    ).rejects.toThrow();
+    await expect(
+      loc(t, {
+        kind: "MAP_POINT",
+        placeId: null,
+        lat: 33.65,
+        lng: 72.96,
+        isPrimary: true,
+      }),
+    ).resolves.toBeTruthy();
+  });
+
+  it("never stores exact coordinates on sector or NUST place rows (privacy)", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(loc(t, { kind: "SECTOR", lat: 33.64, lng: 72.96 })).rejects.toThrow();
+    await expect(
+      loc(t, {
+        role: "DROPOFF",
+        kind: "NUST_GATE",
+        placeId: "seed_GATE_1",
+        lat: 33.64,
+        lng: 72.99,
+      }),
+    ).rejects.toThrow();
+    await expect(
+      loc(t, {
+        role: "DROPOFF",
+        kind: "NUST_GENERAL",
+        placeId: null,
+        lat: 33.64,
+        lng: 72.99,
+      }),
+    ).rejects.toThrow();
   });
 });
