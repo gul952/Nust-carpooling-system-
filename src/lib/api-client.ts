@@ -37,3 +37,34 @@ export async function postJson<T = Record<string, unknown>>(
     };
   }
 }
+
+/** PUT variant of postJson. */
+export async function putJson<T = Record<string, unknown>>(
+  url: string,
+  body?: unknown,
+): Promise<ApiResult<T>> {
+  try {
+    const res = await fetch(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body ?? {}),
+    });
+    const json = await res.json().catch(() => null);
+    if (res.ok && json?.ok) return { ok: true, data: json as T };
+    return {
+      ok: false,
+      error: json?.error ?? {
+        code: "SERVER_ERROR",
+        message: "Something went wrong. Please try again.",
+      },
+    };
+  } catch {
+    return {
+      ok: false,
+      error: {
+        code: "NETWORK",
+        message: "Could not reach the server. Check your connection.",
+      },
+    };
+  }
+}

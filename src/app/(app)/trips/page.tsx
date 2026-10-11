@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
+import { describeLocations } from "@/lib/trips/locations";
 import { DIRECTION_LABEL, describeSchedule } from "@/lib/trips/schedule";
 import { listTrips } from "@/lib/trips/service";
 import { DeleteTripButton } from "./DeleteTripButton";
@@ -62,6 +63,7 @@ async function TripsContent() {
         <ul className="mt-6 flex flex-col gap-4">
           {trips.map((t) => {
             const lines = describeSchedule(t.schedule);
+            const where = describeLocations(t.direction, t.locations);
             return (
               <li key={t.id} className="border-border bg-surface rounded-md border p-5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
@@ -94,13 +96,29 @@ async function TripsContent() {
                     <li key={l}>{l}</li>
                   ))}
                 </ul>
+                {where ? (
+                  <p className="mt-2 text-sm">
+                    <span className="text-muted">Area: </span>
+                    {where.home}
+                    <span className="text-muted"> · NUST: </span>
+                    {where.campus}
+                  </p>
+                ) : (
+                  <p className="text-muted mt-2 text-sm">No locations yet.</p>
+                )}
                 {t.status === "DRAFT" && (
                   <p className="text-muted mt-3 text-xs">
-                    Saved as a draft. Pickup areas, vehicle and fare are added in the next
-                    steps before this trip can be matched.
+                    Draft: Schedule ✓ · Locations {where ? "✓" : "○"} · Vehicle and fare ○
+                    (next step). A trip can only be matched once all steps are done.
                   </p>
                 )}
                 <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/trips/${t.id}/locations`}
+                    className="text-brand focus-visible:outline-brand text-sm font-medium underline focus-visible:outline-2"
+                  >
+                    {where ? "Locations" : "Add locations"}
+                  </Link>
                   <Link
                     href={`/trips/${t.id}/edit`}
                     className="text-brand focus-visible:outline-brand text-sm font-medium underline focus-visible:outline-2"
