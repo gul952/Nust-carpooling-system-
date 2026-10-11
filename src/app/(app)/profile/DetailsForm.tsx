@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
-import { compareEmailWithDetails } from "@/lib/nust-email";
+import { compareEmailWithDetails, suggestionsFromEmail } from "@/lib/nust-email";
 
 type Initial = {
   name: string;
@@ -47,6 +47,17 @@ export function DetailsForm({
       }),
     [email, departmentCode, batch, degreeLevel],
   );
+
+  function useEmailValues() {
+    const sug = suggestionsFromEmail(
+      email,
+      departments.map((d) => d.code),
+    );
+    if (!sug) return;
+    if (sug.departmentCode) setDepartmentCode(sug.departmentCode);
+    if (sug.batch) setBatch(String(sug.batch));
+    if (sug.degreeLevel) setDegreeLevel(sug.degreeLevel);
+  }
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -117,6 +128,13 @@ export function DetailsForm({
           {warnings.map((w) => (
             <p key={w}>{w}</p>
           ))}
+          <button
+            type="button"
+            className="mt-2 font-medium underline"
+            onClick={useEmailValues}
+          >
+            Use the values from my email
+          </button>
         </Alert>
       )}
       {error && <Alert>{error}</Alert>}
