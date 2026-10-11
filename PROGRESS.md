@@ -85,9 +85,21 @@ Flow: `/register` (scan ID → confirm details → gender, degree, NUST email, p
 - Verified: 166 tests (19 schedule, 16 trip service, 6 new draft-constraint tests), and a live run with two users: validation errors, role limits, cross-user edit/delete returning 404, and no trip data leaking to another student's edit page.
 - Not in this part (by design): pickup/drop-off locations (Part 5), vehicle, seats and fare (Part 6). Draft trips cannot be matched or activated until those exist.
 
-## Next: Part 5 (Location system)
+## Part 5: Location system (done)
 
-Starts without further input: map picker (Leaflet + OpenStreetMap), sector/gate/department/landmark dropdowns from the seeded places, custom location, pickup radius, multiple selected regions, and NUST drop-off options. Exact points stay private.
+- **Flow:** saving a trip's schedule continues to `/trips/[id]/locations` (step 2 of 3). The trips list shows each trip's area and a draft checklist.
+- **Home side** (where you live): pick a **sector**, drop a **pin on the map** (Leaflet + OpenStreetMap, draggable, "use my location"), or enter a **custom place** (name plus pin). A **radius** (500 m, 1, 2, 3, 5, 10 km or as far as needed) is drawn on the map. Optional **extra sectors** (up to 8) can be added in addition to the radius.
+- **Campus side**: **anywhere at NUST**, or specific gates, schools/departments and landmarks (up to 6), from the seeded places.
+- **Storage rule** (`docs/LOCATIONS.md`): the database roles PICKUP/DROPOFF follow the direction. Changing a trip between "leaving NUST" and the other directions swaps saved roles automatically.
+- **Privacy, enforced in the database:** exact coordinates exist only for map pins and custom places (rounded to about 1 m). Sectors and NUST places never carry private coordinates. Pins outside Islamabad/Rawalpindi are rejected.
+- **New migrations:** `isPrimary` column (generated) and rules (hand-written): one anchor per trip and role, pins need coordinates, no private coordinates on place rows.
+- **API:** `PUT /api/trips/[id]/locations`. **Helpers:** `src/lib/geo.ts` (distance, nearest sector, service area) for the matching engine.
+- Verified: 230 tests (including place seeding, role swaps, round-trips, new database rules) and a live run: validation errors, ownership (404), cross-site (403), signed-out (401), and the pin coordinates never appearing in the trips page.
+- **Not verified here:** how the map looks and feels in a real browser (see the checklist the assistant gave the owner).
+
+## Next: Part 6 (Vehicle, seats and fare)
+
+Starts without further input: vehicle type and seats for providers, vehicle preference for seekers, private fare ranges (separate ranges for Either students come from separate trips), and activating a trip once every step is complete.
 
 ## Needs from the owner (deployment, any time)
 
