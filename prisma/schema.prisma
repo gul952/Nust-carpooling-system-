@@ -270,19 +270,22 @@ model ScheduleSlot {
 /// Pickup and drop-off areas. A trip can have several rows of each role
 /// (e.g. a provider servicing G-13/1, G-13/2 and G-14, and dropping at SEECS and the Main Gate).
 model TripLocation {
-  id      String       @id @default(cuid())
-  tripId  String
-  trip    Trip         @relation(fields: [tripId], references: [id], onDelete: Cascade)
-  role    LocationRole
-  kind    LocationKind
-  placeId String?
-  place   Place?       @relation(fields: [placeId], references: [id])
+  id        String       @id @default(cuid())
+  tripId    String
+  trip      Trip         @relation(fields: [tripId], references: [id], onDelete: Cascade)
+  role      LocationRole
+  kind      LocationKind
+  placeId   String?
+  place     Place?       @relation(fields: [placeId], references: [id])
   /// PRIVATE exact point (map pick or custom). NULL for NUST_GENERAL.
-  lat     Float?
-  lng     Float?
-  label   String?
-  /// 0..N metres, NULL = as much as possible.
-  radiusM Int?
+  lat       Float?
+  lng       Float?
+  label     String?
+  /// 0..N metres, NULL = as much as possible, 0 = exactly this place.
+  radiusM   Int?
+  /// The student's anchor point (what a radius is measured from). At most one per trip and role;
+  /// other rows are extra acceptable places (selected sectors, specific NUST places).
+  isPrimary Boolean      @default(false)
 
   @@index([tripId, role])
   @@index([placeId])
