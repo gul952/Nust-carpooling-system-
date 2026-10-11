@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
-import { parseIdText } from "@/lib/id-ocr";
-import { compareEmailWithDetails, parseNustEmail } from "@/lib/nust-email";
-import { recognizeIdImage } from "@/lib/ocr-client";
+import {
+  compareEmailWithDetails,
+  parseNustEmail,
+  suggestionsFromEmail,
+} from "@/lib/nust-email";
+import { scanIdCard } from "@/lib/ocr-client";
 
 type Dept = { code: string; name: string };
 type Step = "scan" | "confirm" | "account";
@@ -56,8 +59,7 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
     setProgress(0);
     setScanNote(null);
     try {
-      const text = await recognizeIdImage(file, setProgress);
-      const found = parseIdText(text);
+      const found = await scanIdCard(file, setProgress);
       if (found.name) setName(found.name);
       if (
         found.departmentCode &&
@@ -65,6 +67,7 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
       )
         setDepartmentCode(found.departmentCode);
       if (found.batch) setBatch(String(found.batch));
+      if (found.degreeLevel) setDegreeLevel(found.degreeLevel);
       const got = [found.name, found.departmentCode, found.batch].filter(Boolean).length;
       setScanNote(
         got === 3
@@ -86,6 +89,21 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
     setEmail(value);
     const parsed = parseNustEmail(value);
     if (parsed?.degreeLevel && !degreeTouched) setDegreeLevel(parsed.degreeLevel);
+  }
+
+  /** One click fixes a mismatch: the email address is the verified source of truth. */
+  function useEmailValues() {
+    const sug = suggestionsFromEmail(
+      email,
+      departments.map((d) => d.code),
+    );
+    if (!sug) return;
+    if (sug.departmentCode) setDepartmentCode(sug.departmentCode);
+    if (sug.batch) setBatch(String(sug.batch));
+    if (sug.degreeLevel) {
+      setDegreeLevel(sug.degreeLevel);
+      setDegreeTouched(true);
+    }
   }
 
   function confirmDetails() {
@@ -277,13 +295,22 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
           {warnings.map((w) => (
             <p key={w}>{w}</p>
           ))}
-          <button
-            type="button"
-            className="mt-1 font-medium underline"
-            onClick={() => setStep("confirm")}
-          >
-            Review my details
-          </button>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <button
+              type="button"
+              className="font-medium underline"
+              onClick={useEmailValues}
+            >
+              Use the values from my email
+            </button>
+            <button
+              type="button"
+              className="font-medium underline"
+              onClick={() => setStep("confirm")}
+            >
+              Review my details
+            </button>
+          </div>
         </Alert>
       )}
       <Field
