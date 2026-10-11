@@ -99,7 +99,7 @@ Vercel setup so the site is reachable (steps in `docs/DEPLOY.md`). I cannot reac
 ## Known gaps (tracked for later parts)
 
 - **No rate limiting on login or registration yet** (Part 14). Verification codes are already limited.
-- The ID parser is tested only on synthetic cards. A masked photo of a real NUST ID would let me tune it.
+- The ID reader is now validated on **one real SEECS card** (owner's) and synthetic cards. Other departments' cards may have a different layout; more samples would help.
 - In-browser OCR (camera, model download) has not been exercised on a real phone.
 - NBS, S3H etc. may use other email domains; add them with `EXTRA_EMAIL_DOMAINS` once known.
 - `/dashboard` for a logged-out visitor streams a client redirect instead of a 307 (no data is exposed). Part 11 can add a proxy-level redirect.
