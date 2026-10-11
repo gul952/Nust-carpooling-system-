@@ -94,3 +94,24 @@ describe("compareEmailWithDetails", () => {
     expect(compareEmailWithDetails("ali@nust.edu.pk", { batch: 1999 })).toEqual([]);
   });
 });
+
+import { suggestionsFromEmail } from "./nust-email";
+
+describe("suggestionsFromEmail", () => {
+  it("returns department, batch and degree level for the owner's real address", () => {
+    expect(suggestionsFromEmail("gulwarina.bsds24seecs", ["SEECS", "NBS"])).toEqual({
+      departmentCode: "SEECS",
+      batch: 2024,
+      degreeLevel: "BACHELORS",
+    });
+  });
+  it("omits a department that does not exist in the list", () => {
+    expect(suggestionsFromEmail("a.bsds24unknown@x.pk", ["SEECS"])).toEqual({
+      batch: 2024,
+      degreeLevel: "BACHELORS",
+    });
+  });
+  it("returns null for unrecognised addresses", () => {
+    expect(suggestionsFromEmail("ali@nust.edu.pk", ["SEECS"])).toBeNull();
+  });
+});

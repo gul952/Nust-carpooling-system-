@@ -38,8 +38,10 @@ export function isAllowedEmailDomain(
 
 const MASTERS_PROGRAMS = ["ms", "mphil", "phd", "mba", "emba", "llm", "msc", "mpa"];
 
-function degreeLevelFor(program: string): "BACHELORS" | "MASTERS" {
-  return MASTERS_PROGRAMS.includes(program) || /^(ms|phd|mphil)/.test(program)
+/** Degree level implied by a program code such as BSDS (bachelor's) or MSEE / PHD (graduate). */
+export function degreeLevelFor(program: string): "BACHELORS" | "MASTERS" {
+  const p = program.toLowerCase();
+  return MASTERS_PROGRAMS.includes(p) || /^(ms|phd|mphil)/.test(p)
     ? "MASTERS"
     : "BACHELORS";
 }
@@ -107,4 +109,28 @@ export function compareEmailWithDetails(
     );
   }
   return warnings;
+}
+
+export type EmailSuggestions = {
+  departmentCode?: string;
+  batch?: number;
+  degreeLevel?: "BACHELORS" | "MASTERS";
+};
+
+/**
+ * Values the email address implies, limited to departments that exist. Used for the one-click
+ * "use the values from my email" fix when an ID scan or manual entry disagrees with the email.
+ */
+export function suggestionsFromEmail(
+  email: string,
+  validDepartmentCodes: readonly string[],
+): EmailSuggestions | null {
+  const parsed = parseNustEmail(email);
+  if (!parsed) return null;
+  const out: EmailSuggestions = { batch: parsed.batch };
+  if (parsed.degreeLevel) out.degreeLevel = parsed.degreeLevel;
+  if (parsed.departmentCode && validDepartmentCodes.includes(parsed.departmentCode)) {
+    out.departmentCode = parsed.departmentCode;
+  }
+  return out;
 }
