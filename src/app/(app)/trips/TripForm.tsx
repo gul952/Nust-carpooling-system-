@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { DAYS } from "@/config/app";
 import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
-import { postJson } from "@/lib/api-client";
+import { postJson, putJson } from "@/lib/api-client";
 import {
   emptyFormState,
   stateToPayload,
@@ -284,27 +284,9 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
           Cancel
         </Button>
         <Button type="submit" disabled={busy} className="flex-1">
-          {busy ? "Saving…" : tripId ? "Save changes" : "Save trip"}
+          {busy ? "Saving…" : "Save and continue"}
         </Button>
       </div>
     </form>
   );
-}
-
-async function putJson(url: string, body: unknown) {
-  try {
-    const res = await fetch(url, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    const json = await res.json().catch(() => null);
-    if (res.ok && json?.ok) return { ok: true as const };
-    return {
-      ok: false as const,
-      error: json?.error ?? { message: "Something went wrong. Please try again." },
-    };
-  } catch {
-    return { ok: false as const, error: { message: "Could not reach the server." } };
-  }
 }
