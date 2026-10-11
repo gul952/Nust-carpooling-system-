@@ -33,7 +33,7 @@ Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and see
 
 ## Data attribution
 
-Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app must credit OpenStreetMap.
+Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app (Leaflet with OpenStreetMap tiles) must keep the OpenStreetMap attribution visible.
 
 ## Authentication
 
