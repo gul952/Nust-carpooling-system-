@@ -3,17 +3,20 @@
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
+import { DistanceControl } from "@/components/DistanceControl";
 import { LocationMap } from "@/components/LocationMap";
 import { NUST_CENTER } from "@/config/app";
 import { inServiceArea, type LatLng } from "@/lib/geo";
 import { putJson } from "@/lib/api-client";
+import { campusCopy, homeCopy } from "@/lib/trips/location-copy";
 import {
-  RADIUS_CHOICES,
+  MIN_RADIUS_M,
   locationsInputSchema,
   radiusLabel,
-  type Radius,
+  type RegionMode,
 } from "@/lib/trips/locations";
 import {
+  effectiveRadius,
   stateToLocationsPayload,
   type AnchorKind,
   type LocationsFormState,
@@ -39,29 +42,6 @@ type Props = {
 const natural = (a: PlaceOption, b: PlaceOption) =>
   a.name.localeCompare(b.name, undefined, { numeric: true });
 
-function homeCopy(role: "OFFER" | "FIND", direction: Direction) {
-  const leaving = direction === "FROM_NUST";
-  if (direction === "BOTH") {
-    return {
-      title: "Your area near home",
-      help:
-        role === "OFFER"
-          ? "Where you pick students up in the morning and drop them off in the evening."
-          : "Where you want to be picked up in the morning and dropped off in the evening.",
-    };
-  }
-  return {
-    title: leaving
-      ? role === "OFFER"
-        ? "Where can you drop students off?"
-        : "Where do you want to be dropped off?"
-      : role === "OFFER"
-        ? "Where can you pick students up?"
-        : "Where do you want to be picked up?",
-    help: "Your exact point is never shown to others. They only see the general area.",
-  };
-}
-
 export function LocationsForm({ tripId, role, direction, places, initial }: Props) {
   const router = useRouter();
   const [s, setS] = useState<LocationsFormState>(initial);
@@ -76,8 +56,10 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
   );
   const byCode = useMemo(() => new Map(places.map((p) => [p.code, p])), [places]);
   const copy = homeCopy(role, direction);
+  const campusText = campusCopy(role, direction);
   const patch = (p: Partial<LocationsFormState>) => setS((c) => ({ ...c, ...p }));
 
+  // The main point: a sector's centre, or the pin.
   const sectorPoint =
     s.anchorKind === "SECTOR" && s.sectorCode ? byCode.get(s.sectorCode) : undefined;
   const pin: LatLng | null =
@@ -86,11 +68,21 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         ? { lat: sectorPoint.lat, lng: sectorPoint.lng }
         : null
       : s.pin;
-  const mapRadius = pin && s.radius !== "ANY" ? s.radius : null;
-  const extraPoints = s.regions.flatMap((c) => {
-    const p = byCode.get(c);
-    return p ? [{ lat: p.lat, lng: p.lng }] : [];
-  });
+
+  // The distance the form currently describes, as a number when it is usable.
+  const eff = effectiveRadius(s);
+  const numericRadius = eff !== "ANY" && eff >= MIN_RADIUS_M ? eff : null;
+  const aroundSectors = s.regions.length > 0 && s.regionMode === "RADIUS";
+  const showDistance = !!pin || aroundSectors || s.regions.length === 0;
+
+  const extraPoints = useMemo(
+    () =>
+      s.regions.flatMap((c) => {
+        const p = byCode.get(c);
+        return p ? [{ lat: p.lat, lng: p.lng }] : [];
+      }),
+    [s.regions, byCode],
+  );
 
   const matches = q.trim()
     ? sectors
@@ -145,9 +137,14 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
     } else setProblems([res.error.message]);
   }
 
+  const aroundLabel =
+    eff === "ANY"
+      ? "As far as needed from each"
+      : copy.withRadiusLabel(radiusLabel(numericRadius ?? 2000));
+
   return (
     <form onSubmit={submit} className="flex flex-col gap-10" noValidate>
-      <section aria-labelledby="home" className="flex flex-col gap-4">
+      <section aria-labelledby="home" className="flex flex-col gap-6">
         <div>
           <h2 id="home" className="text-lg font-semibold">
             {copy.title}
@@ -155,107 +152,85 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
           <p className="text-muted text-sm">{copy.help}</p>
         </div>
 
-        <Choice<AnchorKind>
-          name="anchorKind"
-          legend="How do you want to set it?"
-          columns={3}
-          value={s.anchorKind}
-          options={[
-            { value: "SECTOR", label: "Choose a sector" },
-            { value: "MAP_POINT", label: "Pin on the map" },
-            { value: "CUSTOM", label: "Custom place" },
-          ]}
-          onChange={(anchorKind) => patch({ anchorKind })}
-        />
+        <div className="flex flex-col gap-4">
+          <Choice<AnchorKind>
+            name="anchorKind"
+            legend="Your main spot"
+            columns={3}
+            value={s.anchorKind}
+            options={[
+              { value: "SECTOR", label: "Choose a sector" },
+              { value: "MAP_POINT", label: "Pin on the map" },
+              { value: "CUSTOM", label: "Custom place" },
+            ]}
+            onChange={(anchorKind) => patch({ anchorKind })}
+          />
 
-        {s.anchorKind === "SECTOR" ? (
-          <Field
-            label="Sector"
-            htmlFor="sector"
-            hint="The centre of the sector is used for matching."
-          >
-            <Select
-              id="sector"
-              value={s.sectorCode}
-              onChange={(e) => patch({ sectorCode: e.target.value })}
+          {s.anchorKind === "SECTOR" ? (
+            <Field
+              label="Sector"
+              htmlFor="sector"
+              hint="The centre of the sector is used for matching."
             >
-              <option value="">Select a sector</option>
-              {sectors.map((p) => (
-                <option key={p.code} value={p.code}>
-                  {p.name}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        ) : (
-          <div className="flex flex-col gap-3">
-            {s.anchorKind === "CUSTOM" && (
-              <Field
-                label="Name of the place"
-                htmlFor="custom-label"
-                hint="For example: Near Sitara Market, Bahria Town Phase 4"
+              <Select
+                id="sector"
+                value={s.sectorCode}
+                onChange={(e) => patch({ sectorCode: e.target.value })}
               >
-                <Input
-                  id="custom-label"
-                  value={s.label}
-                  onChange={(e) => patch({ label: e.target.value })}
-                />
-              </Field>
-            )}
-            <p className="text-muted text-sm">
-              Tap the map to drop a pin, then drag it to adjust.
-              {s.pin ? " Pin placed." : ""}
-            </p>
-            <div>
-              <Button type="button" variant="secondary" onClick={useMyLocation}>
-                Use my current location
-              </Button>
+                <option value="">Select a sector</option>
+                {sectors.map((p) => (
+                  <option key={p.code} value={p.code}>
+                    {p.name}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {s.anchorKind === "CUSTOM" && (
+                <Field
+                  label="Name of the place"
+                  htmlFor="custom-label"
+                  hint="For example: Near Sitara Market, Bahria Town Phase 4"
+                >
+                  <Input
+                    id="custom-label"
+                    value={s.label}
+                    onChange={(e) => patch({ label: e.target.value })}
+                  />
+                </Field>
+              )}
+              <p className="text-muted text-sm">
+                Tap the map to drop a pin, then drag it to adjust.
+                {s.pin ? " Pin placed." : ""}
+              </p>
+              <div>
+                <Button type="button" variant="secondary" onClick={useMyLocation}>
+                  Use my current location
+                </Button>
+              </div>
+              {geoNote && <Alert tone="info">{geoNote}</Alert>}
             </div>
-            {geoNote && <Alert tone="info">{geoNote}</Alert>}
-          </div>
-        )}
+          )}
+        </div>
 
         <LocationMap
           center={pin ?? NUST_CENTER}
           pin={pin}
-          radiusM={mapRadius}
+          radiusM={pin ? numericRadius : null}
           extraPoints={extraPoints}
+          extraRadiusM={aroundSectors ? numericRadius : null}
           onPick={s.anchorKind === "SECTOR" ? undefined : (p) => patch({ pin: p })}
           label="Map for choosing your area"
         />
 
-        <Field
-          label="How far will you travel to meet?"
-          htmlFor="radius"
-          hint="Students whose pickup is within this distance of your point can match with you."
-        >
-          <Select
-            id="radius"
-            value={String(s.radius)}
-            onChange={(e) =>
-              patch({
-                radius: (e.target.value === "ANY"
-                  ? "ANY"
-                  : Number(e.target.value)) as Radius,
-              })
-            }
-          >
-            {RADIUS_CHOICES.map((r) => (
-              <option key={String(r)} value={String(r)}>
-                {radiusLabel(r)}
-              </option>
-            ))}
-          </Select>
-        </Field>
-
-        <div className="flex flex-col gap-2">
-          <label htmlFor="extra" className="text-sm font-medium">
-            Also include these sectors (optional)
-          </label>
-          <p className="text-muted text-xs">
-            Add sectors you are happy to serve or be picked up in, in addition to the
-            distance above.
-          </p>
+        <div className="flex flex-col gap-3">
+          <div>
+            <label htmlFor="extra" className="text-sm font-medium">
+              {copy.extraTitle} (optional)
+            </label>
+            <p className="text-muted text-xs">{copy.extraHelp}</p>
+          </div>
           {s.regions.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Selected sectors">
               {s.regions.map((c) => (
@@ -274,7 +249,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
           )}
           <Input
             id="extra"
-            placeholder="Search, e.g. G-14"
+            placeholder={copy.searchPlaceholder}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             autoComplete="off"
@@ -298,19 +273,46 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
               ))}
             </ul>
           )}
+
+          {s.regions.length > 0 && (
+            <Choice<RegionMode>
+              name="regionMode"
+              legend={copy.modeQuestion}
+              value={s.regionMode}
+              options={[
+                { value: "EXACT", label: copy.onlyLabel },
+                { value: "RADIUS", label: aroundLabel },
+              ]}
+              onChange={(regionMode) => patch({ regionMode })}
+            />
+          )}
         </div>
+
+        {showDistance && (
+          <DistanceControl
+            side={role}
+            label={copy.radiusLabel}
+            hint={
+              aroundSectors && !pin
+                ? "This distance is applied around each sector you chose."
+                : aroundSectors
+                  ? `${copy.radiusHint} It is also applied around each extra sector.`
+                  : copy.radiusHint
+            }
+            radius={s.radius}
+            customText={s.customText}
+            onChange={({ radius, customText }) => patch({ radius, customText })}
+            measuredFromSector={s.anchorKind === "SECTOR" || aroundSectors}
+          />
+        )}
       </section>
 
       <section aria-labelledby="campus" className="flex flex-col gap-4">
         <div>
           <h2 id="campus" className="text-lg font-semibold">
-            {direction === "FROM_NUST"
-              ? "Where at NUST do you start?"
-              : "Where at NUST are you going?"}
+            {campusText.title}
           </h2>
-          <p className="text-muted text-sm">
-            Anywhere is the most flexible. Choose specific places if it matters.
-          </p>
+          <p className="text-muted text-sm">{campusText.help}</p>
         </div>
         <Choice<"yes" | "no">
           name="anywhere"
