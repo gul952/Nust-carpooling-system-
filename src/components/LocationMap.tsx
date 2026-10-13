@@ -13,6 +13,8 @@ type Props = {
   radiusM?: number | null;
   /** Small dots for extra selected sectors. */
   extraPoints?: LatLng[];
+  /** Draws a circle of this radius around each extra sector ("around each sector" mode). */
+  extraRadiusM?: number | null;
   /** When set, tapping the map or dragging the marker picks a point. */
   onPick?: (p: LatLng) => void;
   label: string;
@@ -31,6 +33,7 @@ export function LocationMap({
   pin,
   radiusM,
   extraPoints = [],
+  extraRadiusM,
   onPick,
   label,
   className = "",
@@ -130,12 +133,23 @@ export function LocationMap({
     }
   }, [ready, pin, radiusM, onPick]);
 
-  // Extra selected sectors as small dots.
+  // Extra selected sectors: dots, plus a circle around each when a distance applies to them.
+  const extraKey = `${extraPoints.map((p) => `${p.lat},${p.lng}`).join("|")}#${extraRadiusM ?? ""}`;
   useEffect(() => {
     const s = state.current;
     if (!ready || !s) return;
     s.extras.clearLayers();
     for (const p of extraPoints) {
+      if (extraRadiusM && extraRadiusM > 0) {
+        s.L.circle([p.lat, p.lng], {
+          radius: extraRadiusM,
+          color: BRAND,
+          weight: 1.5,
+          dashArray: "4 4",
+          fillColor: "#f59e0b",
+          fillOpacity: 0.12,
+        }).addTo(s.extras);
+      }
       s.L.circleMarker([p.lat, p.lng], {
         radius: 7,
         color: BRAND,
@@ -144,7 +158,16 @@ export function LocationMap({
         fillOpacity: 0.9,
       }).addTo(s.extras);
     }
-  }, [ready, extraPoints]);
+    // With no main point, frame the chosen sectors.
+    if (!pin && extraPoints.length > 0) {
+      const bounds = s.L.latLngBounds(
+        extraPoints.map((p) => [p.lat, p.lng] as [number, number]),
+      );
+      s.map.fitBounds(bounds.pad(0.4), { maxZoom: 14 });
+    }
+    // extraKey captures the points and radius; the arrays themselves change identity every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, extraKey, pin]);
 
   return (
     <div
