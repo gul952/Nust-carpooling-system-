@@ -97,6 +97,17 @@ Flow: `/register` (scan ID → confirm details → gender, degree, NUST email, p
 - Verified: 230 tests (including place seeding, role swaps, round-trips, new database rules) and a live run: validation errors, ownership (404), cross-site (403), signed-out (401), and the pin coordinates never appearing in the trips page.
 - **Not verified here:** how the map looks and feels in a real browser (see the checklist the assistant gave the owner).
 
+## Part 5 follow-up: distances and wording (done)
+
+Owner feedback after trying Part 5:
+
+- **Typed distance** added, from **100 m to 30 km** ("150 m", "1.5 km"), plus a 200 m quick pick. 100 m is the floor because pin accuracy is about 10-30 m; the database enforces 100 m-30 km so there is always some flexibility.
+- **Wording personalised** to provider or seeker and to the trip's direction (picking up, dropping off, both). The generic "happy to serve ... in addition to the distance above" text is gone.
+- **Sector choice with a toggle**: when sectors are added, "Only these sectors" or "Within the distance of each" (the distance is applied automatically around every chosen sector, drawn on the map).
+- **Approximate walking or driving time** shown next to a distance.
+- Researched how others do it: walking tolerance of about 400 m (800 m maximum), a 300 m example limit in a ride-sharing patent, and matching designs with a rider radius plus a driver detour radius where either side can bridge the gap. Recorded as the matching rule for Part 7 in `docs/LOCATIONS.md`.
+- New migration `radius_limits`; 266 tests; a live run confirmed the wording per side, the limits (0, 99 and 30001 refused), and the toggle round trip.
+
 ## Next: Part 6 (Vehicle, seats and fare)
 
 Starts without further input: vehicle type and seats for providers, vehicle preference for seekers, private fare ranges (separate ranges for Either students come from separate trips), and activating a trip once every step is complete.
