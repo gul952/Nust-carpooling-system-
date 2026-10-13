@@ -17,8 +17,8 @@ export const SCORE_WEIGHTS = {
 /** Plan section 19: selectable time flexibility, in minutes. null = "as much as possible". */
 export const TIME_FLEXIBILITY_OPTIONS = [0, 10, 20, 30, 40, 60, null] as const;
 
-/** Plan section 14: selectable pickup/drop-off radius, in metres. null = "as much as possible". */
-export const RADIUS_OPTIONS_M = [500, 1000, 2000, 3000, 5000, 10000, null] as const;
+/** Plan section 14 (200 m added at the owner's request): quick-pick radius options in metres. null = "as much as possible". */
+export const RADIUS_OPTIONS_M = [200, 500, 1000, 2000, 3000, 5000, 10000, null] as const;
 
 export const GENDERS = ["MALE", "FEMALE"] as const;
 export const DEGREE_LEVELS = ["BACHELORS", "MASTERS"] as const;
