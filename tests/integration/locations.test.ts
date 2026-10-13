@@ -210,6 +210,109 @@ describe("setTripLocations", () => {
   });
 });
 
+describe("distance options", () => {
+  it("stores a typed distance (150 m) on the anchor", async () => {
+    const t = await createTrip(tdb.prisma, alice, week("TO_NUST"));
+    await setTripLocations(
+      tdb.prisma,
+      alice.id,
+      t.id,
+      provider({
+        home: { anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" }, radius: 150 },
+      }),
+    );
+    const rows = await getTripLocations(tdb.prisma, alice.id, t.id);
+    expect(rows.find((r) => r.isPrimary)?.radiusM).toBe(150);
+    expect(locationsStateFromRows("TO_NUST", rows)).toMatchObject({
+      radius: 150,
+      customText: "150 m",
+    });
+  });
+
+  it("applies the distance around every chosen sector in RADIUS mode and restores the toggle", async () => {
+    const t = await createTrip(tdb.prisma, alice, week("TO_NUST"));
+    await setTripLocations(
+      tdb.prisma,
+      alice.id,
+      t.id,
+      provider({
+        home: {
+          anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+          radius: 1500,
+          regions: ["SECTOR_G-13/2", "SECTOR_G-14"],
+          regionMode: "RADIUS",
+        },
+      }),
+    );
+    const rows = await getTripLocations(tdb.prisma, alice.id, t.id);
+    expect(rows.filter((r) => r.role === "PICKUP").map((r) => r.radiusM)).toEqual([
+      1500, 1500, 1500,
+    ]);
+    const state = locationsStateFromRows("TO_NUST", rows);
+    expect(state).toMatchObject({
+      regionMode: "RADIUS",
+      radius: 1500,
+      customText: "1.5 km",
+    });
+    expect(locationsInputSchema.parse(stateToLocationsPayload(state))).toEqual(
+      provider({
+        home: {
+          anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+          radius: 1500,
+          regions: ["SECTOR_G-13/2", "SECTOR_G-14"],
+          regionMode: "RADIUS",
+        },
+      }),
+    );
+  });
+
+  it("supports sectors only with a distance around each", async () => {
+    const t = await createTrip(tdb.prisma, alice, week("TO_NUST"));
+    await setTripLocations(
+      tdb.prisma,
+      alice.id,
+      t.id,
+      locationsInputSchema.parse({
+        home: {
+          regions: ["SECTOR_G-13/1", "SECTOR_G-14"],
+          radius: 800,
+          regionMode: "RADIUS",
+        },
+        campus: { anywhere: true },
+      }),
+    );
+    const rows = await getTripLocations(tdb.prisma, alice.id, t.id);
+    expect(rows.some((r) => r.isPrimary)).toBe(false);
+    expect(rows.filter((r) => r.role === "PICKUP").map((r) => r.radiusM)).toEqual([
+      800, 800,
+    ]);
+    expect(locationsStateFromRows("TO_NUST", rows)).toMatchObject({
+      regionMode: "RADIUS",
+      radius: 800,
+      customText: "800 m",
+    });
+  });
+
+  it("keeps 'only these sectors' as exact (0) and still supports as far as needed", async () => {
+    const t = await createTrip(tdb.prisma, alice, week("TO_NUST"));
+    await setTripLocations(
+      tdb.prisma,
+      alice.id,
+      t.id,
+      provider({
+        home: {
+          anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+          radius: "ANY",
+          regions: ["SECTOR_G-14"],
+        },
+      }),
+    );
+    const rows = await getTripLocations(tdb.prisma, alice.id, t.id);
+    expect(rows.find((r) => r.isPrimary)?.radiusM).toBeNull();
+    expect(rows.find((r) => !r.isPrimary && r.role === "PICKUP")?.radiusM).toBe(0);
+  });
+});
+
 describe("changing a trip's direction keeps locations meaningful", () => {
   it("swaps roles when switching between leaving NUST and going to NUST, and back", async () => {
     const t = await createTrip(tdb.prisma, alice, week("TO_NUST"));

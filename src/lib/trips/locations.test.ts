@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
+  MIN_RADIUS_M,
+  MAX_RADIUS_M,
+  parseDistance,
+  travelHint,
   buildLocationRows,
   describeLocations,
   locationRoles,
@@ -35,7 +39,9 @@ const messages = (input: unknown) => {
 
 describe("radius helpers", () => {
   it("labels distances", () => {
+    expect(radiusLabel(150)).toBe("150 m");
     expect(radiusLabel(500)).toBe("500 m");
+    expect(radiusLabel(2500)).toBe("2.5 km");
     expect(radiusLabel(2000)).toBe("2 km");
     expect(radiusLabel("ANY")).toMatch(/needed/);
   });
@@ -127,23 +133,37 @@ describe("locationsInputSchema", () => {
       locationsInputSchema.safeParse(valid({ campus: { anywhere: true } })).success,
     ).toBe(true);
   });
-  it("accepts every radius option including 'as far as needed', and rejects others", () => {
-    for (const radius of [500, 1000, 2000, 3000, 5000, 10000, "ANY"]) {
+  const withRadius = (radius: unknown) =>
+    valid({ home: { anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" }, radius } });
+
+  it("accepts every quick-pick distance, 'as far as needed', and any typed distance from 100 m to 30 km", () => {
+    for (const radius of [
+      200,
+      500,
+      1000,
+      2000,
+      3000,
+      5000,
+      10000,
+      "ANY",
+      100,
+      150,
+      1500,
+      2750,
+      30000,
+    ]) {
       expect(
-        locationsInputSchema.safeParse(
-          valid({
-            home: { anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" }, radius },
-          }),
-        ).success,
+        locationsInputSchema.safeParse(withRadius(radius)).success,
+        String(radius),
       ).toBe(true);
     }
-    expect(
-      locationsInputSchema.safeParse(
-        valid({
-          home: { anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" }, radius: 1500 },
-        }),
-      ).success,
-    ).toBe(false);
+  });
+  it("always keeps some flexibility: nothing below 100 m, nothing above 30 km, whole metres only", () => {
+    expect(messages(withRadius(99)).join()).toMatch(/at least 100 m/);
+    expect(messages(withRadius(0)).join()).toMatch(/at least 100 m/);
+    expect(messages(withRadius(-50)).join()).toMatch(/at least 100 m/);
+    expect(messages(withRadius(30001)).join()).toMatch(/at most 30 km/);
+    expect(messages(withRadius(150.5)).join()).toMatch(/whole number/);
   });
   it("defaults the radius to 2 km", () => {
     expect(
@@ -351,5 +371,161 @@ describe("describeLocations", () => {
   });
   it("returns null with no rows", () => {
     expect(describeLocations("TO_NUST", [])).toBeNull();
+  });
+});
+
+describe("limits", () => {
+  it("are 100 m and 30 km", () => {
+    expect(MIN_RADIUS_M).toBe(100);
+    expect(MAX_RADIUS_M).toBe(30000);
+  });
+});
+
+describe("parseDistance (what people type)", () => {
+  it("reads metres and kilometres with units", () => {
+    expect(parseDistance("150 m")).toBe(150);
+    expect(parseDistance("150m")).toBe(150);
+    expect(parseDistance("200 meters")).toBe(200);
+    expect(parseDistance("1.5 km")).toBe(1500);
+    expect(parseDistance("2km")).toBe(2000);
+    expect(parseDistance("2,5 km")).toBe(2500);
+    expect(parseDistance("3 Kilometres")).toBe(3000);
+    expect(parseDistance("  750 M  ")).toBe(750);
+  });
+  it("guesses the unit when there is none: under 100 means km, otherwise metres", () => {
+    expect(parseDistance("2")).toBe(2000);
+    expect(parseDistance("2.5")).toBe(2500);
+    expect(parseDistance("150")).toBe(150);
+    expect(parseDistance("300")).toBe(300);
+    expect(parseDistance("100")).toBe(100);
+  });
+  it("rejects anything that is not a distance", () => {
+    for (const bad of [
+      "",
+      "   ",
+      "abc",
+      "1.2.3 km",
+      "-5 m",
+      "5 miles",
+      "km",
+      "10 m away",
+    ]) {
+      expect(parseDistance(bad), bad).toBeNull();
+    }
+  });
+  it("feeds the schema: a typed 150 m is accepted, a typed 50 m is refused", () => {
+    expect(
+      locationsInputSchema.safeParse(
+        valid({
+          home: {
+            anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+            radius: parseDistance("150 m"),
+          },
+        }),
+      ).success,
+    ).toBe(true);
+    expect(
+      locationsInputSchema.safeParse(
+        valid({
+          home: {
+            anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+            radius: parseDistance("50 m"),
+          },
+        }),
+      ).success,
+    ).toBe(false);
+  });
+});
+
+describe("travelHint", () => {
+  it("gives seekers a walking time for short distances and a car time for long ones", () => {
+    expect(travelHint("FIND", 100)).toBe("about 2 min walk");
+    expect(travelHint("FIND", 500)).toBe("about 8 min walk");
+    expect(travelHint("FIND", 2000)).toBe("about 33 min walk");
+    expect(travelHint("FIND", 5000)).toBe("about 16 min by car");
+  });
+  it("always gives providers a driving time", () => {
+    expect(travelHint("OFFER", 500)).toBe("about 2 min drive");
+    expect(travelHint("OFFER", 2000)).toBe("about 6 min drive");
+  });
+  it("has no hint for 'as far as needed'", () => {
+    expect(travelHint("FIND", "ANY")).toBeNull();
+    expect(travelHint("OFFER", "ANY")).toBeNull();
+  });
+});
+
+describe("sectors: only these, or a distance around each", () => {
+  const norm = (home: Record<string, unknown>) =>
+    locationsInputSchema.parse({ home, campus: { anywhere: true } });
+
+  it("EXACT (default) means only the chosen sectors", () => {
+    const r = norm({
+      anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+      radius: 2000,
+      regions: ["SECTOR_G-14"],
+    });
+    expect(r.home.regionRadiusM).toBe(0);
+    expect(r.home.radiusM).toBe(2000);
+  });
+  it("RADIUS applies the same distance automatically around every chosen sector", () => {
+    const r = norm({
+      anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+      radius: 1500,
+      regions: ["SECTOR_G-14"],
+      regionMode: "RADIUS",
+    });
+    expect(r.home.regionRadiusM).toBe(1500);
+    expect(r.home.radiusM).toBe(1500);
+  });
+  it("RADIUS works with sectors only (no main point) and with 'as far as needed'", () => {
+    expect(
+      norm({ regions: ["SECTOR_G-14"], radius: 800, regionMode: "RADIUS" }).home,
+    ).toMatchObject({ radiusM: 0, regionRadiusM: 800 });
+    expect(
+      norm({ regions: ["SECTOR_G-14"], radius: "ANY", regionMode: "RADIUS" }).home
+        .regionRadiusM,
+    ).toBeNull();
+  });
+  it("rows carry the distance: sector rows get it only in RADIUS mode", () => {
+    const rows = (mode: string) =>
+      buildLocationRows(
+        "TO_NUST",
+        norm({
+          anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+          radius: 1500,
+          regions: ["SECTOR_G-13/2", "SECTOR_G-14"],
+          regionMode: mode,
+        }),
+        places,
+      );
+    expect(
+      rows("EXACT")
+        .filter((r) => !r.isPrimary && r.role === "PICKUP")
+        .map((r) => r.radiusM),
+    ).toEqual([0, 0]);
+    expect(
+      rows("RADIUS")
+        .filter((r) => !r.isPrimary && r.role === "PICKUP")
+        .map((r) => r.radiusM),
+    ).toEqual([1500, 1500]);
+    expect(rows("RADIUS").find((r) => r.isPrimary)?.radiusM).toBe(1500);
+  });
+  it("summarises the area around each sector", () => {
+    const rows = buildLocationRows(
+      "TO_NUST",
+      norm({
+        anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" },
+        radius: 1500,
+        regions: ["SECTOR_G-13/2", "SECTOR_G-14"],
+        regionMode: "RADIUS",
+      }),
+      places,
+    ).map((r) => ({
+      ...r,
+      place: [...places.values()].find((p) => p.id === r.placeId) ?? null,
+    }));
+    expect(describeLocations("TO_NUST", rows)?.home).toBe(
+      "G-13/1 (within 1.5 km) + G-13/2, G-14 (each within 1.5 km)",
+    );
   });
 });
