@@ -656,3 +656,48 @@ describe("location rules for the Part 5 location system", () => {
     ).rejects.toThrow();
   });
 });
+
+describe("distance limits (always some flexibility)", () => {
+  const loc = (tripId: string, o: Record<string, unknown>) => {
+    const v = {
+      role: "PICKUP",
+      kind: "SECTOR",
+      placeId: "seed_SECTOR_G-13/1",
+      radiusM: 2000,
+      isPrimary: false,
+      ...o,
+    };
+    return db.query(
+      `INSERT INTO "TripLocation" ("id","tripId","role","kind","placeId","radiusM","isPrimary") VALUES ($1,$2,$3,$4,$5,$6,$7)`,
+      [id("l"), tripId, v.role, v.kind, v.placeId, v.radiusM, v.isPrimary],
+    );
+  };
+
+  it("accepts 100 m, 150 m, 30 km, 'as far as needed' (NULL) and 'exactly this place' (0) on extra rows", async () => {
+    const t = await addTrip(await addStudent());
+    for (const r of [100, 150, 200, 30000, null, 0]) {
+      await expect(
+        loc(t, { radiusM: r, placeId: "seed_SECTOR_G-13/2" }),
+        String(r),
+      ).resolves.toBeTruthy();
+    }
+  });
+
+  it("rejects distances below 100 m or above 30 km", async () => {
+    const t = await addTrip(await addStudent());
+    for (const r of [1, 50, 99, 30001, 100000]) {
+      await expect(loc(t, { radiusM: r }), String(r)).rejects.toThrow();
+    }
+  });
+
+  it("never lets the anchor point have an exact-only (0) distance", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(loc(t, { isPrimary: true, radiusM: 0 })).rejects.toThrow();
+    await expect(loc(t, { isPrimary: true, radiusM: 150 })).resolves.toBeTruthy();
+  });
+
+  it("allows an anchor with 'as far as needed' (NULL)", async () => {
+    const t = await addTrip(await addStudent());
+    await expect(loc(t, { isPrimary: true, radiusM: null })).resolves.toBeTruthy();
+  });
+});
