@@ -108,9 +108,26 @@ Owner feedback after trying Part 5:
 - Researched how others do it: walking tolerance of about 400 m (800 m maximum), a 300 m example limit in a ride-sharing patent, and matching designs with a rider radius plus a driver detour radius where either side can bridge the gap. Recorded as the matching rule for Part 7 in `docs/LOCATIONS.md`.
 - New migration `radius_limits`; 266 tests; a live run confirmed the wording per side, the limits (0, 99 and 30001 refused), and the toggle round trip.
 
-## Next: Part 6 (Vehicle, seats and fare)
+## Part 6: Vehicle, seats and fare, and activating trips (done)
 
-Starts without further input: vehicle type and seats for providers, vehicle preference for seekers, private fare ranges (separate ranges for Either students come from separate trips), and activating a trip once every step is complete.
+- **Step 3 of 3** (`/trips/[id]/vehicle`), personalised to the side:
+  - **Provider:** vehicle (car or motorbike) and passenger seats (a car offers 1 to 6, a motorbike exactly 1), plus a private fare range ("Lowest fare you'd accept" / "Highest fare you'd like").
+  - **Seeker:** a vehicle preference (car, motorbike or either; soft, never a requirement), plus a private fare range ("Lowest fare you'd be comfortable paying" / "Most you're willing to pay").
+- **Fare:** whole rupees, per person for one one-way ride, Rs. 0 to 20,000, highest not below lowest. Shown only to its owner on their own trips list. Nothing exposes it to others.
+- **Activation:** a trip becomes matchable only when every step is done (schedule, locations, vehicle and fare). The trips list shows a checklist, **Continue setup**, **Activate trip**, **Pause** and **Resume**. "Save and activate trip" appears on the vehicle step when the other steps are done. The database independently refuses an ACTIVE trip without fare and vehicle.
+- **Seats:** `seatsAvailable = totalSeats minus confirmed passengers`; the seat count cannot drop below the number already confirmed; a trip with no seats left is shown as "Active · Full". Confirmations themselves arrive in Part 10.
+- A draft that switches side (offer to find) starts its vehicle and fare again, since the two ranges mean different things.
+- Verified: 302 tests (36 new) and a live run through the whole wizard for a provider and a seeker-only student: incomplete activation refused with the exact missing steps, every validation message, ownership (404), cross-site (403), and no fare visible to another student.
+- No new migration (the database rules from Part 4 already enforce this).
+
+## Next: Part 7 (Matching engine core)
+
+Starts without further input. Pure, heavily tested functions: hard filters (active accounts and trips, same gender, seats, fare overlap, date), then location, time, destination, vehicle and fare scores (35/30/20/10/5) with per-student flexibility, and the human-readable explanation. Uses the "larger of the two distances" rule recorded in `docs/LOCATIONS.md`.
+
+## Assumptions to confirm with the owner
+
+- Fares are **per person, per one-way ride**. If you meant per day, per month or per round trip, say so now: matching compares fare ranges, so everyone must use the same unit.
+- A car offers up to **6** passenger seats and a fare is capped at **Rs. 20,000**. Easy to change.
 
 ## Needs from the owner (deployment, any time)
 
