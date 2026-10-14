@@ -6,7 +6,9 @@ import {
   type NormalizedLocations,
   type PlaceInfo,
 } from "./locations";
+import { STEP_LABEL, tripMissingSteps } from "./completeness";
 import type { NormalizedTrip } from "./schedule";
+import type { NormalizedVehicleFare } from "./vehicle-fare";
 
 export const MAX_TRIPS_PER_STUDENT = 10;
 
@@ -75,7 +77,7 @@ export async function createTrip(db: PrismaClient, actor: Actor, input: Normaliz
 export async function getOwnedTrip(db: PrismaClient, studentId: string, tripId: string) {
   const trip = await db.trip.findFirst({
     where: { id: tripId, studentId },
-    include: { schedule: true },
+    include: { schedule: true, locations: true },
   });
   if (!trip) throw new TripError(404, "TRIP_NOT_FOUND", "Trip not found.");
   return trip;
@@ -135,6 +137,9 @@ export async function updateTrip(
               totalSeats: null,
               seatsAvailable: null,
               vehiclePreference: null,
+              // A provider's range and a seeker's range mean different things, so start again.
+              fareMin: null,
+              fareMax: null,
             }
           : {}),
         schedule: { deleteMany: {}, create: slotData(input.slots) },
@@ -203,4 +208,86 @@ export async function getTripLocations(
     orderBy: [{ isPrimary: "desc" }, { id: "asc" }],
     include: { place: { select: { code: true, name: true } } },
   });
+}
+
+// ───────────── Vehicle, seats and fare ─────────────
+
+/**
+ * Saves the trip's vehicle (provider) or vehicle preference (seeker) and its private fare range.
+ * Seats are tracked: seatsAvailable = totalSeats minus passengers already confirmed, and the seat
+ * count can't drop below the number of confirmed passengers.
+ */
+export async function setTripVehicleAndFare(
+  db: PrismaClient,
+  studentId: string,
+  tripId: string,
+  input: NormalizedVehicleFare,
+) {
+  const trip = await getOwnedTrip(db, studentId, tripId);
+  const offering = trip.role === "OFFER";
+  if (
+    offering !== (input.vehicleType !== null) ||
+    offering === (input.vehiclePreference !== null)
+  ) {
+    throw new TripError(422, "WRONG_SIDE", "These details don't match this trip's side.");
+  }
+
+  let seatsAvailable: number | null = null;
+  if (offering) {
+    const confirmed = await db.match.count({
+      where: { providerTripId: tripId, status: "CONFIRMED" },
+    });
+    if ((input.totalSeats ?? 0) < confirmed) {
+      throw new TripError(
+        409,
+        "SEATS_IN_USE",
+        `${confirmed} passenger${confirmed === 1 ? " is" : "s are"} already confirmed on this trip, so it needs at least ${confirmed} seat${confirmed === 1 ? "" : "s"}.`,
+      );
+    }
+    seatsAvailable = (input.totalSeats ?? 0) - confirmed;
+  }
+
+  return db.trip.update({
+    where: { id: tripId },
+    data: {
+      vehicleType: input.vehicleType,
+      totalSeats: input.totalSeats,
+      seatsAvailable,
+      vehiclePreference: input.vehiclePreference,
+      fareMin: input.fareMin,
+      fareMax: input.fareMax,
+    },
+  });
+}
+
+// ───────────── Activation ─────────────
+
+/**
+ * Makes a trip matchable (ACTIVE) or pauses it (INACTIVE). A draft can only become ACTIVE once every
+ * wizard step is done; the database independently refuses an ACTIVE trip without fare and vehicle.
+ */
+export async function setTripStatus(
+  db: PrismaClient,
+  studentId: string,
+  tripId: string,
+  target: "ACTIVE" | "INACTIVE",
+) {
+  const trip = await getOwnedTrip(db, studentId, tripId);
+  if (target === "ACTIVE") {
+    const missing = tripMissingSteps(trip);
+    if (missing.length > 0) {
+      throw new TripError(
+        422,
+        "INCOMPLETE",
+        `Finish these steps first: ${missing.map((m) => STEP_LABEL[m]).join(", ")}.`,
+      );
+    }
+  } else if (trip.status === "DRAFT") {
+    throw new TripError(
+      409,
+      "NOT_LIVE",
+      "This trip is still a draft, so there is nothing to pause.",
+    );
+  }
+  return db.trip.update({ where: { id: tripId }, data: { status: target } });
 }
