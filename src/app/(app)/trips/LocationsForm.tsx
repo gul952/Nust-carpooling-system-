@@ -132,7 +132,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
     const res = await putJson(`/api/trips/${tripId}/locations`, payload);
     setBusy(false);
     if (res.ok) {
-      router.push("/trips");
+      router.push(`/trips/${tripId}/vehicle`);
       router.refresh();
     } else setProblems([res.error.message]);
   }
@@ -376,7 +376,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
           Skip for now
         </Button>
         <Button type="submit" disabled={busy} className="flex-1">
-          {busy ? "Saving…" : "Save locations"}
+          {busy ? "Saving…" : "Save and continue"}
         </Button>
       </div>
     </form>
