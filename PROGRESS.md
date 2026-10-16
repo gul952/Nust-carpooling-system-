@@ -120,9 +120,21 @@ Owner feedback after trying Part 5:
 - Verified: 302 tests (36 new) and a live run through the whole wizard for a provider and a seeker-only student: incomplete activation refused with the exact missing steps, every validation message, ownership (404), cross-site (403), and no fare visible to another student.
 - No new migration (the database rules from Part 4 already enforce this).
 
-## Next: Part 7 (Matching engine core)
+## Part 7: Matching engine core (done)
 
-Starts without further input. Pure, heavily tested functions: hard filters (active accounts and trips, same gender, seats, fare overlap, date), then location, time, destination, vehicle and fare scores (35/30/20/10/5) with per-student flexibility, and the human-readable explanation. Uses the "larger of the two distances" rule recorded in `docs/LOCATIONS.md`.
+Pure functions in `src/lib/matching/` (no database), documented in `docs/MATCHING.md`.
+
+- **Hard filters:** roles, active accounts and trips, **same gender** (a prerequisite, never in the score), seats, fare-range overlap, same trip type and event date, a shared direction. Each refusal has a named reason.
+- **Five factors scored 0 to 1**, weighted 35/30/20/10/5 into a whole-number percentage: location (best pair of acceptable spots, with a route-detour factor), time (per leg, per-student flexibility), destination (anywhere or named NUST places), vehicle (soft), fare (overlap share).
+- **Central rule:** a gap is acceptable when the **larger** of the two students' flexibility covers it (either side can bridge it), with a small extra cost when only one side does. "As flexible as possible" counts as a very large finite window, so more flexibility never lowers a score.
+- **Explanations:** neutral lines that never reveal fares or exact points.
+- **Plan example:** provider G-13/1 + extras, 8:00 ±20, Rs. 400-500, SEECS and seeker G-13/2, 8:15 ±20, Rs. 350-450 scores **91%**, the figure in the plan.
+- Verified: 378 tests, including 19 property tests over thousands of random pairs (bounds, symmetry, monotonic flexibility, gender invariance, fare symmetry, detour limits).
+- Not yet: combining days, mornings and evenings, and events; running the engine over the database; showing anyone a match (Parts 8 and 9).
+
+## Next: Part 8 (Regular and event matching)
+
+Starts without further input: day-by-day overlap for regular trips (compatible days like "Monday and Wednesday"), separate morning and evening results (a "morning-only match"), event and date handling, and combining the per-leg scores into one pair result with its explanation.
 
 ## Assumptions to confirm with the owner
 
