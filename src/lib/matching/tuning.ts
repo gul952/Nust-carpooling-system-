@@ -1,0 +1,39 @@
+/**
+ * Tunable numbers for the matching engine, in one place. The factor WEIGHTS (35/30/20/10/5) live in
+ * src/config/app.ts. Everything here shapes how a single factor falls from 1 (perfect) towards 0.
+ */
+export const TUNING = {
+  location: {
+    /** A gap this small (km) counts as the same place. */
+    nearKm: 0.3,
+    /** A sector is about a kilometre wide and measured from its centre, so a non-zero distance around one is at least this (metres). */
+    sectorMinRadiusM: 500,
+    /** Score at the very edge of a finite distance: close is better, but being within reach is still good. */
+    finiteEdgeScore: 0.5,
+    /**
+     * "As far as needed" is scored as a very large finite reach (the 30 km maximum), so being more
+     * flexible never makes a match score lower.
+     */
+    anyReachKm: 30,
+    /** Route: the provider's extra distance to collect the seeker, relative to the trip's direct length. */
+    routeMaxPenalty: 0.4,
+    routeMinDirectKm: 2,
+  },
+  time: {
+    /** Across the flexibility window the score falls by this much (finite windows). */
+    finiteSpread: 0.2,
+    /** Extra penalty when only one side's flexibility covers the difference. */
+    oneSidedPenalty: 0.1,
+    /** "As flexible as possible" is scored as a very large finite window (8 hours), for the same reason. */
+    anyWindowMinutes: 480,
+  },
+  destination: {
+    /** The seeker accepts anywhere at NUST and the provider has named places. */
+    seekerAnywhere: 0.9,
+    /** Different named places: score falls with the distance between them over this many km. */
+    nearbyDecayKm: 1.5,
+    nearbyFloor: 0.3,
+  },
+  /** A vehicle that differs from the seeker's preference. */
+  vehicleMismatch: 0.4,
+} as const;
