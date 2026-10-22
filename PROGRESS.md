@@ -132,9 +132,21 @@ Pure functions in `src/lib/matching/` (no database), documented in `docs/MATCHIN
 - Verified: 378 tests, including 19 property tests over thousands of random pairs (bounds, symmetry, monotonic flexibility, gender invariance, fare symmetry, detour limits).
 - Not yet: combining days, mornings and evenings, and events; running the engine over the database; showing anyone a match (Parts 8 and 9).
 
-## Next: Part 8 (Regular and event matching)
+## Part 8: Regular and event matching (done)
 
-Starts without further input: day-by-day overlap for regular trips (compatible days like "Monday and Wednesday"), separate morning and evening results (a "morning-only match"), event and date handling, and combining the per-leg scores into one pair result with its explanation.
+`src/lib/matching/pair.ts`, documented in `docs/MATCHING.md` section 7.
+
+- **Day by day, direction by direction:** every (day, direction) the seeker wants is compared with what the provider offers on that day. A pair works if any slot works, so results like **"Monday & Wednesday"** and **morning-only** matches are real matches, each direction with its own score and label ("Going to NUST: strong match", "Leaving NUST: not compatible").
+- **Coverage scales the whole score** (`0.7 + 0.3 x` the share of everything the seeker wants that works), counting directions the provider does not offer, so full matches rank above partial ones and a driver covering both ways outranks one covering one way.
+- **Events:** same date is required; the same event name adds 5 points; a different name never rejects.
+- **Ranking and helpers:** `matchAgainst` (one trip against many) and `findAllMatches` (for the admin tools), best first and deterministic.
+- **Results on the plan's examples:** Mon-Fri commute 92%, NUST Concert 98%, morning-only 79%, Mon+Wed only 79%.
+- Verified: 130 matching tests (including property tests over thousands of random multi-day pairs: bounds, week order, "more flexibility or an extra day never removes a match", slot order never matters, inputs never modified, every explanation line is one of the approved sentence shapes).
+- Not yet: reading trips from the database into the engine, or showing anyone a match (Part 9).
+
+## Next: Part 9 (Anonymous cards and match feeds)
+
+Starts without further input: the database-to-engine adapter, **anonymous match cards** (department, batch, degree level, vehicle, seats, general areas, schedule, score and explanation, never name, email, exact point or fare), **Suggested for you** and **relevant profiles** feeds, and a privacy-safe API that strips everything private.
 
 ## Assumptions to confirm with the owner
 

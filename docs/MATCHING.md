@@ -1,6 +1,6 @@
 # Matching engine
 
-Pure TypeScript in `src/lib/matching/`: no database, no network, no clock. It works on plain data (`types.ts`), so every rule is testable. An adapter that turns database rows into this data comes with the match feeds (Part 9). Part 8 combines days, mornings and evenings and events on top of the single-leg scoring described here.
+Pure TypeScript in `src/lib/matching/`: no database, no network, no clock. It works on plain data (`types.ts`), so every rule is testable. An adapter that turns database rows into this data comes with the match feeds (Part 9). `pair.ts` (Part 8) combines days, directions and events on top of the single-leg scoring described here (section 7).
 
 ## 1. Hard filters (`eligibility.ts`)
 
@@ -58,3 +58,28 @@ A motorbike preference gives 85%; 25 minutes later makes the leg infeasible; a m
 ## 6. Tests
 
 `matching.test.ts` pins every rule and number above. `properties.test.ts` checks rules that must hold for any input over thousands of random pairs (seeded, reproducible): bounds, symmetry, "more flexibility never hurts", "closer never scores lower", "adding an acceptable place never lowers the best score", gender never affects any factor, fare symmetry, detour limits.
+
+## 7. A whole pair: days, directions and events (`pair.ts`)
+
+`matchTrips(provider, seeker)` returns either a refusal with a reason or a match with a percentage, the days that work, a result per direction, a plain-language summary and the explanation.
+
+1. **Hard rules** (section 1), then the home areas must be able to meet (`LOCATION_TOO_FAR` otherwise).
+2. **Slot by slot.** Every (day, direction) the seeker wants is compared with what the provider offers on that day, using each student's own times and flexibility. A pair works if at least one slot works, so it can be a **Monday and Wednesday** match or a **morning-only** match. No working slot gives `NO_COMPATIBLE_TIME`.
+3. **Time factor** = the average time score over the slots that work.
+4. **Coverage** = working slots divided by **all** the trips the seeker wants (including directions the provider does not offer). The whole score is multiplied by `0.7 + 0.3 x coverage` (floor in `tuning.ts`). A pair serving half of what you need ranks clearly below one serving all of it but still counts, and a driver covering both directions outranks one covering a single direction.
+5. **Events.** The date must be equal (hard rule). The same event (names equal after tidying, or all words of the shorter name inside the longer one, at least two words) adds **5 points**, capped at 100. A different name on the same date never rejects; it just earns no bonus.
+6. **Per direction.** Each direction gets its own score and label (strong 85+, good 70+, fair 50+, weak below): "Going to NUST: Monday & Wednesday (strong match)", "Leaving NUST: not compatible". A direction's label is about that direction alone, so it can be strong while the whole pair is only good.
+7. **Ranking** (`compareMatches`, `matchAgainst`, `findAllMatches`): score, then the number of working trips, then the smaller gap. Deterministic, and independent of the order days were saved in.
+
+### Worked results (real engine output)
+
+| Scenario                                                                                    | Result                                                                   |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Plan section 59: Monday to Friday, 8:00 / 4:00 PM against 8:15 / 4:10 PM, G-13/1 and G-13/2 | **92%**, all five days, both directions strong                           |
+| Plan section 60: NUST Concert return, 8:00 PM against 8:15 PM, same event and date          | **98%**, same event                                                      |
+| Plan section 32: morning 8:00 against 8:15, evening 4:00 PM against 5:30 PM                 | **79%**, morning strong, evening "not compatible" (a morning-only match) |
+| Plan section 31: provider Monday to Thursday against seeker Monday, Wednesday, Friday       | **79%**, compatible days Monday and Wednesday, Friday not covered        |
+
+### Explanation lines
+
+Every line is one of a fixed set of sentence shapes (enforced by a test that checks thousands of random pairs), so fares, exact points and personal details can never appear.
