@@ -51,17 +51,28 @@ export function partOfDay(minutes: number): "Morning" | "Afternoon" | "Evening" 
 const km = (n: number) => `${n.toFixed(1)} km`;
 const minutesText = (n: number) => `${n} minute${n === 1 ? "" : "s"}`;
 
+/** The time line for one leg, e.g. "Morning times 15 minutes apart, within your flexibility". */
+export function explainTime(providerMinutes: number, time: TimeFactor): ExplainLine {
+  const day = partOfDay(providerMinutes);
+  return time.diffMinutes === 0
+    ? { ok: true, text: `${day} times match exactly` }
+    : {
+        ok: true,
+        text: `${day} times ${minutesText(time.diffMinutes)} apart, within your flexibility`,
+      };
+}
+
 /**
- * Short, plain lines that say why a pair scored the way it did. They are neutral (the same text suits
- * both students) and never reveal private information: no fares, no exact points. Gaps are rounded
- * to 0.1 km, which the plan allows ("pickup areas approximately 1.1 km apart").
+ * The lines about place, vehicle and fare. They are neutral (the same text suits both students) and
+ * never reveal private information: no fares, no exact points. Gaps are rounded to 0.1 km, which the
+ * plan allows ("pickup areas approximately 1.1 km apart").
  */
-export function explainLeg(d: LegDetails): ExplainLine[] {
+export function explainPlace(
+  d: Pick<LegDetails, "leg" | "location" | "destination" | "vehicle">,
+): ExplainLine[] {
   const lines: ExplainLine[] = [];
   const where = d.leg === "TO_NUST" ? "Pickup" : "Drop-off";
-  const day = partOfDay(d.providerMinutes);
 
-  // Location
   const gap = d.location.gapKm ?? 0;
   if (gap <= TUNING.location.nearKm)
     lines.push({ ok: true, text: `Same ${where.toLowerCase()} area` });
@@ -73,17 +84,6 @@ export function explainLeg(d: LegDetails): ExplainLine[] {
     });
   }
 
-  // Time
-  lines.push(
-    d.time.diffMinutes === 0
-      ? { ok: true, text: `${day} times match exactly` }
-      : {
-          ok: true,
-          text: `${day} times ${minutesText(d.time.diffMinutes)} apart, within your flexibility`,
-        },
-  );
-
-  // Destination
   if (d.destination.sharedPlace) lines.push({ ok: true, text: "Same place at NUST" });
   else if (d.destination.score >= 0.9)
     lines.push({ ok: true, text: "NUST destination compatible" });
@@ -93,14 +93,22 @@ export function explainLeg(d: LegDetails): ExplainLine[] {
       text: "NUST places are near each other",
     });
 
-  // Vehicle and fare (fare numbers are private and never shown)
   lines.push(
     d.vehicle >= 1
       ? { ok: true, text: "Vehicle preference compatible" }
       : { ok: false, text: "Vehicle differs from the preferred one" },
   );
-  lines.push({ ok: true, text: "Fare ranges overlap" });
+  lines.push({ ok: true, text: "Fare ranges overlap" }); // the numbers are private and never shown
   return lines;
+}
+
+/** All lines for a single leg: location, time, destination, vehicle and fare (Part 7 shape). */
+export function explainLeg(d: LegDetails): ExplainLine[] {
+  const [location, ...rest] = explainPlace(d);
+  const lines = [location];
+  // keep the detour line next to the location line, then time, then the rest
+  const detour = rest[0]?.text.startsWith("Needs a detour") ? [rest.shift()!] : [];
+  return [...lines, ...detour, explainTime(d.providerMinutes, d.time), ...rest];
 }
 
 /** For a leg that cannot work, a short explanation of why (used for "Return: not compatible"). */
