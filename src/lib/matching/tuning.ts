@@ -36,4 +36,14 @@ export const TUNING = {
   },
   /** A vehicle that differs from the seeker's preference. */
   vehicleMismatch: 0.4,
+  /**
+   * Coverage: the share of the seeker's wanted (day, direction) trips that work. The WHOLE score is
+   * multiplied by floor + (1 - floor) x coverage, so a pair that serves half of what you need ranks
+   * clearly below one that serves all of it, but still counts.
+   */
+  coverageFloor: 0.7,
+  /** Percentage points added when both students are going to the same event (capped at 100). */
+  sameEventBonus: 5,
+  /** Labels for a leg's score. */
+  strength: { strong: 85, good: 70, fair: 50 },
 } as const;
