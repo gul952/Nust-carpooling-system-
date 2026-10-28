@@ -634,3 +634,47 @@ describe("coverage scales the whole score (how much of what the seeker needs act
     });
   });
 });
+
+describe("regression: flexibility decides feasibility, closeness decides ranking", () => {
+  // Found while building the feeds: a student 4.3 km away who says "I'll go anywhere, any time" used
+  // to outrank a neighbour 0.8 km away, because the score only measured fit inside stated flexibility.
+  const provider = providerTrip({
+    direction: "TO_NUST",
+    slots: [slot("MON", at(8), null, 20)],
+    home: [sector("G-13/1", 3000, true)],
+  });
+  const seeker = (
+    id: string,
+    home: string,
+    reach: number | null,
+    minutes: number,
+    flex: number | null,
+  ) =>
+    seekerTrip({
+      id,
+      studentId: id,
+      direction: "TO_NUST",
+      slots: [slot("MON", minutes, null, flex)],
+      home: [sector(home, reach, true)],
+    });
+
+  it("ranks a nearby, well-timed student above a faraway one who accepts anything", () => {
+    const ranked = matchAgainst(provider, [
+      seeker("far", "G-11", null, at(8, 20), null),
+      seeker("near", "G-13/2", 1000, at(8, 10), 20),
+      seeker("same", "G-13/1", 500, at(8), 20),
+    ]);
+    expect(ranked.map((c) => c.trip.id)).toEqual(["same", "near", "far"]);
+    expect(ranked[0].result.score).toBeGreaterThan(ranked[1].result.score);
+    expect(ranked[1].result.score).toBeGreaterThan(ranked[2].result.score);
+  });
+  it("still matches the flexible faraway student (flexibility makes it feasible), just lower", () => {
+    const far = ok(matchTrips(provider, seeker("far", "G-11", null, at(8, 20), null)));
+    expect(far.score).toBeGreaterThan(70);
+  });
+  it("a time that is really closer scores higher even when the other student is far more flexible", () => {
+    const close = ok(matchTrips(provider, seeker("c", "G-13/1", 500, at(8, 5), 10)));
+    const flexible = ok(matchTrips(provider, seeker("f", "G-13/1", 500, at(10), null)));
+    expect(close.score).toBeGreaterThan(flexible.score);
+  });
+});

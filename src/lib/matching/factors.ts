@@ -43,11 +43,16 @@ export function timeFactor(
   const slack = Math.min(providerFlex ?? Infinity, seekerFlex ?? Infinity);
   const oneSided = diff > slack ? TUNING.time.oneSidedPenalty : 0;
 
-  const window = coverMinutes ?? TUNING.time.anyWindowMinutes;
-  const base = 1 - TUNING.time.finiteSpread * clamp(diff / window, 0, 1);
+  const t = TUNING.time;
+  const window = coverMinutes ?? t.anyWindowMinutes;
+  // Comfort: how well the gap sits inside the flexibility (never falls as flexibility grows).
+  const comfort = clamp(1 - t.finiteSpread * clamp(diff / window, 0, 1) - oneSided, 0, 1);
+  // Closeness: how near the two times really are, whatever the flexibility.
+  const closeness = Math.max(t.closenessFloor, 1 - diff / t.closenessMinutes);
+  const score = t.closenessWeight * closeness + (1 - t.closenessWeight) * comfort;
   return {
     feasible: true,
-    score: round(clamp(base - oneSided, 0, 1)),
+    score: round(clamp(score, 0, 1)),
     diffMinutes: diff,
     coverMinutes,
   };
@@ -67,9 +72,13 @@ export function effectiveRadiusM(spot: Pick<HomeSpot, "kind" | "radiusM">): numb
 /** How close a gap is, judged against the reach that covers it. */
 export function proximityScore(gapKm: number, coverM: number): number {
   if (gapKm <= TUNING.location.nearKm) return 1;
-  const reachKm = Number.isFinite(coverM) ? coverM / 1000 : TUNING.location.anyReachKm;
-  const share = clamp(gapKm / reachKm, 0, 1);
-  return round(1 - (1 - TUNING.location.finiteEdgeScore) * share);
+  const l = TUNING.location;
+  const reachKm = Number.isFinite(coverM) ? coverM / 1000 : l.anyReachKm;
+  // Comfort: how well the gap sits inside the reach (never falls as the reach grows).
+  const comfort = 1 - (1 - l.finiteEdgeScore) * clamp(gapKm / reachKm, 0, 1);
+  // Closeness: how near the two spots really are, whatever the reach.
+  const closeness = Math.max(l.closenessFloor, 1 - gapKm / l.closenessKm);
+  return round(l.closenessWeight * closeness + (1 - l.closenessWeight) * comfort);
 }
 
 export type HomePair = {

@@ -186,10 +186,10 @@ describe("time", () => {
       }
     }
   });
-  it("a feasible pair always scores at least 0.7", () => {
+  it("a feasible pair always scores at least 0.5", () => {
     for (let i = 0; i < N; i++) {
       const t = timeFactor(int(300, 700), pick(FLEX), int(300, 700), pick(FLEX));
-      if (t.feasible) expect(t.score).toBeGreaterThanOrEqual(0.7);
+      if (t.feasible) expect(t.score).toBeGreaterThanOrEqual(0.5);
       else expect(t.score).toBe(0);
     }
   });

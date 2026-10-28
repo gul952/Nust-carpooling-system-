@@ -192,7 +192,7 @@ describe("timeFactor", () => {
       feasible: true,
       diffMinutes: 15,
       coverMinutes: 20,
-      score: 0.85,
+      score: 0.8417, // closeness 0.8333 (15 of 90 minutes) and comfort 0.85, averaged
     });
   });
   it("lets either side's flexibility bridge the gap", () => {
@@ -203,7 +203,7 @@ describe("timeFactor", () => {
     expect(timeFactor(480, 0, 495, 20).score).toBeLessThan(
       timeFactor(480, 20, 495, 20).score,
     );
-    expect(timeFactor(480, 0, 495, 20).score).toBe(0.75);
+    expect(timeFactor(480, 0, 495, 20).score).toBe(0.7917); // comfort 0.75 (one side only) and closeness 0.8333
   });
   it("is infeasible when the gap is beyond the larger flexibility", () => {
     expect(timeFactor(480, 10, 510, 20)).toMatchObject({ feasible: false, score: 0 });
@@ -212,13 +212,13 @@ describe("timeFactor", () => {
   it("treats 'as flexible as possible' (null) as covering any gap, with a gentle preference for closer times", () => {
     expect(timeFactor(480, null, 540, null)).toMatchObject({
       feasible: true,
-      score: 0.975,
+      score: 0.6542, // comfort 0.975, but 60 minutes apart is not close (closeness 0.3333)
     });
     expect(timeFactor(480, null, 1200, null)).toMatchObject({
       feasible: true,
-      score: 0.8,
-    }); // flat at the far end
-    expect(timeFactor(480, null, 540, 0).score).toBe(0.875); // only one side is flexible
+      score: 0.55, // very far apart: closeness at its floor (0.3), comfort 0.8
+    });
+    expect(timeFactor(480, null, 540, 0).score).toBe(0.6042); // only one side is flexible
   });
   it("never rises as the gap grows", () => {
     let prev = 2;
@@ -234,7 +234,7 @@ describe("timeFactor", () => {
       prev = s;
     }
   });
-  it("stays within 0 to 1 and a feasible leg never scores below 0.7", () => {
+  it("stays within 0 to 1 and a feasible leg never scores below 0.5", () => {
     for (const [pf, sf, d] of [
       [20, 20, 20],
       [60, 0, 60],
@@ -243,7 +243,7 @@ describe("timeFactor", () => {
     ] as const) {
       const t = timeFactor(480, pf, 480 + d, sf);
       expect(t.feasible).toBe(true);
-      expect(t.score).toBeGreaterThanOrEqual(0.7);
+      expect(t.score).toBeGreaterThanOrEqual(0.5);
       expect(t.score).toBeLessThanOrEqual(1);
     }
   });
@@ -264,13 +264,13 @@ describe("proximityScore", () => {
   it("is 1 for the same place, 0.5 at the very edge of a finite reach, and in between", () => {
     expect(proximityScore(0, 2000)).toBe(1);
     expect(proximityScore(0.3, 2000)).toBe(1);
-    expect(proximityScore(2, 2000)).toBe(0.5);
-    expect(proximityScore(1, 2000)).toBe(0.75);
+    expect(proximityScore(2, 2000)).toBe(0.65); // comfort 0.5 at the edge of the reach, closeness 0.8
+    expect(proximityScore(1, 2000)).toBe(0.825); // comfort 0.75, closeness 0.9
   });
   it("scores 'as far as needed' like a very large reach, so more flexibility never scores worse", () => {
-    expect(proximityScore(5, Infinity)).toBe(0.9167);
+    expect(proximityScore(5, Infinity)).toBe(0.7083); // comfort 0.9167 (a huge reach), closeness 0.5
     expect(proximityScore(5, Infinity)).toBeGreaterThanOrEqual(proximityScore(5, 10000));
-    expect(proximityScore(25, Infinity)).toBe(0.5833);
+    expect(proximityScore(25, Infinity)).toBe(0.3917); // closeness at its floor (0.2)
   });
 });
 

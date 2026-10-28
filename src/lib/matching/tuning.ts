@@ -15,6 +15,14 @@ export const TUNING = {
      * flexible never makes a match score lower.
      */
     anyReachKm: 30,
+    /**
+     * Practicality: besides fitting inside the students' flexibility ("comfort"), the real gap matters.
+     * The location score is a blend: closenessWeight x closeness + (1 - closenessWeight) x comfort.
+     * Closeness falls linearly with the gap over closenessKm, down to closenessFloor.
+     */
+    closenessWeight: 0.5,
+    closenessKm: 10,
+    closenessFloor: 0.2,
     /** Route: the provider's extra distance to collect the seeker, relative to the trip's direct length. */
     routeMaxPenalty: 0.4,
     routeMinDirectKm: 2,
@@ -26,6 +34,10 @@ export const TUNING = {
     oneSidedPenalty: 0.1,
     /** "As flexible as possible" is scored as a very large finite window (8 hours), for the same reason. */
     anyWindowMinutes: 480,
+    /** The same blend for time: how close the two times really are, not only whether flexibility covers them. */
+    closenessWeight: 0.5,
+    closenessMinutes: 90,
+    closenessFloor: 0.3,
   },
   destination: {
     /** The seeker accepts anywhere at NUST and the provider has named places. */
