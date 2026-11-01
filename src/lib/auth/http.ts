@@ -64,7 +64,22 @@ export async function parseBody<S extends z.ZodType>(
   throw new ValidationError(fields);
 }
 
-/** Wraps a POST handler: same-origin check plus uniform JSON error responses. */
+/** One place that turns any error into the uniform JSON error response. */
+function errorResponse(err: unknown): Response {
+  if (err instanceof ValidationError) {
+    return jsonError(422, "VALIDATION", err.message, { fields: err.fields });
+  }
+  if (err instanceof AuthError) {
+    return jsonError(err.status, err.code, err.message, {
+      ...(err.retryAfterSeconds ? { retryAfterSeconds: err.retryAfterSeconds } : {}),
+    });
+  }
+  if (err instanceof AuthHttpError) return jsonError(err.status, err.code, err.message);
+  console.error("unhandled API error", err);
+  return jsonError(500, "SERVER_ERROR", "Something went wrong. Please try again.");
+}
+
+/** Wraps a state-changing handler: same-origin check plus uniform JSON error responses. */
 export function apiRoute<C = unknown>(
   handler: (request: Request, ctx: C) => Promise<Response>,
 ) {
@@ -73,18 +88,26 @@ export function apiRoute<C = unknown>(
       assertSameOrigin(request);
       return await handler(request, ctx);
     } catch (err) {
-      if (err instanceof ValidationError) {
-        return jsonError(422, "VALIDATION", err.message, { fields: err.fields });
-      }
-      if (err instanceof AuthError) {
-        return jsonError(err.status, err.code, err.message, {
-          ...(err.retryAfterSeconds ? { retryAfterSeconds: err.retryAfterSeconds } : {}),
-        });
-      }
-      if (err instanceof AuthHttpError)
-        return jsonError(err.status, err.code, err.message);
-      console.error("unhandled API error", err);
-      return jsonError(500, "SERVER_ERROR", "Something went wrong. Please try again.");
+      return errorResponse(err);
+    }
+  };
+}
+
+/**
+ * Wraps a read-only (GET) handler. No origin check is needed for reads (cookies are SameSite=Lax and
+ * we send no CORS headers, so other sites cannot read the response), and the response is marked
+ * private and uncacheable.
+ */
+export function apiGet(handler: (request: Request) => Promise<Response>) {
+  return async (request: Request): Promise<Response> => {
+    try {
+      const res = await handler(request);
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
+    } catch (err) {
+      const res = errorResponse(err);
+      res.headers.set("Cache-Control", "private, no-store");
+      return res;
     }
   };
 }

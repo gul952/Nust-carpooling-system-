@@ -16,6 +16,9 @@ export function AppHeader() {
           <Link href="/dashboard" className={link}>
             Dashboard
           </Link>
+          <Link href="/matches" className={link}>
+            Matches
+          </Link>
           <Link href="/trips" className={link}>
             My trips
           </Link>
