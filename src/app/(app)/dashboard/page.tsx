@@ -71,8 +71,25 @@ async function DashboardContent() {
         </Link>
       </section>
 
-      <section className="border-border text-muted mt-4 rounded-md border border-dashed p-5 text-sm">
-        Creating trips and seeing matches comes next.
+      <section className="mt-4 grid gap-4 sm:grid-cols-2">
+        <Link
+          href="/trips"
+          className="border-border bg-surface hover:border-brand rounded-md border p-5"
+        >
+          <p className="font-semibold">My trips</p>
+          <p className="text-muted mt-1 text-sm">
+            Create, activate and pause your trips.
+          </p>
+        </Link>
+        <Link
+          href="/matches"
+          className="border-border bg-surface hover:border-brand rounded-md border p-5"
+        >
+          <p className="font-semibold">Matches</p>
+          <p className="text-muted mt-1 text-sm">
+            Anonymous students travelling your way, best matches first.
+          </p>
+        </Link>
       </section>
     </>
   );
