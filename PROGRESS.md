@@ -9,16 +9,16 @@ Read this first at the start of every part. Update it at the end of every part.
 | Part | Scope                            | Status  |
 | ---- | -------------------------------- | ------- |
 | 0    | Foundation                       | ✅ Done |
-| 1    | Database and seed data           | ⬜ Next |
-| 2    | Registration and verification    | ⬜      |
-| 3    | Student profile and account      | ⬜      |
-| 4    | Trip wizard: basics and schedule | ⬜      |
-| 5    | Location system                  | ⬜      |
-| 6    | Vehicle, seats and fare          | ⬜      |
-| 7    | Matching engine core             | ⬜      |
-| 8    | Regular and event matching       | ⬜      |
-| 9    | Anonymous cards and match feeds  | ⬜      |
-| 10   | Request workflow and reveal      | ⬜      |
+| 1    | Database and seed data           | ✅ Done |
+| 2    | Registration and verification    | ✅ Done |
+| 3    | Student profile and account      | ✅ Done |
+| 4    | Trip wizard: basics and schedule | ✅ Done |
+| 5    | Location system                  | ✅ Done |
+| 6    | Vehicle, seats and fare          | ✅ Done |
+| 7    | Matching engine core             | ✅ Done |
+| 8    | Regular and event matching       | ✅ Done |
+| 9    | Anonymous cards and match feeds  | ✅ Done |
+| 10   | Request workflow and reveal      | ⬜ Next |
 | 11   | Student dashboards               | ⬜      |
 | 12   | Admin                            | ⬜      |
 | 13   | Landing page and polish          | ⬜      |
@@ -144,42 +144,13 @@ Pure functions in `src/lib/matching/` (no database), documented in `docs/MATCHIN
 - Verified: 130 matching tests (including property tests over thousands of random multi-day pairs: bounds, week order, "more flexibility or an extra day never removes a match", slot order never matters, inputs never modified, every explanation line is one of the approved sentence shapes).
 - Not yet: reading trips from the database into the engine, or showing anyone a match (Part 9).
 
-## Next: Part 9 (Anonymous cards and match feeds)
+## Part 9: Anonymous cards and match feeds (done)
 
-Starts without further input: the database-to-engine adapter, **anonymous match cards** (department, batch, degree level, vehicle, seats, general areas, schedule, score and explanation, never name, email, exact point or fare), **Suggested for you** and **relevant profiles** feeds, and a privacy-safe API that strips everything private.
+- `adapter.ts` (row to engine trip), `cards.ts` (whitelisted anonymous cards), `service.ts` (`findMatchFeed`), `GET /api/matches?tripId=`, `/matches` page with `MatchCard`, a "Matches" link in the header and **My trips / Matches** cards on the dashboard. Details in `docs/MATCHING.md` sections 8 and 9.
+- **Engine fix on the way:** location and time now blend real closeness with comfort 50/50 (decision 88); the plan's Monday-and-Wednesday example is 81%.
+- Verified: 449 tests, typecheck, lint, `npm run vercel-build`, and a live run over HTTP: the plan's pair sees each other at 92% from both sides, a male student sees nothing, signed-out 401, another student's trip 404, missing id 422, and a privacy scan of the API JSON and the rendered `/matches` page found no names, emails, coordinates or fares.
+- Not verified: how the page looks on a phone or in a real browser. The "Request match" button is disabled until Part 10.
 
-## Assumptions to confirm with the owner
+## Next: Part 10 (Request workflow and reveal)
 
-- Fares are **per person, per one-way ride**. If you meant per day, per month or per round trip, say so now: matching compares fare ranges, so everyone must use the same unit.
-- A car offers up to **6** passenger seats and a fare is capped at **Rs. 20,000**. Easy to change.
-
-## Needs from the owner (deployment, any time)
-
-Vercel setup so the site is reachable (steps in `docs/DEPLOY.md`). I cannot reach Vercel from my sandbox, so this part is clicks on your side:
-
-1. Sign in at vercel.com with GitHub (Hobby plan, no card), import this repo.
-2. Add the environment variables listed in `docs/DEPLOY.md` (use the pooled Neon URL).
-
-## Known gaps (tracked for later parts)
-
-- **No rate limiting on login or registration yet** (Part 14). Verification codes are already limited.
-- The ID reader is now validated on **one real SEECS card** (owner's) and synthetic cards. Other departments' cards may have a different layout; more samples would help.
-- In-browser OCR (camera, model download) has not been exercised on a real phone.
-- NBS, S3H etc. may use other email domains; add them with `EXTRA_EMAIL_DOMAINS` once known.
-- `/dashboard` for a logged-out visitor streams a client redirect instead of a 307 (no data is exposed). Part 11 can add a proxy-level redirect.
-
-## Seed data notes
-
-- Coordinates came from OpenStreetMap via the **Data · OSM lookup** and **Data · OSM sector geocode** workflows (results in `ci-logs`). Rerun them to refresh.
-- OSM has no clear Gate 3; NUST's own instructions use Gates 1, 2 and 4. Other gates (e.g. 15, 16) are mapped ambiguously and are not seeded.
-- CAE (Risalpur), MCS and CEME (Rawalpindi) are separate campuses: they exist as departments but have no H-12 place. Students there can use map or custom locations.
-- Hostels are not seeded as places (OSM tags for Rumi/Fatima look swapped). Add later if wanted.
-- Estimates still to verify: G-14/1, G-14/2, G-14/3 (`verified: false` in `prisma/seed-data.ts`).
-
-## Open items
-
-- Sample email from a non-SEECS department (NBS, S3H, etc.) to confirm domains and the pattern.
-- Revoke the Gmail app password shared in chat and create a fresh one (update the `SMTP_PASS` secret and Vercel).
-- Optional hardening: set `sslmode=verify-full` in the Neon secrets to silence a pg deprecation warning (current behaviour is already verify-full).
-- Rotate the Neon password (it was shared in chat) before real student data is stored; update `DATABASE_URL` and `DIRECT_URL` secrets afterwards.
-- Revoke the GitHub token shared in chat when the project is done.
+Status machine, request/accept/decline from a card, full-profile reveal only after both accept, seats decrement only at CONFIRMED, "Contact via university email", match-event notification emails.

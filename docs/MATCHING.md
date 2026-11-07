@@ -1,6 +1,6 @@
 # Matching engine
 
-Pure TypeScript in `src/lib/matching/`: no database, no network, no clock. It works on plain data (`types.ts`), so every rule is testable. An adapter that turns database rows into this data comes with the match feeds (Part 9). `pair.ts` (Part 8) combines days, directions and events on top of the single-leg scoring described here (section 7).
+Pure TypeScript in `src/lib/matching/`: no database, no network, no clock. It works on plain data (`types.ts`), so every rule is testable. `adapter.ts` turns database rows into this data and `service.ts` runs the engine over them (section 9). `pair.ts` (Part 8) combines days, directions and events on top of the single-leg scoring described here (section 7).
 
 ## 1. Hard filters (`eligibility.ts`)
 
@@ -78,8 +78,29 @@ A motorbike preference gives 85%; 25 minutes later makes the leg infeasible; a m
 | Plan section 59: Monday to Friday, 8:00 / 4:00 PM against 8:15 / 4:10 PM, G-13/1 and G-13/2 | **92%**, all five days, both directions strong                           |
 | Plan section 60: NUST Concert return, 8:00 PM against 8:15 PM, same event and date          | **98%**, same event                                                      |
 | Plan section 32: morning 8:00 against 8:15, evening 4:00 PM against 5:30 PM                 | **79%**, morning strong, evening "not compatible" (a morning-only match) |
-| Plan section 31: provider Monday to Thursday against seeker Monday, Wednesday, Friday       | **79%**, compatible days Monday and Wednesday, Friday not covered        |
+| Plan section 31: provider Monday to Thursday against seeker Monday, Wednesday, Friday       | **81%**, compatible days Monday and Wednesday, Friday not covered        |
 
 ### Explanation lines
 
 Every line is one of a fixed set of sentence shapes (enforced by a test that checks thousands of random pairs), so fares, exact points and personal details can never appear.
+
+## 8. Closeness blend (fix found while building Part 9)
+
+Fitting inside the students' flexibility ("comfort") is not the same as being close. A faraway student with a very wide "go anywhere" setting used to score as well as a near one, because both were fully inside their windows. The location and time factors are therefore a 50/50 blend (`tuning.ts`):
+
+`factor = 0.5 x closeness + 0.5 x comfort`
+
+- **Location closeness** falls linearly with the real gap, from 1 at no gap to 0.2 at 10 km.
+- **Time closeness** falls linearly with the real difference, from 1 at no difference to 0.3 at 90 minutes.
+- Comfort is the factor described in section 3, so everything there still holds; infeasible gaps are still refused outright.
+
+This is why the plan's Monday-and-Wednesday example now scores 81% rather than 79%.
+
+## 9. From database to cards (Part 9)
+
+- `adapter.ts` turns a trip row (with its student, schedule and places) into the engine's trip.
+- `service.ts`, `findMatchFeed(db, studentId, tripId)`: the trip must belong to the student (otherwise 404). Candidates are narrowed **in SQL first** (active account and trip, the other side, the same gender, seats, overlapping fares, same trip type and event date), then scored by the engine and ranked. Relationships already `DECLINED` or `CANCELLED` are hidden; any other relationship status is passed through to the card.
+- `cards.ts`, `buildCard`: an anonymous card is built **field by field from a whitelist** (`CARD_FIELDS`), never by copying a row: department, batch, degree level, trip type and direction, event, schedule summary, general areas (sector or place names, never a pin or a custom place name), vehicle, seats, score, strength, compatible days, summary and approved explanation lines.
+- **Feeds:** "Suggested for you" is the best matches scoring 70 or more (at most 5); "Other relevant students" are the remaining matches (at most 30).
+- **API and pages:** `GET /api/matches?tripId=` (signed in, own trip only) and `/matches`. The request button is disabled until Part 10.
+- **Privacy tests:** integration tests scan feeds for names, emails, coordinates, fares and custom place names, and a live HTTP scan of the API JSON and the rendered page was run.
