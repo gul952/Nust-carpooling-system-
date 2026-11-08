@@ -80,6 +80,13 @@ async function DashboardContent() {
         </Link>
       </section>
 
+      {student.role === "ADMIN" && (
+        <p className="mt-4 text-sm">
+          <Link href="/admin" className="text-brand font-medium underline">
+            Open the admin area
+          </Link>
+        </p>
+      )}
       {student.accountStatus !== "ACTIVE" && (
         <p role="status" className="border-accent mt-4 rounded-md border p-4 text-sm">
           Your carpool availability is off, so you are hidden from matching and see no

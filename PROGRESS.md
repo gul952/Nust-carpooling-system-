@@ -20,7 +20,7 @@ Read this first at the start of every part. Update it at the end of every part.
 | 9    | Anonymous cards and match feeds  | ✅ Done |
 | 10   | Request workflow and reveal      | ✅ Done |
 | 11   | Student dashboards               | ✅ Done |
-| 12   | Admin                            | ⬜ Next |
+| 12   | Admin                            | ✅ Done |
 | 13   | Landing page and polish          | ⬜      |
 | 14   | Security, testing and launch     | ⬜      |
 
@@ -169,6 +169,16 @@ Details in `docs/DASHBOARD.md`, decisions 102 to 105. No migration.
 - Verified: 8 unit tests on the summary logic, typecheck, lint, and a live run over HTTP with three accounts (Either sections, empty states, request banner, reveal only after both accepted, availability off, signed-out redirect, no private data before the reveal).
 - Not verified: how the dashboard looks in a real browser or on a phone, especially with many trips or cards.
 
-## Next: Part 12 (Admin)
+## Part 12: Admin (done)
 
-Admin = an email in `ADMIN_EMAILS`. Search profiles, deactivate/remove (soft), system-suggested pairs table, manual pairing with a computed score, send the request to BOTH sides (source ADMIN_CREATED). The admin never forces a match.
+Details in `docs/ADMIN.md`, decisions 106 to 112. No migration.
+
+- Admin area: overview, profile search with all the plan's filters, profile review with Deactivate / Remove (soft) / Restore, suggested pairs, manual pairing with the engine's score, and a list of all requests and matches. Sending a pairing asks BOTH students; nothing is forced.
+- An email in `ADMIN_EMAILS` becomes admin at verification **and at login**.
+- Verified: 21 new tests (every function refuses non-admins; mutation checks on the role check and on forcing a match) plus an auth test, typecheck, lint, build, and a live HTTP run with an admin and three students.
+- Not verified: how the admin pages look in a real browser or on a phone (tables scroll sideways on small screens), and real emails.
+- To use it on the live site: set `ADMIN_EMAILS` in Vercel to your NUST email, redeploy, log in. (It works once login itself works.)
+
+## Next: Part 13 (Landing page and polish)
+
+Landing page, responsive and mobile polish, empty and loading states, accessibility.
