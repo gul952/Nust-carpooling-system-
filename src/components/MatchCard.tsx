@@ -14,18 +14,18 @@ const STRENGTH_STYLE = {
   WEAK: "border-border text-muted",
   NONE: "border-border text-muted",
 } as const;
-const STATUS_TEXT: Record<string, string> = {
-  REQUEST_SENT: "Request sent",
-  PENDING: "Waiting for a reply",
-  MUTUALLY_ACCEPTED: "Both accepted",
-  CONFIRMED: "Confirmed",
-};
 
 /**
  * An ANONYMOUS match card. It only ever renders what `buildCard` provides: the other student is
  * "NUST student" until both sides accept a match, then the full profile is revealed (Part 10).
  */
-export function MatchCard({ card }: { card: AnonymousCard }) {
+export function MatchCard({
+  card,
+  footer,
+}: {
+  card: AnonymousCard;
+  footer?: React.ReactNode;
+}) {
   const providing = card.role === "OFFER";
   return (
     <article
@@ -96,20 +96,9 @@ export function MatchCard({ card }: { card: AnonymousCard }) {
         ))}
       </ul>
 
-      <footer className="mt-4 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          disabled
-          className="bg-brand text-brand-foreground inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-semibold opacity-50"
-        >
-          Request match
-        </button>
-        <p className="text-muted text-xs">
-          {card.status
-            ? (STATUS_TEXT[card.status] ?? card.status)
-            : "Requests open in the next update. Your name and email stay hidden until you both accept."}
-        </p>
-      </footer>
+      {footer && (
+        <footer className="mt-4 flex flex-wrap items-center gap-3">{footer}</footer>
+      )}
     </article>
   );
 }
