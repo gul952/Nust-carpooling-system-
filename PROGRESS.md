@@ -19,8 +19,8 @@ Read this first at the start of every part. Update it at the end of every part.
 | 8    | Regular and event matching       | ✅ Done |
 | 9    | Anonymous cards and match feeds  | ✅ Done |
 | 10   | Request workflow and reveal      | ✅ Done |
-| 11   | Student dashboards               | ⬜ Next |
-| 12   | Admin                            | ⬜      |
+| 11   | Student dashboards               | ✅ Done |
+| 12   | Admin                            | ⬜ Next |
 | 13   | Landing page and polish          | ⬜      |
 | 14   | Security, testing and launch     | ⬜      |
 
@@ -160,6 +160,15 @@ Details in `docs/REQUESTS.md`, decisions 94 to 101. No migration was needed: the
 - Verified: tests for the machine (grid over every status, action and actor) and 17 integration tests (flow, double click, simultaneous requests, server-side checks, seats, privacy before and after reveal, emails); breaking the privacy gate on purpose makes tests fail. Live over HTTP: signed-out 401, cross-site 403, other gender / wrong trip 404, idempotent request, stranger 404, requester cannot decline, confirm only by provider after both accepted, seat 2 to 1 on confirm and back to 2 on cancel, no names, emails, coordinates or fares before reveal, and none of the private fields after.
 - Not verified: how `/requests` looks in a browser or on a phone (the revealed-profile card was compiled and its data checked, but not viewed), and real emails (SMTP was not configured in the test, so sends were logged, not delivered).
 
-## Next: Part 11 (Student dashboards)
+## Part 11: Student dashboards (done)
 
-Provider, seeker and Either dashboards that bring together My trips, Suggested matches, Requests and Confirmed carpools, and availability.
+Details in `docs/DASHBOARD.md`, decisions 102 to 105. No migration.
+
+- The dashboard now has a section per role: **My ride offers** (Offer), **My ride requirements** (Find), or **As a ride provider** and **As a ride seeker** together (Either). Each has counters, the student's trips, both-accepted and confirmed carpools (name and email, only after both accepted), and the best three suggestions with a Request match button.
+- A banner when requests are waiting for a reply, and a notice when availability is off.
+- Verified: 8 unit tests on the summary logic, typecheck, lint, and a live run over HTTP with three accounts (Either sections, empty states, request banner, reveal only after both accepted, availability off, signed-out redirect, no private data before the reveal).
+- Not verified: how the dashboard looks in a real browser or on a phone, especially with many trips or cards.
+
+## Next: Part 12 (Admin)
+
+Admin = an email in `ADMIN_EMAILS`. Search profiles, deactivate/remove (soft), system-suggested pairs table, manual pairing with a computed score, send the request to BOTH sides (source ADMIN_CREATED). The admin never forces a match.
