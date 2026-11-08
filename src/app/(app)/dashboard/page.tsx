@@ -3,8 +3,11 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
+import { DashboardSide } from "@/components/DashboardSide";
 import { ModePicker } from "@/components/ModePicker";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
+import { getDashboardSummary } from "@/lib/dashboard/summary";
+import { getDb } from "@/lib/db";
 import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -49,6 +52,12 @@ async function DashboardContent() {
     );
   }
 
+  const summary = await getDashboardSummary(getDb(), {
+    id: student.id,
+    mode: student.mode as "OFFER" | "FIND" | "EITHER",
+    accountStatus: student.accountStatus,
+  });
+
   return (
     <>
       <h1 className="text-2xl font-bold tracking-tight">Welcome, {first}</h1>
@@ -71,26 +80,30 @@ async function DashboardContent() {
         </Link>
       </section>
 
-      <section className="mt-4 grid gap-4 sm:grid-cols-2">
-        <Link
-          href="/trips"
-          className="border-border bg-surface hover:border-brand rounded-md border p-5"
+      {student.accountStatus !== "ACTIVE" && (
+        <p role="status" className="border-accent mt-4 rounded-md border p-4 text-sm">
+          Your carpool availability is off, so you are hidden from matching and see no
+          suggestions. Turn it on above whenever you are ready.
+        </p>
+      )}
+      {summary.totals.needsReply > 0 && (
+        <p
+          role="status"
+          className="border-accent bg-surface mt-4 rounded-md border p-4 text-sm"
         >
-          <p className="font-semibold">My trips</p>
-          <p className="text-muted mt-1 text-sm">
-            Create, activate and pause your trips.
-          </p>
-        </Link>
-        <Link
-          href="/matches"
-          className="border-border bg-surface hover:border-brand rounded-md border p-5"
-        >
-          <p className="font-semibold">Matches</p>
-          <p className="text-muted mt-1 text-sm">
-            Anonymous students travelling your way, best matches first.
-          </p>
-        </Link>
-      </section>
+          <span className="font-semibold">
+            {summary.totals.needsReply} request
+            {summary.totals.needsReply === 1 ? "" : "s"} waiting for your reply.
+          </span>{" "}
+          <Link href="/requests" className="text-brand underline">
+            Open Requests
+          </Link>
+        </p>
+      )}
+
+      {summary.sides.map((side) => (
+        <DashboardSide key={side.side} summary={side} either={summary.sides.length > 1} />
+      ))}
     </>
   );
 }
