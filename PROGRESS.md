@@ -18,8 +18,8 @@ Read this first at the start of every part. Update it at the end of every part.
 | 7    | Matching engine core             | ✅ Done |
 | 8    | Regular and event matching       | ✅ Done |
 | 9    | Anonymous cards and match feeds  | ✅ Done |
-| 10   | Request workflow and reveal      | ⬜ Next |
-| 11   | Student dashboards               | ⬜      |
+| 10   | Request workflow and reveal      | ✅ Done |
+| 11   | Student dashboards               | ⬜ Next |
 | 12   | Admin                            | ⬜      |
 | 13   | Landing page and polish          | ⬜      |
 | 14   | Security, testing and launch     | ⬜      |
@@ -151,6 +151,15 @@ Pure functions in `src/lib/matching/` (no database), documented in `docs/MATCHIN
 - Verified: 449 tests, typecheck, lint, `npm run vercel-build`, and a live run over HTTP: the plan's pair sees each other at 92% from both sides, a male student sees nothing, signed-out 401, another student's trip 404, missing id 422, and a privacy scan of the API JSON and the rendered `/matches` page found no names, emails, coordinates or fares.
 - Not verified: how the page looks on a phone or in a real browser. The "Request match" button is disabled until Part 10.
 
-## Next: Part 10 (Request workflow and reveal)
+## Part 10: Request workflow and reveal (done)
 
-Status machine, request/accept/decline from a card, full-profile reveal only after both accept, seats decrement only at CONFIRMED, "Contact via university email", match-event notification emails.
+Details in `docs/REQUESTS.md`, decisions 94 to 101. No migration was needed: the `Match` table already had everything.
+
+- **Pure status machine** (`status.ts`), **database actions** (`requests.ts`: request, accept, decline, confirm, cancel), **reveal** (`reveal.ts`), **emails** (`notify.ts`).
+- **UI:** a working **Request match** button on `/matches`; a new **Requests** page (waiting for your reply, both accepted, confirmed, waiting for them) with Accept / Decline / Confirm carpool / Withdraw or Cancel, and a "contact via university email" link after both accept.
+- Verified: tests for the machine (grid over every status, action and actor) and 17 integration tests (flow, double click, simultaneous requests, server-side checks, seats, privacy before and after reveal, emails); breaking the privacy gate on purpose makes tests fail. Live over HTTP: signed-out 401, cross-site 403, other gender / wrong trip 404, idempotent request, stranger 404, requester cannot decline, confirm only by provider after both accepted, seat 2 to 1 on confirm and back to 2 on cancel, no names, emails, coordinates or fares before reveal, and none of the private fields after.
+- Not verified: how `/requests` looks in a browser or on a phone (the revealed-profile card was compiled and its data checked, but not viewed), and real emails (SMTP was not configured in the test, so sends were logged, not delivered).
+
+## Next: Part 11 (Student dashboards)
+
+Provider, seeker and Either dashboards that bring together My trips, Suggested matches, Requests and Confirmed carpools, and availability.

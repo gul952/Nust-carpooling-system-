@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PLACES } from "../../prisma/seed-data";
-import { CARD_FIELDS } from "@/lib/matching/cards";
 import { findMatchFeed } from "@/lib/matching/service";
 import {
   cancelMatch,
@@ -27,7 +26,6 @@ type Actor = { id: string; mode: "EITHER" };
 
 const SECRET_NAME = "Zubaida Hashmi";
 const SEEKER_NAME = "Maryam Qureshi";
-const SECRET_EMAIL = "zhashmi.bsds24seecs@seecs.edu.pk";
 const SECRET_PIN = { lat: 33.65421, lng: 72.95873 };
 const SECRET_LABEL = "Behind Sitara Market lane 77";
 
@@ -153,7 +151,6 @@ beforeEach(async () => {
   await tdb.reset();
 });
 
-const WORKS = { vehicle: { seats: 2 } };
 type Pair = { provider: Actor; seeker: Actor; pTrip: string; sTrip: string };
 
 /** The plan's example pair: Alice offers, Sara finds. Sara's trip has a secret pin, label and odd fare. */

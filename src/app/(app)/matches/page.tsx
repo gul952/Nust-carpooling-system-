@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { MatchCard } from "@/components/MatchCard";
+import { RequestButton } from "@/components/RequestButton";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { findMatchFeed } from "@/lib/matching/service";
@@ -115,7 +116,16 @@ async function MatchesContent() {
                         <ul className="mb-8 flex flex-col gap-4">
                           {feed.suggested.map((c) => (
                             <li key={c.tripId}>
-                              <MatchCard card={c} />
+                              <MatchCard
+                                card={c}
+                                footer={
+                                  <RequestButton
+                                    myTripId={feed.tripId}
+                                    otherTripId={c.tripId}
+                                    status={c.status}
+                                  />
+                                }
+                              />
                             </li>
                           ))}
                         </ul>
@@ -131,7 +141,16 @@ async function MatchesContent() {
                         <ul className="flex flex-col gap-4">
                           {feed.others.map((c) => (
                             <li key={c.tripId}>
-                              <MatchCard card={c} />
+                              <MatchCard
+                                card={c}
+                                footer={
+                                  <RequestButton
+                                    myTripId={feed.tripId}
+                                    otherTripId={c.tripId}
+                                    status={c.status}
+                                  />
+                                }
+                              />
                             </li>
                           ))}
                         </ul>
