@@ -268,6 +268,12 @@ export async function loginStudent(
     throw new AuthError("INVALID_CREDENTIALS");
   }
   if (!student.emailVerifiedAt) throw new AuthError("EMAIL_NOT_VERIFIED");
+  // An email added to ADMIN_EMAILS after the account was verified becomes an admin at next login.
+  if (student.role !== "ADMIN" && (deps.adminEmails ?? []).includes(student.email)) {
+    student.role = (
+      await deps.db.student.update({ where: { id: student.id }, data: { role: "ADMIN" } })
+    ).role;
+  }
   const session = await createSession(deps, student.id);
   return { student, ...session };
 }
