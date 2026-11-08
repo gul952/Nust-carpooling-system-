@@ -5,6 +5,7 @@ import { parseEnv } from "@/lib/env";
 /** The only things we email about (Gmail allows about 500 a day, so match events only). */
 export type MatchEvent =
   | { type: "REQUESTED"; to: { email: string; name: string }[] }
+  | { type: "SUGGESTED"; to: { email: string; name: string }[] }
   | { type: "MUTUAL"; to: { email: string; name: string }[] }
   | { type: "CONFIRMED"; to: { email: string; name: string }[] }
   | { type: "CANCELLED"; to: { email: string; name: string }[] };
@@ -24,6 +25,10 @@ export function buildMatchEmail(event: MatchEvent["type"], name: string, appUrl:
     REQUESTED: {
       subject: `A NUST student wants to carpool with you`,
       body: "A NUST student has asked to carpool with you. Their details stay private until you both accept. Log in to see an anonymous summary and answer.",
+    },
+    SUGGESTED: {
+      subject: `You were suggested as a carpool match`,
+      body: "You have been suggested as a potential carpool match with another NUST student. Their details stay private until you both accept. Log in to see an anonymous summary and answer.",
     },
     MUTUAL: {
       subject: `It's a match: you both accepted`,

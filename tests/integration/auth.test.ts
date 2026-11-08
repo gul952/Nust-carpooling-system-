@@ -233,6 +233,39 @@ describe("login and sessions", () => {
     await verifyEmail(deps(), { email: input().email, code: lastCode() });
   }
 
+  it("promotes an already-verified student to ADMIN at login once their email is in ADMIN_EMAILS, and nobody else", async () => {
+    await verifiedStudent();
+    const plain = await loginStudent(deps(), {
+      email: input().email,
+      password: "longenough123",
+    });
+    expect(plain.student.role).toBe("STUDENT");
+    const promoted = await loginStudent(deps({ adminEmails: [input().email] }), {
+      email: input().email,
+      password: "longenough123",
+    });
+    expect(promoted.student.role).toBe("ADMIN");
+    const stored = await tdb.prisma.student.findUniqueOrThrow({
+      where: { email: input().email },
+    });
+    expect(stored.role).toBe("ADMIN");
+    // A wrong password never promotes anyone.
+    await tdb.prisma.student.update({
+      where: { id: stored.id },
+      data: { role: "STUDENT" },
+    });
+    await expectCode(
+      loginStudent(deps({ adminEmails: [input().email] }), {
+        email: input().email,
+        password: "wrong-password-1",
+      }),
+      "INVALID_CREDENTIALS",
+    );
+    expect(
+      (await tdb.prisma.student.findUniqueOrThrow({ where: { id: stored.id } })).role,
+    ).toBe("STUDENT");
+  });
+
   it("blocks login until the email is verified, but only for the correct password", async () => {
     await registerStudent(deps(), input());
     await expectCode(
