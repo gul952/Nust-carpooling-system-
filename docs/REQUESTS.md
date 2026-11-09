@@ -7,25 +7,30 @@ Code: `src/lib/matching/status.ts` (rules, pure), `requests.ts` (database action
 1. Student A presses **Request match** on an anonymous card. The browser names only two trips. The server loads both from the database and runs the engine again; if the engine would not show that pair (wrong gender, paused trip, full ride, no fare overlap, ...) the answer is a plain 404.
 2. A `Match` row is created: `REQUEST_SENT`, source `STUDENT_REQUESTED`, A's side already accepted. Student B gets one email that does **not** name A.
 3. B sees an anonymous card under **Waiting for your reply** and can **Accept** or **Decline**. A sees it under **Waiting for them** and can **Withdraw**.
-4. B accepts: `MUTUALLY_ACCEPTED`. Both now see each other's profile. Both get one email.
-5. The student offering the ride presses **Confirm carpool** once the details are agreed by email: `CONFIRMED`, and **one seat is taken in the same transaction** (a ride with no seats left refuses with `FULL`).
-6. Either student can **Cancel** an open or accepted match. Cancelling a confirmed carpool gives the seat back, never above the trip's total.
+4. **B accepts: the carpool is confirmed.** One side asks, the other accepts, and that is the confirmation (owner decision). In the same transaction the status becomes `CONFIRMED` and **one of the provider's seats is taken**. Both students now see each other's profile and both get one email.
+5. Either student can **Cancel** an open or confirmed match. Cancelling a confirmed carpool gives the seat back, never above the trip's total.
 
-If both students press Request at the same time, the second press counts as accepting, so the pair ends `MUTUALLY_ACCEPTED`. A double click makes one request, not two (the database has a unique pair constraint and the code retries on a collision).
+It works the same whichever side asked: a provider can ask a seeker, or a seeker a provider. An admin-created request (Part 12) starts with neither side accepted; the second acceptance confirms it.
+
+If both students press Request at the same time, the second press counts as accepting, so the pair ends `CONFIRMED`. A double click makes one request, not two (the database has a unique pair constraint and the code retries on a collision).
+
+### When the ride is full
+
+Seats are taken only at confirmation. If the provider has no seat left at the moment of the second accept, **the accept is refused** (`FULL`, 409) and nothing changes: the request stays open, no profile is revealed, and the student can decline or withdraw. When two requests for the last seat are accepted at the same moment, exactly one is confirmed (a conditional update decides it inside the database).
 
 ## Status rules (`status.ts`)
 
-| Status              | Meaning                                                                         |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `REQUEST_SENT`      | A student started it; the requester has accepted, the other has not             |
-| `PENDING`           | Created by the admin (Part 12): neither side has accepted yet                   |
-| `SYSTEM_SUGGESTED`  | Reserved for system suggestions that become rows                                |
-| `MUTUALLY_ACCEPTED` | Both accepted; profiles are visible                                             |
-| `CONFIRMED`         | The provider confirmed; a seat is taken                                         |
-| `DECLINED`          | The recipient said no. Final: hidden from both feeds, cannot be requested again |
-| `CANCELLED`         | Withdrawn or ended. Final                                                       |
+| Status              | Meaning                                                                                                                |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `REQUEST_SENT`      | A student started it; the requester has accepted, the other has not                                                    |
+| `PENDING`           | Created by the admin (Part 12): neither side has accepted yet                                                          |
+| `SYSTEM_SUGGESTED`  | Reserved for system suggestions that become rows                                                                       |
+| `CONFIRMED`         | Both accepted. Profiles are visible and a seat is taken                                                                |
+| `MUTUALLY_ACCEPTED` | Legacy only: both accepted but no seat taken (an earlier version). Either student can finish it with "Confirm carpool" |
+| `DECLINED`          | The recipient said no. Final: hidden from both feeds, cannot be requested again                                        |
+| `CANCELLED`         | Withdrawn or ended. Final                                                                                              |
 
-Only the recipient declines; only the requester withdraws; only the provider confirms. A student who is not part of a match gets the same 404 whether the match exists or not. The database independently refuses `MUTUALLY_ACCEPTED` or `CONFIRMED` without both acceptance times.
+Only the recipient declines; only the requester withdraws. A student who is not part of a match gets the same 404 whether the match exists or not. The database independently refuses `MUTUALLY_ACCEPTED` or `CONFIRMED` without both acceptance times.
 
 ## What is revealed
 
@@ -34,8 +39,8 @@ Before both accept: the anonymous card from Part 9 and nothing else. After: name
 
 ## Emails (Gmail allows about 500 a day)
 
-Only match events: request received, both accepted, confirmed, and cancelled (only when an accepted or confirmed match ends). Nothing for decline or withdrawal. The wording never names the other student. A failed or unconfigured mailer is logged and never breaks the action (unlike the verification mailer, which must succeed).
+Only match events: request received, **confirmed** (to both), and cancelled (only when a confirmed match ends). Nothing for decline or withdrawal. The wording never names the other student. A failed or unconfigured mailer is logged and never breaks the action (unlike the verification mailer, which must succeed).
 
 ## Tests
 
-`status.test.ts`: every rule plus a grid over every status, action and actor (privacy gate, closed matches never reopen, strangers always refused). `tests/integration/requests.test.ts`: the whole flow against a real Prisma client, the double click, simultaneous requests, server-side re-checks, seats (taken once, returned, never beyond the total, full ride), privacy scans before and after reveal, and email events. Changing the gate on purpose makes tests fail (checked).
+`status.test.ts`: every rule plus a grid over every status, action and actor (privacy gate, closed matches never reopen, the second accept always confirms, strangers always refused). `tests/integration/requests.test.ts`: the whole flow against a real Prisma client, the double click, simultaneous requests, either side asking, server-side re-checks, seats (taken once, returned, never beyond the total, a full ride refusing the accept, two accepts for the last seat), the legacy half-finished row, privacy scans before and after reveal, and email events. Breaking the privacy gate, the seat check or the confirm-on-second-accept makes tests fail (checked).

@@ -34,7 +34,7 @@ A **trip** is one side of a potential match: either offering a ride (`OFFER`) or
 
 - **Provider (OFFER)**: vehicle (car or motorbike) and passenger seats (car 1 to 6, motorbike exactly 1). Seats are tracked: `seatsAvailable = totalSeats - confirmed passengers`.
 - **Seeker (FIND)**: vehicle preference (car, motorbike or either). It is a soft preference that lowers a score; it never excludes a match.
-- **Fare (both)**: a private range of whole rupees, per person for one one-way ride, Rs. 0 to 20,000. The highest cannot be below the lowest. Only the owner ever sees it. Matching only checks that two ranges overlap.
+- **Fare (both)**: a private range of whole rupees: what the student will pay (seeker) or is willing to receive (provider). The student enters a lowest and a highest; there is **no business cap**, only a technical ceiling of 2,000,000,000 so the number fits the database. The highest cannot be below the lowest. Only the owner ever sees it (and administrators reviewing a profile). Matching only checks that two ranges overlap.
 - Switching a draft between offering and finding clears vehicle, seats and fare.
 
 ## Activation
