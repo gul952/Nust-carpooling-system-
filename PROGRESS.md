@@ -186,6 +186,16 @@ Details in `docs/ADMIN.md`, decisions 106 to 112. No migration.
 - Not verified: how the admin pages look in a real browser or on a phone (tables scroll sideways on small screens), and real emails.
 - To use it on the live site: set `ADMIN_EMAILS` in Vercel to your NUST email, redeploy, log in. (It works once login itself works.)
 
-## Next: Part 13 (Landing page and polish)
+## Part 13: Landing page and polish (done, functionality only)
 
-Landing page, responsive and mobile polish, empty and loading states, accessibility.
+Decisions 118 and 119. No migration. Visual design is deliberately plain: the owner will provide the design at the end.
+
+- Landing page with the plan's supporting points (NUST only, verified, regular and event trips, flexible matching, anonymous until both accept, same-gender only) and a shortcut to the dashboard for signed-in students.
+- A not-found page, an error page with "Try again", and a "Skip to content" link in the signed-in area. Loading states already existed on every page.
+- **Login fix:** the verification mailer is now created only when an email is sent. Verified on a real production server with no SMTP settings: login works, a wrong password is refused, and registering shows "We could not send the verification email" instead of a crash. This is the likely cause of the "Something went wrong" on login on Vercel (missing `SMTP_*` variables); registering still needs them.
+- Verified: 516 tests, typecheck, lint, `npm run vercel-build`, and the live production run above.
+- Not verified: anything visual, on any device.
+
+## Next: Part 14 (Security and launch)
+
+Rate limiting on login, registration and verification; an authorization audit (especially the reveal); end-to-end tests of the plan's two worked examples; README and launch checklist.
