@@ -4,8 +4,12 @@ export type Side = "OFFER" | "FIND";
 export type VehicleType = "CAR" | "MOTORBIKE";
 export type VehiclePreference = "CAR" | "MOTORBIKE" | "EITHER";
 
-/** Fares are whole rupees per person for one one-way ride. */
-export const MAX_FARE_PKR = 20_000;
+/**
+ * Fares are whole rupees: what the student will pay (seeker) or is willing to receive (provider).
+ * There is deliberately no business limit. This only keeps the number inside the database column
+ * (a 32-bit integer) so a typo can never cause a server error.
+ */
+export const FARE_TECHNICAL_LIMIT = 2_000_000_000;
 /** Passenger seats offered on a car (the driver is not counted). The database allows up to 8. */
 export const MAX_CAR_SEATS = 6;
 
@@ -21,10 +25,7 @@ const fare = z
   .number()
   .int("Enter the fare as a whole number of rupees.")
   .min(0, "A fare can't be negative.")
-  .max(
-    MAX_FARE_PKR,
-    `A fare can be at most Rs. ${MAX_FARE_PKR.toLocaleString("en-US")}.`,
-  );
+  .max(FARE_TECHNICAL_LIMIT, "That number is too large. Check the amount.");
 
 const base = z.object({
   vehicleType: z.enum(["CAR", "MOTORBIKE"]).nullish(),
@@ -110,4 +111,5 @@ export function vehicleFareCopy(role: Side) {
 
 export const FARE_PRIVACY_NOTE =
   "Only you can see this. Other students never see your fare. We only use it to check that your ranges overlap.";
-export const FARE_UNIT_NOTE = "Per person, for one one-way ride.";
+export const FARE_UNIT_NOTE =
+  "What you will pay (or are willing to receive). Enter your lowest and your highest.";

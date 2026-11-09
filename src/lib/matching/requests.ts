@@ -16,6 +16,7 @@ import {
   hasAccepted,
   newRequest,
   sideOf,
+  takesSeat,
   type MatchState,
 } from "./status";
 
@@ -24,6 +25,22 @@ type Actor = { id: string };
 
 const NOT_AVAILABLE = () =>
   new TripError(404, "MATCH_NOT_AVAILABLE", "This match is no longer available.");
+
+type Tx = Parameters<Parameters<PrismaClient["$transaction"]>[0]>[0];
+
+/** Takes one of the provider's seats, or fails (rolling the whole acceptance back) when none is left. */
+async function takeSeat(tx: Tx, providerTripId: string) {
+  const seat = await tx.trip.updateMany({
+    where: { id: providerTripId, seatsAvailable: { gt: 0 } },
+    data: { seatsAvailable: { decrement: 1 } },
+  });
+  if (seat.count !== 1)
+    throw new TripError(
+      409,
+      "FULL",
+      "This ride has no seats left, so it cannot be confirmed.",
+    );
+}
 
 /** Rule refusals become API errors. */
 async function guarded<T>(fn: () => Promise<T>): Promise<T> {
@@ -127,11 +144,17 @@ export async function requestMatch(
             outcome: "ALREADY_REQUESTED",
           };
         const patch = accept(existing, actor.id, now);
-        const updated = await tx.match.update({
-          where: { id: existing.id },
+        const res = await tx.match.updateMany({
+          where: { id: existing.id, status: existing.status },
           data: patch,
         });
-        return { matchId: updated.id, status: updated.status, outcome: "ACCEPTED" };
+        if (res.count !== 1) throw CONFLICT();
+        if (takesSeat(patch)) await takeSeat(tx, providerRow.id);
+        return {
+          matchId: existing.id,
+          status: patch.status ?? existing.status,
+          outcome: "ACCEPTED",
+        };
       });
 
     let outcome: RequestOutcome;
@@ -147,6 +170,11 @@ export async function requestMatch(
       await tell(notify, {
         type: "REQUESTED",
         to: await recipients(db, [other.studentId]),
+      });
+    if (outcome.outcome === "ACCEPTED" && outcome.status === "CONFIRMED")
+      await tell(notify, {
+        type: "CONFIRMED",
+        to: await recipients(db, [mine.studentId, other.studentId]),
       });
     return outcome;
   });
@@ -181,22 +209,28 @@ export async function respondToMatch(
     const patch =
       action === "ACCEPT" ? accept(m, actor.id, now) : decline(m, actor.id, now);
     if (Object.keys(patch).length === 0) return { matchId, status: m.status };
-    const res = await db.match.updateMany({
-      where: { id: matchId, status: m.status },
-      data: patch,
+    await db.$transaction(async (tx) => {
+      const res = await tx.match.updateMany({
+        where: { id: matchId, status: m.status },
+        data: patch,
+      });
+      if (res.count !== 1) throw CONFLICT();
+      if (takesSeat(patch)) await takeSeat(tx, m.providerTripId);
     });
-    if (res.count !== 1) throw CONFLICT();
     const status = patch.status ?? m.status;
-    if (status === "MUTUALLY_ACCEPTED")
+    if (status === "CONFIRMED")
       await tell(notify, {
-        type: "MUTUAL",
+        type: "CONFIRMED",
         to: await recipients(db, [m.providerStudentId, m.seekerStudentId]),
       });
     return { matchId, status };
   });
 }
 
-/** The provider confirms the carpool; one seat is taken in the same transaction. */
+/**
+ * Finishes a row an earlier version left in MUTUALLY_ACCEPTED (both accepted, no seat taken yet).
+ * New requests never wait here, because the second accept confirms them.
+ */
 export async function confirmMatch(
   db: Db,
   actor: Actor,
@@ -214,16 +248,11 @@ export async function confirmMatch(
         data: patch,
       });
       if (res.count !== 1) throw CONFLICT();
-      const seat = await tx.trip.updateMany({
-        where: { id: m.providerTripId, seatsAvailable: { gt: 0 } },
-        data: { seatsAvailable: { decrement: 1 } },
-      });
-      if (seat.count !== 1)
-        throw new TripError(409, "FULL", "No seats are left on this ride.");
+      await takeSeat(tx, m.providerTripId);
     });
     await tell(notify, {
       type: "CONFIRMED",
-      to: await recipients(db, [m.seekerStudentId]),
+      to: await recipients(db, [m.providerStudentId, m.seekerStudentId]),
     });
     return { matchId, status: "CONFIRMED" };
   });

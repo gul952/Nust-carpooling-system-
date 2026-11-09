@@ -8,6 +8,7 @@ import {
   confirm,
   decline,
   newRequest,
+  takesSeat,
   type MatchState,
   type MatchStatus,
 } from "./status";
@@ -59,10 +60,13 @@ describe("a new request", () => {
 });
 
 describe("accepting", () => {
-  it("the recipient accepting makes the match mutual and reveals profiles", () => {
+  it("the recipient accepting confirms the carpool, takes a seat and reveals profiles", () => {
     const m = state();
-    const next = apply(m, accept(m, P, T1));
-    expect(next.status).toBe("MUTUALLY_ACCEPTED");
+    const patch = accept(m, P, T1);
+    expect(takesSeat(patch)).toBe(true);
+    const next = apply(m, patch);
+    expect(next.status).toBe("CONFIRMED");
+    expect(patch.confirmedAt).toEqual(T1);
     expect(next.providerAcceptedAt).toEqual(T1);
     expect(canReveal(next, P)).toBe(true);
     expect(canReveal(next, S)).toBe(true);
@@ -80,8 +84,10 @@ describe("accepting", () => {
     const first = apply(m, accept(m, S, T0));
     expect(first.status).toBe("PENDING");
     expect(canReveal(first, P)).toBe(false);
+    expect(takesSeat(accept(m, S, T0))).toBe(false);
     const second = apply(first, accept(first, P, T1));
-    expect(second.status).toBe("MUTUALLY_ACCEPTED");
+    expect(second.status).toBe("CONFIRMED");
+    expect(canReveal(second, S)).toBe(true);
   });
   it("a stranger cannot accept, and cannot tell the match exists", () => {
     expect(code(() => accept(state(), "someone-else", T1))).toBe("MATCH_NOT_FOUND");
@@ -121,10 +127,11 @@ describe("confirming and cancelling", () => {
     status: "MUTUALLY_ACCEPTED",
     providerAcceptedAt: T1,
   });
-  it("only the provider confirms, only when both accepted", () => {
+  it("a row an earlier version left half finished can be finished by either student, never before both accepted", () => {
     expect(confirm(mutual, P, T1)).toEqual({ status: "CONFIRMED", confirmedAt: T1 });
-    expect(code(() => confirm(mutual, S, T1))).toBe("PROVIDER_CONFIRMS");
+    expect(confirm(mutual, S, T1)).toEqual({ status: "CONFIRMED", confirmedAt: T1 });
     expect(code(() => confirm(state(), P, T1))).toBe("NOT_ACCEPTED");
+    expect(code(() => confirm(mutual, "stranger", T1))).toBe("MATCH_NOT_FOUND");
   });
   it("confirming twice changes nothing", () => {
     expect(confirm(apply(mutual, { status: "CONFIRMED" }), P, T1)).toEqual({});
@@ -191,6 +198,9 @@ describe("invariants over every status, action and actor", () => {
                 // The privacy gate: mutual or confirmed always means both sides accepted.
                 if (REVEAL(next.status))
                   expect(next.providerAcceptedAt && next.seekerAcceptedAt).toBeTruthy();
+                // The second accept confirms at once; nothing new ever stops at MUTUALLY_ACCEPTED.
+                if (name === "accept" && status !== "MUTUALLY_ACCEPTED")
+                  expect(next.status).not.toBe("MUTUALLY_ACCEPTED" as never);
                 // Closed matches never reopen.
                 if (status === "DECLINED" || status === "CANCELLED")
                   expect(next.status).toBe(status);

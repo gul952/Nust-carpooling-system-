@@ -87,7 +87,7 @@ function Item({ item }: { item: MatchItem }) {
           </p>
         </div>
         <p className="border-success text-success rounded-full border px-3 py-1 text-sm font-semibold">
-          {confirmed ? "Confirmed" : "Both accepted"} · {item.score}%
+          {confirmed ? "Confirmed" : "Accepted, not finished"} · {item.score}%
         </p>
       </header>
 
@@ -130,10 +130,7 @@ function Item({ item }: { item: MatchItem }) {
       </dl>
 
       <p className="text-muted mt-4 text-sm">
-        Agree the exact pickup point, timing and fare by email.{" "}
-        {!confirmed &&
-          item.mySide === "SEEKER" &&
-          "The student offering the ride confirms the carpool once you have agreed. "}
+        Agree the exact pickup point, timing and fare by email.
       </p>
       <div className="mt-4">
         <MatchActions matchId={item.id} actions={item.actions} cancelKind="matched" />
@@ -178,8 +175,8 @@ async function RequestsContent() {
         items={incoming}
       />
       <Section
-        title="Both accepted"
-        hint="Profiles are visible. Email each other to agree the details, then the student offering the ride confirms."
+        title="Accepted by both, not finished"
+        hint="You both accepted earlier but the seat was not taken yet. Press Confirm carpool to finish."
         items={matched}
       />
       <Section title="Confirmed carpools" items={confirmed} />

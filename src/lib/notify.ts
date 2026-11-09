@@ -6,7 +6,6 @@ import { parseEnv } from "@/lib/env";
 export type MatchEvent =
   | { type: "REQUESTED"; to: { email: string; name: string }[] }
   | { type: "SUGGESTED"; to: { email: string; name: string }[] }
-  | { type: "MUTUAL"; to: { email: string; name: string }[] }
   | { type: "CONFIRMED"; to: { email: string; name: string }[] }
   | { type: "CANCELLED"; to: { email: string; name: string }[] };
 
@@ -30,13 +29,9 @@ export function buildMatchEmail(event: MatchEvent["type"], name: string, appUrl:
       subject: `You were suggested as a carpool match`,
       body: "You have been suggested as a potential carpool match with another NUST student. Their details stay private until you both accept. Log in to see an anonymous summary and answer.",
     },
-    MUTUAL: {
-      subject: `It's a match: you both accepted`,
-      body: "You both accepted, so your full profiles are now visible to each other. Log in to see them and get in touch through your NUST emails.",
-    },
     CONFIRMED: {
-      subject: `Your carpool is confirmed`,
-      body: "The student offering the ride has confirmed your carpool. Log in to see the details.",
+      subject: `It's a match: your carpool is confirmed`,
+      body: "You both accepted, so your carpool is confirmed and your full profiles are now visible to each other. Log in to see them and get in touch through your NUST emails.",
     },
     CANCELLED: {
       subject: `A carpool was cancelled`,

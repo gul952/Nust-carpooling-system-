@@ -247,11 +247,16 @@ describe("requesting a match", () => {
     expect(runs.every((r) => r.status === "REQUEST_SENT")).toBe(true);
   });
 
-  it("both students pressing Request at once ends mutually accepted", async () => {
-    const { provider, seeker, pTrip, sTrip } = await pair();
-    await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
-    const out = await requestMatch(tdb.prisma, provider, pTrip, sTrip);
-    expect(out).toMatchObject({ status: "MUTUALLY_ACCEPTED", outcome: "ACCEPTED" });
+  it("both students pressing Request ends confirmed, with the seat taken and both told", async () => {
+    const { provider, seeker, pTrip, sTrip } = await pair({ seats: 2 });
+    const events: MatchEvent[] = [];
+    const notify = async (e: MatchEvent) => void events.push(e);
+    await requestMatch(tdb.prisma, seeker, sTrip, pTrip, notify);
+    const out = await requestMatch(tdb.prisma, provider, pTrip, sTrip, notify);
+    expect(out).toMatchObject({ status: "CONFIRMED", outcome: "ACCEPTED" });
+    expect(await seatsOf(pTrip)).toBe(1);
+    expect(events.map((e) => e.type)).toEqual(["REQUESTED", "CONFIRMED"]);
+    expect(events[1].to).toHaveLength(2);
   });
 
   it("is checked on the server: other genders, strangers' trips and made-up ids are refused", async () => {
@@ -329,14 +334,16 @@ describe("what each student sees before both accept", () => {
 });
 
 describe("after both accept", () => {
-  it("reveals name, email and exact times to both, but never fares, pins or custom place names", async () => {
+  it("confirms the carpool and reveals name, email and exact times, but never fares, pins or custom place names", async () => {
     const { provider, seeker, pTrip, sTrip } = await pair();
     await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
     const [m] = await rowsFor(seeker.id);
     const res = await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    expect(res.status).toBe("MUTUALLY_ACCEPTED");
+    expect(res.status).toBe("CONFIRMED");
     const row = await tdb.prisma.match.findUniqueOrThrow({ where: { id: m.id } });
-    expect(row.providerAcceptedAt && row.seekerAcceptedAt).toBeTruthy();
+    expect(
+      row.providerAcceptedAt && row.seekerAcceptedAt && row.confirmedAt,
+    ).toBeTruthy();
 
     const [forProvider] = await listMyMatches(tdb.prisma, provider.id);
     const [forSeeker] = await listMyMatches(tdb.prisma, seeker.id);
@@ -358,35 +365,34 @@ describe("after both accept", () => {
       expect(json).not.toContain(SECRET_LABEL);
       expect(json).not.toMatch(PRIVATE_NUMBERS);
       expect(json.toLowerCase()).not.toContain("fare");
+      // Nothing is left to confirm: the second accept did it.
+      expect(item.actions.confirm).toBe(false);
+      expect(item.actions.cancel).toBe(true);
     }
-    expect(forProvider.actions.confirm).toBe(true);
-    expect(forSeeker.actions.confirm).toBe(false);
   });
 
-  it("does not take a seat until the provider confirms", async () => {
+  it("takes the seat at the moment of the second accept, and only once", async () => {
     const { provider, seeker, pTrip, sTrip } = await pair({ seats: 2 });
     await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
+    expect(await seatsOf(pTrip)).toBe(2); // a request alone takes nothing
     const [m] = await rowsFor(seeker.id);
     await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    expect(await seatsOf(pTrip)).toBe(2);
-    await confirmMatch(tdb.prisma, provider, m.id);
     expect(await seatsOf(pTrip)).toBe(1);
-    await confirmMatch(tdb.prisma, provider, m.id); // pressing twice takes one seat only
+    await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT"); // pressing again changes nothing
+    await respondToMatch(tdb.prisma, seeker, m.id, "ACCEPT");
     expect(await seatsOf(pTrip)).toBe(1);
   });
 
-  it("lets only the provider confirm, and only after both accepted", async () => {
-    const { provider, seeker, pTrip, sTrip } = await pair();
-    await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
-    const [m] = await rowsFor(seeker.id);
-    expect((await failure(confirmMatch(tdb.prisma, provider, m.id))).code).toBe(
-      "NOT_ACCEPTED",
-    );
-    await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    expect((await failure(confirmMatch(tdb.prisma, seeker, m.id))).code).toBe(
-      "PROVIDER_CONFIRMS",
-    );
+  it("works whichever side asked: the provider can ask and the seeker accept", async () => {
+    const { provider, seeker, pTrip, sTrip } = await pair({ seats: 2 });
+    await requestMatch(tdb.prisma, provider, pTrip, sTrip);
+    const [m] = await rowsFor(provider.id);
+    expect(m).toMatchObject({ status: "REQUEST_SENT", requestedById: provider.id });
     expect(await seatsOf(pTrip)).toBe(2);
+    expect((await respondToMatch(tdb.prisma, seeker, m.id, "ACCEPT")).status).toBe(
+      "CONFIRMED",
+    );
+    expect(await seatsOf(pTrip)).toBe(1);
   });
 
   it("gives the seat back when a confirmed carpool is cancelled, never beyond the total", async () => {
@@ -394,7 +400,6 @@ describe("after both accept", () => {
     await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
     const [m] = await rowsFor(seeker.id);
     await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    await confirmMatch(tdb.prisma, provider, m.id);
     expect(await seatsOf(pTrip)).toBe(1);
     await cancelMatch(tdb.prisma, seeker, m.id);
     expect(await seatsOf(pTrip)).toBe(2);
@@ -402,7 +407,7 @@ describe("after both accept", () => {
     expect(await seatsOf(pTrip)).toBe(2);
   });
 
-  it("stops confirming when the ride is full, and the full trip leaves the feeds", async () => {
+  it("refuses the acceptance when the ride is full and leaves everything as it was", async () => {
     const provider = await student("alice.bscs24seecs@seecs.edu.pk");
     const pTrip = await trip(provider, { role: "OFFER", vehicle: { seats: 1 } });
     const a = await student("a.bscs24seecs@seecs.edu.pk");
@@ -412,17 +417,58 @@ describe("after both accept", () => {
     await requestMatch(tdb.prisma, a, aTrip, pTrip);
     await requestMatch(tdb.prisma, b, bTrip, pTrip);
     const ms = await tdb.prisma.match.findMany({ orderBy: { createdAt: "asc" } });
-    for (const m of ms) await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    await confirmMatch(tdb.prisma, provider, ms[0].id);
-    expect(await seatsOf(pTrip)).toBe(0);
-    expect((await failure(confirmMatch(tdb.prisma, provider, ms[1].id))).code).toBe(
-      "FULL",
+    expect((await respondToMatch(tdb.prisma, provider, ms[0].id, "ACCEPT")).status).toBe(
+      "CONFIRMED",
     );
-    const row = await tdb.prisma.match.findUniqueOrThrow({ where: { id: ms[1].id } });
-    expect(row.status).toBe("MUTUALLY_ACCEPTED"); // the failed confirm left no half-change
     expect(await seatsOf(pTrip)).toBe(0);
-    const feed = await findMatchFeed(tdb.prisma, b.id, bTrip);
-    expect(feed.total).toBe(0);
+    expect(
+      (await failure(respondToMatch(tdb.prisma, provider, ms[1].id, "ACCEPT"))).code,
+    ).toBe("FULL");
+    const row = await tdb.prisma.match.findUniqueOrThrow({ where: { id: ms[1].id } });
+    expect(row.status).toBe("REQUEST_SENT"); // the failed accept left no half-change
+    expect(row.providerAcceptedAt).toBeNull();
+    expect(await seatsOf(pTrip)).toBe(0);
+    // The full ride leaves the feeds, and b can still decline or withdraw.
+    expect((await findMatchFeed(tdb.prisma, b.id, bTrip)).total).toBe(0);
+    expect((await cancelMatch(tdb.prisma, b, ms[1].id)).status).toBe("CANCELLED");
+  });
+
+  it("when two requests are accepted at the same moment for the last seat, exactly one is confirmed", async () => {
+    const provider = await student("alice.bscs24seecs@seecs.edu.pk");
+    const pTrip = await trip(provider, { role: "OFFER", vehicle: { seats: 1 } });
+    const a = await student("a.bscs24seecs@seecs.edu.pk");
+    const b = await student("b.bscs24seecs@seecs.edu.pk");
+    await requestMatch(tdb.prisma, a, await trip(a, { role: "FIND" }), pTrip);
+    await requestMatch(tdb.prisma, b, await trip(b, { role: "FIND" }), pTrip);
+    const ms = await tdb.prisma.match.findMany();
+    const runs = await Promise.allSettled(
+      ms.map((m) => respondToMatch(tdb.prisma, provider, m.id, "ACCEPT")),
+    );
+    expect(runs.filter((r) => r.status === "fulfilled")).toHaveLength(1);
+    expect(await seatsOf(pTrip)).toBe(0);
+    const rows = await tdb.prisma.match.findMany();
+    expect(rows.filter((r) => r.status === "CONFIRMED")).toHaveLength(1);
+  });
+
+  it("finishes a row an earlier version left half done, from either side, and never before both accepted", async () => {
+    const { provider, seeker, pTrip, sTrip } = await pair({ seats: 2 });
+    await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
+    const [m] = await rowsFor(seeker.id);
+    expect((await failure(confirmMatch(tdb.prisma, provider, m.id))).code).toBe(
+      "NOT_ACCEPTED",
+    );
+    await tdb.prisma.match.update({
+      where: { id: m.id },
+      data: { status: "MUTUALLY_ACCEPTED", providerAcceptedAt: new Date() },
+    });
+    expect(await seatsOf(pTrip)).toBe(2);
+    const [seen] = await listMyMatches(tdb.prisma, seeker.id);
+    expect(seen.other.revealed).toBe(true);
+    expect(seen.actions.confirm).toBe(true);
+    expect((await confirmMatch(tdb.prisma, seeker, m.id)).status).toBe("CONFIRMED");
+    expect(await seatsOf(pTrip)).toBe(1);
+    await confirmMatch(tdb.prisma, provider, m.id); // again: nothing more
+    expect(await seatsOf(pTrip)).toBe(1);
   });
 });
 
@@ -495,14 +541,16 @@ describe("notification emails", () => {
     expect(events[0].to.map((r) => r.email)).toEqual(["alice.bscs24seecs@seecs.edu.pk"]);
     const [m] = await rowsFor(seeker.id);
     await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT", notify);
-    expect(events[1].type).toBe("MUTUAL");
-    expect(events[1].to).toHaveLength(2);
-    await confirmMatch(tdb.prisma, provider, m.id, notify);
-    expect(events[2]).toMatchObject({ type: "CONFIRMED" });
-    expect(events[2].to.map((r) => r.email)).toEqual(["sara.bscs24seecs@seecs.edu.pk"]);
+    expect(events[1].type).toBe("CONFIRMED");
+    expect(events[1].to.map((r) => r.email).sort()).toEqual([
+      "alice.bscs24seecs@seecs.edu.pk",
+      "sara.bscs24seecs@seecs.edu.pk",
+    ]);
+    await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT", notify); // again: no second email
+    expect(events).toHaveLength(2);
     await cancelMatch(tdb.prisma, seeker, m.id, notify);
-    expect(events[3].type).toBe("CANCELLED");
-    expect(events[3].to.map((r) => r.email)).toEqual(["alice.bscs24seecs@seecs.edu.pk"]);
+    expect(events[2].type).toBe("CANCELLED");
+    expect(events[2].to.map((r) => r.email)).toEqual(["alice.bscs24seecs@seecs.edu.pk"]);
   });
 
   it("does not email on decline or on withdrawing a request, and a mail failure never breaks the action", async () => {
@@ -538,7 +586,7 @@ async function pair2(): Promise<Pair> {
 describe("the email wording", () => {
   it("never names the other student", async () => {
     const { buildMatchEmail } = await import("@/lib/notify");
-    for (const type of ["REQUESTED", "MUTUAL", "CONFIRMED", "CANCELLED"] as const) {
+    for (const type of ["REQUESTED", "SUGGESTED", "CONFIRMED", "CANCELLED"] as const) {
       const mail = buildMatchEmail(type, "Zubaida Hashmi", "https://example.org/");
       const all = JSON.stringify(mail);
       expect(all).not.toMatch(/Hashmi|Qureshi|@seecs|\bRs\b/);

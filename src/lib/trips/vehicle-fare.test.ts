@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MAX_CAR_SEATS,
-  MAX_FARE_PKR,
+  FARE_TECHNICAL_LIMIT,
   formatFareRange,
   makeVehicleFareSchema,
   vehicleFareCopy,
@@ -133,9 +133,15 @@ describe("fare range", () => {
     expect(msgs(offer, { ...b, fareMin: 10.5, fareMax: 20 }).join()).toMatch(
       /whole number/,
     );
-    expect(msgs(offer, { ...b, fareMin: 1, fareMax: MAX_FARE_PKR + 1 }).join()).toMatch(
-      /at most Rs\. 20,000/,
-    );
+    expect(
+      msgs(offer, { ...b, fareMin: 1, fareMax: FARE_TECHNICAL_LIMIT + 1 }).join(),
+    ).toMatch(/too large/);
+  });
+  it("has no business cap on fares, only the technical one", () => {
+    const b = { vehicleType: "CAR", seats: 2 };
+    expect(msgs(offer, { ...b, fareMin: 0, fareMax: 0 })).toEqual([]);
+    expect(msgs(offer, { ...b, fareMin: 20_000, fareMax: 250_000 })).toEqual([]);
+    expect(msgs(offer, { ...b, fareMin: 1, fareMax: FARE_TECHNICAL_LIMIT })).toEqual([]);
   });
   it("formats ranges", () => {
     expect(formatFareRange(400, 500)).toBe("Rs. 400 – 500");
