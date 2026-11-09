@@ -160,6 +160,13 @@ Details in `docs/REQUESTS.md`, decisions 94 to 101. No migration was needed: the
 - Verified: tests for the machine (grid over every status, action and actor) and 17 integration tests (flow, double click, simultaneous requests, server-side checks, seats, privacy before and after reveal, emails); breaking the privacy gate on purpose makes tests fail. Live over HTTP: signed-out 401, cross-site 403, other gender / wrong trip 404, idempotent request, stranger 404, requester cannot decline, confirm only by provider after both accepted, seat 2 to 1 on confirm and back to 2 on cancel, no names, emails, coordinates or fares before reveal, and none of the private fields after.
 - Not verified: how `/requests` looks in a browser or on a phone (the revealed-profile card was compiled and its data checked, but not viewed), and real emails (SMTP was not configured in the test, so sends were logged, not delivered).
 
+## Owner decisions after Part 12 (applied)
+
+- **Fare:** what the person will pay (seeker) or is willing to receive (provider); lowest and highest; **no cap** (decision 113).
+- **Confirmation:** one side requests, the other accepts, and that is the confirmation; the seat is taken then (decisions 114 to 117). The "provider confirms" step from Part 10 is gone.
+- **Design:** the owner will supply the design at the end, so Parts 13 and 14 concentrate on function.
+- **Secrets:** the owner rotated the GitHub token, Neon password and Gmail app password. The new GitHub token is needed to push (commits made after that are local until it arrives).
+
 ## Part 11: Student dashboards (done)
 
 Details in `docs/DASHBOARD.md`, decisions 102 to 105. No migration.
