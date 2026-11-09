@@ -150,11 +150,9 @@ export function DashboardSide({
 
       {s.matched.length > 0 && (
         <div className="mt-4">
-          <h3 className="font-semibold">Both accepted</h3>
+          <h3 className="font-semibold">Accepted by both, not finished</h3>
           <p className="text-muted text-sm">
-            {s.side === "PROVIDER"
-              ? "Agree the details by email, then confirm the carpool on the Requests page."
-              : "Agree the details by email. The student offering the ride confirms."}
+            Open Requests and press Confirm carpool to finish.
           </p>
           <ul className="mt-2 flex flex-col gap-2">
             {s.matched.map((i) => (

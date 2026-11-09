@@ -3,11 +3,12 @@
  *
  * Who asked is stored as `requestedById`. A student-requested match starts as REQUEST_SENT with the
  * requester's side already accepted. An admin-created or system-suggested match starts with neither
- * side accepted. Full profiles are revealed only in MUTUALLY_ACCEPTED and CONFIRMED, which need
- * BOTH acceptance times (the database also enforces this).
+ * side accepted. When the SECOND side accepts, the carpool is CONFIRMED right away (owner decision:
+ * one side asks, the other accepts, and that is the confirmation). Full profiles are revealed in
+ * CONFIRMED (and in the older MUTUALLY_ACCEPTED, kept only so no existing row gets stuck), which
+ * need BOTH acceptance times (the database also enforces this).
  *
- *   REQUEST_SENT / PENDING / SYSTEM_SUGGESTED --accept by both--> MUTUALLY_ACCEPTED
- *   MUTUALLY_ACCEPTED --provider confirms (a seat is taken)--> CONFIRMED
+ *   REQUEST_SENT / PENDING / SYSTEM_SUGGESTED --second side accepts--> CONFIRMED (a seat is taken)
  *   REQUEST_SENT / PENDING / SYSTEM_SUGGESTED --recipient declines--> DECLINED
  *   anything open --either student cancels--> CANCELLED (a confirmed seat is given back)
  */
@@ -92,7 +93,7 @@ function need(m: MatchState, studentId: string): Side {
   return side;
 }
 
-/** The student accepts. Accepting twice changes nothing. Both sides accepted means MUTUALLY_ACCEPTED. */
+/** The student accepts. Accepting twice changes nothing. The second side accepting confirms the carpool. */
 export function accept(m: MatchState, studentId: string, now: Date): MatchPatch {
   const side = need(m, studentId);
   if (!OPEN_STATUSES.includes(m.status)) {
@@ -104,8 +105,9 @@ export function accept(m: MatchState, studentId: string, now: Date): MatchPatch 
   const mine = side === "PROVIDER" ? "providerAcceptedAt" : "seekerAcceptedAt";
   const patch: MatchPatch = { [mine]: now };
   if (hasAccepted(m, other)) {
-    patch.status = "MUTUALLY_ACCEPTED";
+    patch.status = "CONFIRMED";
     patch.respondedAt = now;
+    patch.confirmedAt = now;
   }
   return patch;
 }
@@ -139,15 +141,15 @@ export function cancel(
   };
 }
 
-/** Only the provider confirms, only after both accepted. The caller takes the seat in the same transaction. */
+/** True when applying this patch confirms the carpool, so the caller must take the provider's seat. */
+export const takesSeat = (patch: MatchPatch): boolean => patch.status === "CONFIRMED";
+
+/**
+ * Only for a row that an earlier version left in MUTUALLY_ACCEPTED (both accepted, no seat taken):
+ * either student can finish it. New requests never stop there, because the second accept confirms.
+ */
 export function confirm(m: MatchState, studentId: string, now: Date): MatchPatch {
-  const side = need(m, studentId);
-  if (side !== "PROVIDER")
-    throw new StatusError(
-      403,
-      "PROVIDER_CONFIRMS",
-      "The student offering the ride confirms the carpool.",
-    );
+  need(m, studentId);
   if (m.status === "CONFIRMED") return {};
   if (m.status !== "MUTUALLY_ACCEPTED")
     throw new StatusError(409, "NOT_ACCEPTED", "Both students must accept first.");

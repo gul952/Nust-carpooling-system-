@@ -14,12 +14,7 @@ import {
   tripsForPicker,
   type AdminActor,
 } from "@/lib/admin/service";
-import {
-  cancelMatch,
-  confirmMatch,
-  requestMatch,
-  respondToMatch,
-} from "@/lib/matching/requests";
+import { cancelMatch, requestMatch, respondToMatch } from "@/lib/matching/requests";
 import { listMyMatches } from "@/lib/matching/reveal";
 import type { MatchEvent } from "@/lib/notify";
 import { locationsInputSchema } from "@/lib/trips/locations";
@@ -379,7 +374,6 @@ describe("deactivating, removing and restoring", () => {
     await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
     const m = await tdb.prisma.match.findFirstOrThrow();
     await respondToMatch(tdb.prisma, provider, m.id, "ACCEPT");
-    await confirmMatch(tdb.prisma, provider, m.id);
     expect(await seatsOf(pTrip)).toBe(1);
 
     const events: MatchEvent[] = [];
@@ -585,7 +579,7 @@ describe("sending a pairing to both students", () => {
     }
   });
 
-  it("never forces a match: one acceptance is not enough, two reveal the profiles", async () => {
+  it("never forces a match: one acceptance is not enough, the second confirms and reveals the profiles", async () => {
     const a = await admin();
     const { provider, seeker, pTrip, sTrip } = await pair();
     const out = await sendAdminRequest(tdb.prisma, a, pTrip, sTrip);
@@ -595,10 +589,16 @@ describe("sending a pairing to both students", () => {
     ).toBe("PENDING");
     const [still] = await listMyMatches(tdb.prisma, provider.id);
     expect(still.other.revealed).toBe(false);
+    expect(
+      (await tdb.prisma.trip.findUniqueOrThrow({ where: { id: pTrip } })).seatsAvailable,
+    ).toBe(2);
     await respondToMatch(tdb.prisma, provider, out.matchId, "ACCEPT");
     const [done] = await listMyMatches(tdb.prisma, provider.id);
-    expect(done.status).toBe("MUTUALLY_ACCEPTED");
+    expect(done.status).toBe("CONFIRMED");
     expect(done.other.revealed && done.other.profile.name).toBe(SEEKER_NAME);
+    expect(
+      (await tdb.prisma.trip.findUniqueOrThrow({ where: { id: pTrip } })).seatsAvailable,
+    ).toBe(1);
   });
 
   it("is not sent twice, not sent for a pair the engine refuses, and not pushed on a pair that said no", async () => {
