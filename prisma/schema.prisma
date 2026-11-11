@@ -345,3 +345,15 @@ model AdminAction {
   @@index([adminId])
   @@index([targetId])
 }
+
+// ───────────── Rate limiting ─────────────
+
+/// One counter per limit key (a hashed address or email plus the rule name). Shared by every
+/// server instance, so limits hold on serverless hosting. Rows are short-lived and cleaned up.
+model RateLimitBucket {
+  key     String   @id
+  count   Int
+  resetAt DateTime
+
+  @@index([resetAt])
+}
