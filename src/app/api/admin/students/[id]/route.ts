@@ -3,7 +3,9 @@ import { changeAccount } from "@/lib/admin/service";
 import { apiRoute, jsonOk, parseBody } from "@/lib/auth/http";
 import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
+import { enforce } from "@/lib/auth/rate-guard";
 import { createNotifier } from "@/lib/notify";
+import { RULES } from "@/lib/rate-limit";
 
 const schema = z.object({ action: z.enum(["DEACTIVATE", "REMOVE", "RESTORE"]) });
 
@@ -13,6 +15,7 @@ export const POST = apiRoute(
     const admin = await requireCurrentStudent();
     const { id } = await ctx.params;
     const { action } = await parseBody(request, schema);
+    await enforce(getDb(), RULES.admin, admin.id);
     return jsonOk(await changeAccount(getDb(), admin, id, action, createNotifier()));
   },
 );
