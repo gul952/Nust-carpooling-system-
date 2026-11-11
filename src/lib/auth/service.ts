@@ -24,7 +24,8 @@ export type AuthErrorCode =
   | "INVALID_CODE"
   | "TOO_MANY_ATTEMPTS"
   | "INVALID_CREDENTIALS"
-  | "EMAIL_NOT_VERIFIED";
+  | "EMAIL_NOT_VERIFIED"
+  | "RATE_LIMITED";
 
 const MESSAGES: Record<AuthErrorCode, string> = {
   INVALID_DEPARTMENT: "Choose a valid department.",
@@ -37,6 +38,7 @@ const MESSAGES: Record<AuthErrorCode, string> = {
   TOO_MANY_ATTEMPTS: "Too many incorrect attempts. Request a new code.",
   INVALID_CREDENTIALS: "Incorrect email or password.",
   EMAIL_NOT_VERIFIED: "Verify your NUST email to continue.",
+  RATE_LIMITED: "Too many attempts. Please wait a little and try again.",
 };
 
 const STATUS: Record<AuthErrorCode, number> = {
@@ -49,6 +51,7 @@ const STATUS: Record<AuthErrorCode, number> = {
   TOO_MANY_ATTEMPTS: 429,
   INVALID_CREDENTIALS: 401,
   EMAIL_NOT_VERIFIED: 403,
+  RATE_LIMITED: 429,
 };
 
 export class AuthError extends Error {

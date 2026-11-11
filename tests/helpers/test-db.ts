@@ -53,6 +53,7 @@ export async function createTestDb(): Promise<TestDb> {
     prisma,
     async reset() {
       await pg.exec(`TRUNCATE "Student" CASCADE`);
+      await pg.exec(`TRUNCATE "RateLimitBucket"`);
     },
     async close() {
       await prisma.$disconnect();

@@ -3,7 +3,9 @@ import { apiRoute, jsonOk, parseBody } from "@/lib/auth/http";
 import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { requestMatch } from "@/lib/matching/requests";
+import { enforce } from "@/lib/auth/rate-guard";
 import { createNotifier } from "@/lib/notify";
+import { RULES } from "@/lib/rate-limit";
 
 const schema = z.object({
   tripId: z.string().min(1).max(60),
@@ -14,6 +16,7 @@ const schema = z.object({
 export const POST = apiRoute(async (request) => {
   const student = await requireCurrentStudent();
   const { tripId, otherTripId } = await parseBody(request, schema);
+  await enforce(getDb(), RULES.matchRequest, student.id);
   const result = await requestMatch(
     getDb(),
     student,

@@ -70,9 +70,12 @@ function errorResponse(err: unknown): Response {
     return jsonError(422, "VALIDATION", err.message, { fields: err.fields });
   }
   if (err instanceof AuthError) {
-    return jsonError(err.status, err.code, err.message, {
+    const res = jsonError(err.status, err.code, err.message, {
       ...(err.retryAfterSeconds ? { retryAfterSeconds: err.retryAfterSeconds } : {}),
     });
+    if (err.status === 429 && err.retryAfterSeconds)
+      res.headers.set("Retry-After", String(err.retryAfterSeconds));
+    return res;
   }
   if (err instanceof AuthHttpError) return jsonError(err.status, err.code, err.message);
   console.error("unhandled API error", err);
