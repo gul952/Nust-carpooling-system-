@@ -86,6 +86,17 @@ describe("API routes", () => {
     }
   });
 
+  it("every route that accepts a body validates it with a schema (logout has no body)", () => {
+    for (const f of routes) {
+      if (!/export\s+const\s+(POST|PUT|PATCH|DELETE)\b/.test(src(f))) continue;
+      if (rel(f) === "api/auth/logout/route.ts") continue;
+      expect(
+        src(f),
+        `${rel(f)} must read its body through parseBody(request, schema)`,
+      ).toMatch(/parseBody\(\s*request\s*,/);
+    }
+  });
+
   it("the signed-in profile endpoint is never cached", () => {
     expect(src(path.join(ROOT, "api/auth/me/route.ts"))).toMatch(/no-store/);
   });
