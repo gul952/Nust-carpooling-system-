@@ -177,6 +177,7 @@ model Student {
   trips            Trip[]
   sessions         Session[]
   verifications    EmailVerification[]
+  passwordResets   PasswordReset[]
   adminActions     AdminAction[]       @relation("AdminActor")
   adminTargeted    AdminAction[]       @relation("AdminTarget")
   requestedMatches Match[]             @relation("MatchRequester")
@@ -190,6 +191,19 @@ model EmailVerification {
   studentId  String
   student    Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
   email      String
+  codeHash   String
+  attempts   Int       @default(0)
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([studentId])
+}
+
+model PasswordReset {
+  id         String    @id @default(cuid())
+  studentId  String
+  student    Student   @relation(fields: [studentId], references: [id], onDelete: Cascade)
   codeHash   String
   attempts   Int       @default(0)
   expiresAt  DateTime
