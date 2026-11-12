@@ -196,6 +196,19 @@ Decisions 118 and 119. No migration. Visual design is deliberately plain: the ow
 - Verified: 516 tests, typecheck, lint, `npm run vercel-build`, and the live production run above.
 - Not verified: anything visual, on any device.
 
-## Next: Part 14 (Security and launch)
+## Part 14: Security and launch (done)
 
-Rate limiting on login, registration and verification; an authorization audit (especially the reveal); end-to-end tests of the plan's two worked examples; README and launch checklist.
+Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limit_bucket`, **not yet applied to Neon**: run Actions, DB · Deploy).
+
+- **Rate limits** on login (three layers), registration, code check, resend, request match, accept/decline/cancel and admin actions, with `Retry-After`; database-backed, hashed keys, fail-open. Details: `docs/SECURITY.md`.
+- **Authorization audit** as a test (`src/lib/security/audit.test.ts`), proven by deliberately removing a sign-in check, an admin guard, the `apiRoute` wrapper and `apiGet`: each makes CI fail. It found one gap, fixed: `/api/auth/me` was not marked uncacheable.
+- **Security headers** on every response; `X-Powered-By` removed.
+- **Dependencies:** Next.js 16.4.1 (clears the critical advisory), zod, nodemailer, fast-uri updated. Four "high" npm audit items remain, all inside Prisma's tool chain and not applicable (Prisma stays pinned).
+- **End-to-end tests of the plan's two worked examples** with the real registration, emailed code, verification and login: the regular commute (about 91 percent, anonymous card, request, accept, confirmed, profiles revealed, seat taken, fare-overlap rule, full car) and the concert (same event and date matches, other date does not, different wording on the same day still can).
+- **README, `docs/SECURITY.md` and `docs/LAUNCH.md`** (checklist, Vercel variables, secrets to rotate, a smoke test for two phones).
+- Verified live over HTTP: headers present; 8 wrong passwords then 429 with `Retry-After`; the same address locked even for the right password while another address logs in; the attacker's address blocked for other emails too; a success clears the counter; registration and code-check limits; nothing in the limiter table contains a raw address or email.
+- Not verified: anything in a real browser or on a phone, real emails, and the live Vercel site (the limiter is inactive there until the migration is deployed).
+
+## What is left
+
+Everything in `docs/LAUNCH.md`, plus the owner's design, which is applied last.

@@ -15,13 +15,16 @@ const HOUR = 3600;
 export const RULES = {
   /** Wrong-password attempts for one email from one address. */
   loginIpEmail: { name: "login-ip-email", max: 8, windowSeconds: 15 * MIN },
-  /** Every login attempt from one address (a guessing script trying many emails). */
-  loginIp: { name: "login-ip", max: 40, windowSeconds: 15 * MIN },
+  /**
+   * Every login attempt from one address (a script trying many emails). Generous on purpose:
+   * a whole campus can share one network address, so this only stops obvious floods.
+   */
+  loginIp: { name: "login-ip", max: 300, windowSeconds: 15 * MIN },
   /** Wrong-password attempts for one email from anywhere (a slow, spread-out attack). */
   loginEmail: { name: "login-email", max: 40, windowSeconds: HOUR },
-  register: { name: "register-ip", max: 10, windowSeconds: HOUR },
-  verify: { name: "verify-ip", max: 30, windowSeconds: 15 * MIN },
-  resend: { name: "resend-ip", max: 10, windowSeconds: HOUR },
+  register: { name: "register-ip", max: 60, windowSeconds: HOUR },
+  verify: { name: "verify-ip", max: 300, windowSeconds: 15 * MIN },
+  resend: { name: "resend-ip", max: 60, windowSeconds: HOUR },
   /** Match requests a signed-in student can send. */
   matchRequest: { name: "match-request", max: 40, windowSeconds: HOUR },
   /** Accept, decline and cancel presses. */

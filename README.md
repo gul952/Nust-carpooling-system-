@@ -35,6 +35,14 @@ Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and see
 
 Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app (Leaflet with OpenStreetMap tiles) must keep the OpenStreetMap attribution visible.
 
+## Using it
+
+Students register with a NUST ID and email, say whether they offer or find rides, create a regular or one-time trip, and see anonymous matches. One side requests, the other accepts, and that confirms the carpool and reveals both profiles. Administrators (emails in `ADMIN_EMAILS`) search profiles and send pairings that both students must accept. Details: [`docs/REQUESTS.md`](docs/REQUESTS.md), [`docs/DASHBOARD.md`](docs/DASHBOARD.md), [`docs/ADMIN.md`](docs/ADMIN.md).
+
+## Security and launch
+
+[`docs/SECURITY.md`](docs/SECURITY.md) explains the protections and what is not covered. [`docs/LAUNCH.md`](docs/LAUNCH.md) is the checklist to go live.
+
 ## Authentication
 
 See [`docs/AUTH.md`](docs/AUTH.md). Deployment steps and environment variables: [`docs/DEPLOY.md`](docs/DEPLOY.md).
