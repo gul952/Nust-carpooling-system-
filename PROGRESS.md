@@ -209,6 +209,11 @@ Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limi
 - Verified live over HTTP: headers present; 8 wrong passwords then 429 with `Retry-After`; the same address locked even for the right password while another address logs in; the attacker's address blocked for other emails too; a success clears the counter; registration and code-check limits; nothing in the limiter table contains a raw address or email.
 - Not verified: anything in a real browser or on a phone, real emails, and the live Vercel site (the limiter is inactive there until the migration is deployed).
 
+## After Part 14
+
+- **Forgot password** (decisions 125 to 127, `docs/AUTH.md`): new table `PasswordReset` (migration `add_password_reset`, **to be applied with DB · Deploy**), two pages, two routes, a "Forgot your password?" link on login. 14 tests, three mutation checks, and a live HTTP run (identical answers for known and unknown emails, email sent after the reply, code works once, wrong code and unknown email give the same error, old sessions signed out, old password refused, new one accepted, per-email limit).
+- **Finished events stop matching** (decision 128, `docs/MATCHING.md` section 10): found while reviewing the plan's concert example; fixed centrally in the engine adapter, with tests that pin the clock.
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, plus the owner's design, which is applied last.

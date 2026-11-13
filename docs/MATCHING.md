@@ -104,3 +104,7 @@ This is why the plan's Monday-and-Wednesday example now scores 81% rather than 7
 - **Feeds:** "Suggested for you" is the best matches scoring 70 or more (at most 5); "Other relevant students" are the remaining matches (at most 30).
 - **API and pages:** `GET /api/matches?tripId=` (signed in, own trip only) and `/matches`. The request button is disabled until Part 10.
 - **Privacy tests:** integration tests scan feeds for names, emails, coordinates, fares and custom place names, and a live HTTP scan of the API JSON and the rendered page was run.
+
+## 10. Finished events stop matching
+
+A one-time trip is live **all through its event day** and over from midnight after it, **Pakistan time** (UTC+5, no daylight saving). From then on: the trip matches nobody and nobody matches it (feeds, requests and the administrator's suggestions all go through `toMatchTrip`, which returns nothing for a finished event); its own feed reports the state `ENDED`; the dashboard tags it "Event passed". A carpool that was already confirmed stays visible. Regular commutes never end. Tests pass an explicit "now", so they never depend on the real date.

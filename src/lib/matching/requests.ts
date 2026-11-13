@@ -104,8 +104,8 @@ export async function requestMatch(
       }),
     ]);
     if (!mine || !other) throw NOT_AVAILABLE();
-    const a = toMatchTrip(mine as MatchRow);
-    const b = toMatchTrip(other as MatchRow);
+    const a = toMatchTrip(mine as MatchRow, now);
+    const b = toMatchTrip(other as MatchRow, now);
     if (!a || !b) throw NOT_AVAILABLE();
     const [providerRow, seekerRow] =
       mine.role === "OFFER" ? [mine, other] : [other, mine];

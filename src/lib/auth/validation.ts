@@ -51,3 +51,14 @@ export const loginSchema = z.object({
   email: z.string().trim().max(254).transform(normalizeEmail),
   password: z.string().min(1).max(200),
 });
+
+export const forgotSchema = z.object({ email: emailSchema });
+
+export const resetSchema = z.object({
+  email: emailSchema,
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, "Enter the 6-digit code"),
+  password: passwordSchema,
+});

@@ -35,3 +35,14 @@
 ## Dev without email
 
 With no SMTP settings and `NODE_ENV=development`, verification codes are printed in the server log instead of emailed. In production missing SMTP settings is an error.
+
+## Forgot password
+
+Pages `/forgot-password` and `/reset-password`; API `POST /api/auth/forgot` and `POST /api/auth/reset`; code in `src/lib/auth/password-reset.ts`. The "Forgot your password?" link is on the login page.
+
+1. The student enters their NUST email. The answer is **always the same** ("if an account exists, a code is on its way"): for an unknown email, an unverified account or a removed one nothing is sent, and the email itself is sent **after** the reply, so neither the words nor the timing show whether an account exists.
+2. A 6-digit code arrives by email. It is stored only as a hash (tied to the email and to "password reset", so a sign-up code can never work here), lasts 15 minutes and allows 5 wrong tries. A new code replaces the old one. Asking again within 60 seconds, or more than 5 times an hour, quietly does nothing. A failed send does not use up the allowance.
+3. The student enters the code and a new password (the same rules as sign-up: at least 10 characters with a letter and a number). The code works **once**; two simultaneous attempts change the password once.
+4. On success the student is **signed out everywhere** (every session is deleted), their old failed-login count is cleared, and they get an email saying the password was changed.
+
+Rate limits on top: asking is limited per address (60 an hour) and per email (10 an hour, counted for any email so it looks the same), and resetting per address (300 per 15 minutes). Tests: `tests/integration/password-reset.test.ts` (14).

@@ -25,6 +25,12 @@ export const RULES = {
   register: { name: "register-ip", max: 60, windowSeconds: HOUR },
   verify: { name: "verify-ip", max: 300, windowSeconds: 15 * MIN },
   resend: { name: "resend-ip", max: 60, windowSeconds: HOUR },
+  /** Asking for a password reset code, one address. */
+  forgotIp: { name: "forgot-ip", max: 60, windowSeconds: HOUR },
+  /** Asking for a reset code for one email, from anywhere. Counts every ask, so it looks the same for any email. */
+  forgotEmail: { name: "forgot-email", max: 10, windowSeconds: HOUR },
+  /** Sending a reset code with a new password, one address (each code also allows only 5 tries). */
+  resetIp: { name: "reset-ip", max: 300, windowSeconds: 15 * MIN },
   /** Match requests a signed-in student can send. */
   matchRequest: { name: "match-request", max: 40, windowSeconds: HOUR },
   /** Accept, decline and cancel presses. */

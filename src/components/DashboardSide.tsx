@@ -135,6 +135,9 @@ export function DashboardSide({
                   {t.full && (
                     <span className="text-accent text-xs font-semibold">Full</span>
                   )}
+                  {t.ended && (
+                    <span className="text-muted text-xs font-semibold">Event passed</span>
+                  )}
                   <span className="text-muted text-xs">{STATUS[t.status]}</span>
                   {t.status === "DRAFT" && (
                     <Link href="/trips" className={textLink}>

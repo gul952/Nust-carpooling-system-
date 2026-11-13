@@ -276,7 +276,13 @@ describe("who appears in a feed", () => {
       direction: "FROM_NUST",
       leaving: "20:15",
     }); // a regular trip
-    const feed = await findMatchFeed(tdb.prisma, a.id, mine);
+    // "Now" is pinned before the event so the test never depends on the real date.
+    const feed = await findMatchFeed(
+      tdb.prisma,
+      a.id,
+      mine,
+      new Date("2026-10-10T08:00:00Z"),
+    );
     expect(idsOf(feed)).toEqual([same]);
     expect(feed.suggested[0].event).toEqual({ name: "NUST Concert", date: "2026-10-15" });
   });

@@ -72,6 +72,14 @@ export type Mailer = {
     code: string;
     expiresInMinutes: number;
   }): Promise<void>;
+  sendPasswordResetCode(args: {
+    to: string;
+    name: string;
+    code: string;
+    expiresInMinutes: number;
+  }): Promise<void>;
+  /** Tells the owner their password was changed, so a stranger's reset cannot go unnoticed. */
+  sendPasswordChangedNotice(args: { to: string; name: string }): Promise<void>;
 };
 
 export type AuthDeps = {

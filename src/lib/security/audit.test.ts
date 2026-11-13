@@ -26,6 +26,8 @@ const PUBLIC_ROUTES: Record<string, string> = {
   "api/auth/register/route.ts": "creating an account",
   "api/auth/verify/route.ts": "verifying an email code",
   "api/auth/resend/route.ts": "asking for a new code",
+  "api/auth/forgot/route.ts": "asking for a password reset code",
+  "api/auth/reset/route.ts": "using the emailed code to choose a new password",
   "api/auth/logout/route.ts": "clears the caller's own cookie",
   "api/auth/me/route.ts": "answers 401 when signed out",
   "api/health/route.ts": "uptime check, reveals nothing",
@@ -36,6 +38,8 @@ const RATE_LIMITED_PUBLIC = [
   "api/auth/register/route.ts",
   "api/auth/verify/route.ts",
   "api/auth/resend/route.ts",
+  "api/auth/forgot/route.ts",
+  "api/auth/reset/route.ts",
 ];
 // Routes allowed to skip the apiGet wrapper (they set their own headers).
 const GET_EXEMPT = ["api/health/route.ts", "api/auth/me/route.ts"];

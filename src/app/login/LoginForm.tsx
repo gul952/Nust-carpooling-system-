@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Alert, Button, Field, Input } from "@/components/ui";
@@ -54,6 +55,11 @@ export function LoginForm() {
       <Button type="submit" disabled={busy || !email || !password}>
         {busy ? "Logging in…" : "Log in"}
       </Button>
+      <p className="text-sm">
+        <Link href="/forgot-password" className="text-brand underline">
+          Forgot your password?
+        </Link>
+      </p>
     </form>
   );
 }

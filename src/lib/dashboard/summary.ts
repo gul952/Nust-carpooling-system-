@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { AnonymousCard } from "@/lib/matching/cards";
+import { eventHasPassed } from "@/lib/matching/adapter";
 import { listMyMatches, type MatchItem } from "@/lib/matching/reveal";
 import { findMatchFeed, type MatchFeed } from "@/lib/matching/service";
 import { describeSchedule } from "@/lib/trips/schedule";
@@ -16,6 +17,8 @@ export type DashTrip = {
   title: string;
   schedule: string[];
   full: boolean;
+  /** A one-time trip whose day has passed: it no longer matches anyone. */
+  ended: boolean;
 };
 
 export type SuggestedCard = { card: AnonymousCard; myTripId: string };
@@ -48,6 +51,7 @@ type TripLike = {
   status: "DRAFT" | "ACTIVE" | "INACTIVE";
   tripType: "REGULAR" | "ONE_TIME";
   eventName: string | null;
+  eventDate?: Date | null;
   seatsAvailable: number | null;
   schedule: SlotLike[];
 };
@@ -79,9 +83,17 @@ export function summarize(
   trips: TripLike[],
   feeds: MatchFeed[],
   items: MatchItem[],
+  now: Date = new Date(),
 ): DashboardSummary {
   const sides = visibleSides(mode, trips).map((side): SideSummary => {
     const mine = trips.filter((t) => sideOfRole(t.role) === side);
+    const endedIds = new Set(
+      mine
+        .filter(
+          (t) => t.tripType === "ONE_TIME" && eventHasPassed(t.eventDate ?? null, now),
+        )
+        .map((t) => t.id),
+    );
     const ids = new Set(mine.map((t) => t.id));
 
     const best = new Map<string, SuggestedCard>();
@@ -109,8 +121,10 @@ export function summarize(
         title: t.tripType === "ONE_TIME" && t.eventName ? t.eventName : "Regular commute",
         schedule: describeSchedule(t.schedule),
         full: t.role === "OFFER" && t.status === "ACTIVE" && t.seatsAvailable === 0,
+        ended: endedIds.has(t.id),
       })),
-      activeTrips: mine.filter((t) => t.status === "ACTIVE").length,
+      activeTrips: mine.filter((t) => t.status === "ACTIVE" && !endedIds.has(t.id))
+        .length,
       draftTrips: mine.filter((t) => t.status === "DRAFT").length,
       suggested: ranked.slice(0, SUGGESTED_SHOWN),
       suggestedTotal: ranked.length,

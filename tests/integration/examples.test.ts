@@ -10,6 +10,7 @@ import {
   type Mailer,
 } from "@/lib/auth/service";
 import { registerSchema } from "@/lib/auth/validation";
+import { suggestedPairs } from "@/lib/admin/service";
 import { setMode } from "@/lib/profile/service";
 import {
   cancelMatch,
@@ -167,6 +168,8 @@ const mailer: Mailer = {
   async sendVerificationCode({ to, code }) {
     sent.push({ to, code });
   },
+  async sendPasswordResetCode() {},
+  async sendPasswordChangedNotice() {},
 };
 const deps = (): AuthDeps => ({
   db: tdb.prisma,
@@ -201,8 +204,10 @@ async function signUp(
 }
 
 const WEEK = ["MON", "TUE", "WED", "THU", "FRI"];
+/** The tests run "on" this day, before the concert, so they never depend on the real date. */
+const NOW = new Date("2026-10-10T08:00:00Z");
 const feedOf = async (a: Actor, tripId: string) => {
-  const f = await findMatchFeed(tdb.prisma, a.id, tripId);
+  const f = await findMatchFeed(tdb.prisma, a.id, tripId, NOW);
   return [...f.suggested, ...f.others];
 };
 const seatsOf = async (id: string) =>
@@ -422,7 +427,7 @@ describe("plan section 60: the concert, a one-time trip next to a regular commut
     expect((await feedOf(me, regular)).map((c) => c.tripId)).not.toContain(fTrip);
 
     // The same anonymous, request, mutual acceptance, full profile process applies.
-    await requestMatch(tdb.prisma, me, event, fTrip);
+    await requestMatch(tdb.prisma, me, event, fTrip, undefined, NOW);
     const [m] = await listMyMatches(tdb.prisma, friend.id);
     expect(m.other.revealed).toBe(false);
     await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT");
@@ -465,6 +470,87 @@ describe("plan section 60: the concert, a one-time trip next to a regular commut
     });
     const found = await feedOf(me, mine);
     expect(found.map((c) => c.tripId)).toEqual([sameDay]); // same day, different wording: still viable
+  });
+});
+
+describe("a finished event stops matching", () => {
+  const concert = { name: "NUST Concert", date: "2026-10-15" };
+  const home = { anchor: { kind: "SECTOR", placeCode: "SECTOR_G-13/1" }, radius: 2000 };
+  const lastMinuteOfTheDay = new Date("2026-10-15T18:59:00Z"); // 23:59 in Pakistan
+  const nextMorning = new Date("2026-10-15T19:01:00Z"); // 00:01 the day after
+
+  async function pairForConcert() {
+    const me = await signUp("Alice Khan", "alice.bscs24seecs@seecs.edu.pk", "FEMALE");
+    const mine = await trip(me, {
+      role: "FIND",
+      direction: "FROM_NUST",
+      event: concert,
+      leaving: "20:00",
+      flex: 20,
+      home,
+    });
+    const friend = await signUp("Sara Malik", "sara.bscs24seecs@seecs.edu.pk", "FEMALE");
+    const theirs = await trip(friend, {
+      role: "OFFER",
+      direction: "FROM_NUST",
+      event: concert,
+      leaving: "20:15",
+      flex: 20,
+      home,
+    });
+    return { me, mine, friend, theirs };
+  }
+
+  it("still matches all through the event day", async () => {
+    const { me, mine } = await pairForConcert();
+    const feed = await findMatchFeed(tdb.prisma, me.id, mine, lastMinuteOfTheDay);
+    expect(feed.state).toBe("READY");
+    expect(feed.total).toBe(1);
+  });
+
+  it("matches nobody the day after, tells the owner the event ended, and refuses new requests", async () => {
+    const { me, mine, friend, theirs } = await pairForConcert();
+    const feed = await findMatchFeed(tdb.prisma, me.id, mine, nextMorning);
+    expect(feed).toMatchObject({ state: "ENDED", total: 0, suggested: [], others: [] });
+    expect((await findMatchFeed(tdb.prisma, friend.id, theirs, nextMorning)).state).toBe(
+      "ENDED",
+    );
+    const err = await failure(
+      requestMatch(tdb.prisma, me, mine, theirs, undefined, nextMorning),
+    );
+    expect(err.code).toBe("MATCH_NOT_AVAILABLE");
+    expect(await tdb.prisma.match.count()).toBe(0);
+  });
+
+  it("is left out of the administrator's suggestions, but regular commutes are not affected", async () => {
+    const { me } = await pairForConcert();
+    const admin = await signUp(
+      "Admin Person",
+      "admin.bscs24seecs@seecs.edu.pk",
+      "FEMALE",
+    );
+    await tdb.prisma.student.update({ where: { id: admin.id }, data: { role: "ADMIN" } });
+    const actor = { id: admin.id, role: "ADMIN" as const };
+    expect(
+      (await suggestedPairs(tdb.prisma, actor, { now: lastMinuteOfTheDay })).length,
+    ).toBe(1);
+    expect(await suggestedPairs(tdb.prisma, actor, { now: nextMorning })).toEqual([]);
+    // A regular commute made at the same time keeps matching long after the concert.
+    const p = await trip(me, { role: "OFFER", days: WEEK });
+    const b = await signUp("Hina Ali", "hina.bscs24seecs@seecs.edu.pk", "FEMALE");
+    await trip(b, { role: "FIND", days: WEEK });
+    const later = new Date("2027-03-01T00:00:00Z");
+    expect((await findMatchFeed(tdb.prisma, me.id, p, later)).total).toBe(1);
+  });
+
+  it("keeps an already confirmed carpool for the finished event visible", async () => {
+    const { me, mine, friend, theirs } = await pairForConcert();
+    await requestMatch(tdb.prisma, me, mine, theirs, undefined, NOW);
+    const [m] = await listMyMatches(tdb.prisma, friend.id);
+    await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT");
+    const [after] = await listMyMatches(tdb.prisma, me.id, nextMorning);
+    expect(after.status).toBe("CONFIRMED");
+    expect(after.other.revealed).toBe(true);
   });
 });
 

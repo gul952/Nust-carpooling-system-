@@ -13,6 +13,9 @@ export function getAuthDeps(): AuthDeps {
     // with the clear "we could not send the email" message instead of a crash.
     mailer: {
       sendVerificationCode: async (args) => createMailer().sendVerificationCode(args),
+      sendPasswordResetCode: async (args) => createMailer().sendPasswordResetCode(args),
+      sendPasswordChangedNotice: async (args) =>
+        createMailer().sendPasswordChangedNotice(args),
     },
     secret: AUTH_SECRET,
     adminEmails: getAdminEmails(),
