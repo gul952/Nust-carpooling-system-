@@ -361,7 +361,7 @@ async function peopleByTrip(db: Db, trips: { id: string; studentId: string }[]) 
 export async function suggestedPairs(
   db: Db,
   admin: AdminActor,
-  opts: { minScore?: number; limit?: number } = {},
+  opts: { minScore?: number; limit?: number; now?: Date } = {},
 ): Promise<PairRow[]> {
   assertAdmin(admin);
   const rows = await db.trip.findMany({
@@ -373,7 +373,10 @@ export async function suggestedPairs(
     orderBy: { createdAt: "asc" },
     take: MAX_TRIPS_FOR_SUGGESTIONS,
   });
-  const trips = rows.map((r) => toMatchTrip(r as MatchRow)).filter((t) => t !== null);
+  const now = opts.now ?? new Date();
+  const trips = rows
+    .map((r) => toMatchTrip(r as MatchRow, now))
+    .filter((t) => t !== null);
   const pairs = findAllMatches(trips, opts.minScore ?? 70);
   if (pairs.length === 0) return [];
   const people = await peopleByTrip(db, rows);
@@ -487,7 +490,10 @@ export async function previewPair(
   const c = await computePair(db, providerTripId, seekerTripId);
   const r = c.pair;
   const result: PairPreview["result"] = !r
-    ? { match: false, reason: "One of the trips is not finished yet." }
+    ? {
+        match: false,
+        reason: "One of the trips is not finished yet, or its event has already passed.",
+      }
     : r.match
       ? {
           match: true,
@@ -530,7 +536,7 @@ export async function sendAdminRequest(
       "NOT_A_MATCH",
       c.pair
         ? (REASON_TEXT[c.pair.reason] ?? "These trips cannot be matched.")
-        : "One of the trips is not finished yet.",
+        : "One of the trips is not finished yet, or its event has already passed.",
     );
   if (c.existingStatus)
     throw new TripError(

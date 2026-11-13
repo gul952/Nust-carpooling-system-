@@ -43,12 +43,28 @@ export type MatchRow = {
 
 const isoDate = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
 
+/** Pakistan Standard Time is UTC+5 all year (no daylight saving). */
+const PKT_OFFSET_MS = 5 * 60 * 60 * 1000;
+
+/** Today's date in Pakistan as YYYY-MM-DD. */
+export function todayInPakistan(now: Date = new Date()): string {
+  return new Date(now.getTime() + PKT_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+/** True once the day of a one-time trip is over (the event day itself still counts as today). */
+export function eventHasPassed(eventDate: Date | null, now: Date = new Date()): boolean {
+  if (!eventDate) return false;
+  return eventDate.toISOString().slice(0, 10) < todayInPakistan(now);
+}
+
 /**
- * Database row to engine input. Returns null for a trip the engine cannot use (no fare, or no
- * home or campus location yet), so incomplete trips are never matched.
+ * Database row to engine input. Returns null for a trip the engine cannot use: no fare, no home or
+ * campus location yet (so incomplete trips are never matched), or a one-time trip whose day has
+ * already passed (so finished events stop appearing).
  */
-export function toMatchTrip(row: MatchRow): MatchTrip | null {
+export function toMatchTrip(row: MatchRow, now: Date = new Date()): MatchTrip | null {
   if (row.fareMin === null || row.fareMax === null) return null;
+  if (row.tripType === "ONE_TIME" && eventHasPassed(row.eventDate, now)) return null;
   const roles = locationRoles(row.direction);
 
   const home: HomeSpot[] = [];

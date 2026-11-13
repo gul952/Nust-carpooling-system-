@@ -1,6 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { TripError } from "@/lib/trips/service";
-import { toMatchTrip, type MatchRow } from "./adapter";
+import { eventHasPassed, toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, splitFeed, type AnonymousCard } from "./cards";
 import { matchAgainst } from "./pair";
 
@@ -30,7 +30,7 @@ const MAX_CANDIDATES = 500;
 /** Relationships in these states hide the other student from the feed. */
 const HIDDEN_STATUSES = ["DECLINED", "CANCELLED"] as const;
 
-export type FeedState = "READY" | "NOT_ACTIVE" | "INCOMPLETE";
+export type FeedState = "READY" | "NOT_ACTIVE" | "INCOMPLETE" | "ENDED";
 
 export type MatchFeed = {
   tripId: string;
@@ -52,6 +52,7 @@ export async function findMatchFeed(
   db: PrismaClient,
   studentId: string,
   tripId: string,
+  now: Date = new Date(),
 ): Promise<MatchFeed> {
   const subjectRow = await db.trip.findFirst({
     where: { id: tripId, studentId },
@@ -67,7 +68,9 @@ export async function findMatchFeed(
     total: 0,
   });
   if (subjectRow.status !== "ACTIVE") return empty("NOT_ACTIVE");
-  const subject = toMatchTrip(subjectRow as MatchRow);
+  if (subjectRow.tripType === "ONE_TIME" && eventHasPassed(subjectRow.eventDate, now))
+    return empty("ENDED");
+  const subject = toMatchTrip(subjectRow as MatchRow, now);
   if (!subject) return empty("INCOMPLETE");
 
   const opposite = subjectRow.role === "OFFER" ? "FIND" : "OFFER";
@@ -94,7 +97,7 @@ export async function findMatchFeed(
   const byId = new Map<string, MatchRow>();
   const candidates = [];
   for (const row of rows) {
-    const trip = toMatchTrip(row as MatchRow);
+    const trip = toMatchTrip(row as MatchRow, now);
     if (trip) {
       candidates.push(trip);
       byId.set(row.id, row as MatchRow);

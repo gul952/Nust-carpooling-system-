@@ -28,6 +28,8 @@ const mailer: Mailer = {
     if (failMail) throw new Error("smtp down");
     sent.push({ to, code });
   },
+  async sendPasswordResetCode() {},
+  async sendPasswordChangedNotice() {},
 };
 
 const deps = (over: Partial<AuthDeps> = {}): AuthDeps => ({

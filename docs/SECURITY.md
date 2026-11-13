@@ -7,6 +7,7 @@ What protects students, how it is checked, and what is **not** covered. Plain la
 | Concern                                | Control                                                                                                                                                                                             | Checked by                                                            |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Only NUST students get in              | NUST email domain check, emailed 6-digit code (5 wrong tries, 60 s cooldown, 5 codes an hour per email), ID card read in the browser                                                                | `auth.test.ts`                                                        |
+| Forgetting a password                  | Emailed 6-digit code (15 minutes, 5 tries, once), answers that never reveal whether an account exists, all sessions signed out after a reset, a notice email, its own rate limits                   | `password-reset.test.ts`, live run                                    |
 | Guessing passwords                     | Passwords hashed with scrypt; **rate limits** (below); the same wrong-password message whether or not the email exists                                                                              | `rate-limit.test.ts`, live run                                        |
 | Stolen or forged sessions              | Random session token, only its hash is stored; cookie is `HttpOnly`, `Secure`, `SameSite`; logging out or an admin removing a student deletes the session                                           | `auth.test.ts`, `admin.test.ts`                                       |
 | Cross-site request forgery             | Every state-changing API call must come from our own site (`Origin` check inside `apiRoute`)                                                                                                        | `audit.test.ts` (no route can skip it), live run                      |
@@ -51,7 +52,7 @@ At the time of writing, `npm audit --omit=dev` shows **no critical and no modera
 - **No strict script policy (CSP `script-src`).** The in-browser ID scan and the map load scripts, workers and images from other hosts; a strict policy must be tested in real browsers first, so it was not guessed.
 - **No CAPTCHA.** Rate limits and the emailed code are the only bot controls. If sign-up abuse appears, add one then.
 - **Unverified in real browsers or on phones:** the camera permission prompt for the ID scan, the map, and every page layout.
-- **Two-factor login and password reset by email** are not part of the plan and do not exist. (There is no "forgot password" yet: say so to students if asked.)
+- **Two-factor login** is not part of the plan and does not exist.
 - **Admin accounts** are only as safe as the admin's own password and the `ADMIN_EMAILS` setting; keep that list short.
 - **Account takeover of a NUST mailbox** is out of our hands: whoever controls the NUST email can register as that student.
 
