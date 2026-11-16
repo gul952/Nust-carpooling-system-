@@ -44,3 +44,15 @@ Only match events: request received, **confirmed** (to both), and cancelled (onl
 ## Tests
 
 `status.test.ts`: every rule plus a grid over every status, action and actor (privacy gate, closed matches never reopen, the second accept always confirms, strangers always refused). `tests/integration/requests.test.ts`: the whole flow against a real Prisma client, the double click, simultaneous requests, either side asking, server-side re-checks, seats (taken once, returned, never beyond the total, a full ride refusing the accept, two accepts for the last seat), the legacy half-finished row, privacy scans before and after reveal, and email events. Breaking the privacy gate, the seat check or the confirm-on-second-accept makes tests fail (checked).
+
+## No double booking (seekers)
+
+A seeker cannot have two confirmed carpools for the same ride. The rule works per **slot**: one direction on one weekday (or on the event date for a one-time trip), taken from what the engine says each carpool actually covers.
+
+- If the seeker already has a confirmed carpool covering any of the same slots, **requesting** another is refused (`SEEKER_BOOKED`, 409) and so is **confirming** one that was requested earlier: "You already have a confirmed carpool for some of those days. Withdraw it first if you want to take this one." A provider who tries to ask, or accept, a booked seeker gets the same refusal worded for them, and the request simply stays open (they can decline it). An administrator cannot send such a pairing either.
+- Different days or different directions are fine (Monday to Wednesday with one provider, Thursday and Friday with another; mornings with one, evenings with another).
+- To switch, the seeker **withdraws** the confirmed carpool (Requests, Cancel match). The seat goes back to that provider, who gets an email naming the student who withdrew; then the new one can be confirmed. A confirmed carpool for an event that has already passed no longer blocks anything.
+- Two providers accepting the same seeker at the same instant: a database lock per seeker lets exactly one win.
+- Providers are never limited: a ride with several seats can carry several passengers.
+
+Tests: `tests/integration/double-booking.test.ts` (11); disabling the check makes six of them fail.
