@@ -1,0 +1,468 @@
+ull,"tags":{"tourism":"apartment"}}
+J {"id":"n12736736612","name":"NUST Metro Bus Station North","lat":33.656881,"lon":72.992853,"in":null,"tags":{"highway":"bus_stop","public_transport":"platform"}}
+J {"id":"n12736736613","name":"NUST Metro Bus Station South","lat":33.656021,"lon":72.99462,"in":null,"tags":{"highway":"bus_stop","public_transport":"platform"}}
+J {"id":"n13124408501","name":"NUST Gate no. 2, H-12, Islamabad","lat":33.646101,"lon":72.98058,"in":null,"tags":{"amenity":"university"}}
+J {"id":"n13124408601","name":"Dreamland Hostel","lat":33.643467,"lon":72.977179,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"n13124880201","name":"SECCS","lat":33.642864,"lon":72.990209,"in":null,"tags":{"amenity":"school"}}
+J {"id":"n13130495601","name":"Gate 16 NUST","lat":33.642964,"lon":72.988862,"in":null,"tags":{"amenity":"university"}}
+J {"id":"n13130545201","name":"SNS Old Building","lat":33.636845,"lon":72.990216,"in":null,"tags":{"amenity":"school"}}
+J {"id":"n13142988701","name":"NUST Gate 15","lat":33.642092,"lon":72.985711,"in":null,"tags":{"amenity":"university"}}
+J {"id":"n13155069201","name":"NUST Gate 4","lat":33.641065,"lon":72.983672,"in":null,"tags":{"amenity":"university"}}
+J {"id":"n13155069301","name":"NUST Gate","lat":33.642547,"lon":72.982567,"in":null,"tags":{"amenity":"university"}}
+J {"id":"n13155098601","name":"Coffee Lounge","lat":33.647575,"lon":72.990839,"in":null,"tags":{"amenity":"cafe"}}
+J {"id":"n13202409529","name":"Karyana store","lat":33.635485,"lon":72.984886,"in":null,"tags":{"shop":"yes"}}
+J {"id":"n13274059601","name":"Federal Insurance Ombudsman Regional Office","lat":33.659885,"lon":72.996806,"in":null,"tags":{"amenity":"courthouse"}}
+J {"id":"n13275345001","name":"Federal Insurance Ombudsman Regional Office Islamabad","lat":33.659905,"lon":72.996822,"in":null,"tags":{"amenity":"courthouse"}}
+J {"id":"n13382677238","name":"PHA Flats C-Type","lat":33.660708,"lon":72.994268,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"n13410174703","name":"Maryam Mess","lat":33.643876,"lon":72.994698,"in":null,"tags":{"amenity":"fast_food"}}
+J {"id":"n13410243119","name":"C3 Cafe","lat":33.641862,"lon":72.993859,"in":null,"tags":{"amenity":"cafe"}}
+J {"id":"n13512491583","name":"Shawarma Ladz","lat":33.647764,"lon":72.990669,"in":null,"tags":{"amenity":"fast_food"}}
+J {"id":"n13512491584","name":"SCME Faculty Parking","lat":33.648522,"lon":72.993194,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"n13512491585","name":"NUST Trail","lat":33.647936,"lon":72.996741,"in":null,"tags":{"leisure":"park"}}
+J {"id":"n13512491586","name":"NSTP Parking","lat":33.645908,"lon":72.996958,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"n13514244369","name":"IESE Parking","lat":33.647721,"lon":72.989028,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"n13514244370","name":"Sada Student Parking","lat":33.646551,"lon":72.989071,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"n13514244371","name":"NBS Ground","lat":33.645641,"lon":72.989934,"in":null,"tags":{"amenity":"school"}}
+J {"id":"n13514244372","name":"NBS Parking","lat":33.645096,"lon":72.991173,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"n13571780606","name":"Rector house","lat":33.643104,"lon":72.994932,"in":null,"tags":{"leisure":"park"}}
+J {"id":"n13656605201","name":"Galaxy Boys Hostsel","lat":33.641888,"lon":72.979568,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"n13799992362","name":"Sky Girls Hostel (Sector B)","lat":33.629893,"lon":72.974163,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"n13807525301","name":"PHA Flats C-Type","lat":33.664587,"lon":73.001266,"in":null,"tags":{"tourism":"apartment"}}
+J {"id":"n14376761701","name":"Hairdresser","lat":33.663003,"lon":72.987498,"in":null,"tags":{"shop":"hairdresser","name:en":"Muzammil Barber shop"}}
+J {"id":"n14376761702","name":"LALA General Store","lat":33.662497,"lon":72.987795,"in":null,"tags":{"shop":"convenience"}}
+J {"id":"n14376761801","name":"LALA General Store","lat":33.662511,"lon":72.987758,"in":null,"tags":{"shop":"convenience"}}
+J {"id":"w6356199","name":"اسٹریٹ 10","lat":33.662942,"lon":72.994269,"in":null,"tags":{"highway":"residential","name:en":"Street 10"}}
+J {"id":"w8104015","name":"اسٹریٹ 6","lat":33.662208,"lon":72.994355,"in":null,"tags":{"highway":"residential","name:en":"Street 6"}}
+J {"id":"w8573337","name":"Golra Road","lat":33.633248,"lon":72.967351,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w8893403","name":"سرینگر ہائی وے","lat":33.663057,"lon":73.006204,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w9263778","name":"اسٹریٹ 3","lat":33.661233,"lon":72.993829,"in":null,"tags":{"highway":"residential","name:en":"Street 3"}}
+J {"id":"w9894057","name":"AK Brohi Road","lat":33.664666,"lon":73.000692,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w9894098","name":"اسٹریٹ 2","lat":33.662849,"lon":72.999643,"in":null,"tags":{"highway":"residential","name:en":"Street 2"}}
+J {"id":"w10316050","name":"سرینگر ہائی وے","lat":33.648163,"lon":72.977892,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w10655555","name":"اسٹریٹ 5","lat":33.662516,"lon":72.996343,"in":null,"tags":{"highway":"residential","name:en":"Street 5"}}
+J {"id":"w11704411","name":"Faqir Aipee Road","lat":33.658002,"lon":73.00916,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w12523956","name":"سروس روڈ ویسٹ جی-11","lat":33.665067,"lon":72.989923,"in":null,"tags":{"highway":"secondary","name:en":"Service Road West G-11"}}
+J {"id":"w19848984","name":"جی-11/1","lat":33.663058,"lon":72.995869,"in":null,"tags":{"name:en":"G-11/1","landuse":"residential"}}
+J {"id":"w19848994","name":"جی-11/4","lat":33.667327,"lon":73.005122,"in":null,"tags":{"name:en":"G-11/4","landuse":"residential"}}
+J {"id":"w19885886","name":"سرینگر ہائی وے","lat":33.664414,"lon":73.009605,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w23031237","name":"Street 148","lat":33.665309,"lon":73.003048,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031385","name":"Street 155","lat":33.664241,"lon":73.000101,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031387","name":"Street 160","lat":33.663486,"lon":72.998947,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031391","name":"Street 157","lat":33.662965,"lon":72.998905,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031398","name":"Street 154","lat":33.664482,"lon":72.998339,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031413","name":"Street 156","lat":33.664305,"lon":72.998869,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031414","name":"Street 161","lat":33.663384,"lon":72.997965,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031444","name":"Street 158","lat":33.662958,"lon":72.997624,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031448","name":"Street 159","lat":33.662768,"lon":72.998409,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031450","name":"Street 163","lat":33.663689,"lon":72.997737,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031453","name":"Street 162","lat":33.664518,"lon":72.999302,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031469","name":"Street 167","lat":33.665474,"lon":72.997595,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031504","name":"Street 157","lat":33.664776,"lon":72.997578,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031507","name":"Street 156","lat":33.664978,"lon":72.998367,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031508","name":"Street 166","lat":33.664729,"lon":72.996959,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031519","name":"Street 172","lat":33.665143,"lon":72.996286,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23031573","name":"اسٹریٹ 2","lat":33.660832,"lon":72.995831,"in":null,"tags":{"highway":"residential","name:en":"Street 2"}}
+J {"id":"w23031596","name":"اسٹریٹ 7","lat":33.662169,"lon":72.995619,"in":null,"tags":{"highway":"residential","name:en":"Street 7"}}
+J {"id":"w23033733","name":"اسٹریٹ 22","lat":33.665636,"lon":72.992246,"in":null,"tags":{"highway":"residential","name:en":"Street 22"}}
+J {"id":"w23033739","name":"اسٹریٹ 14","lat":33.664344,"lon":72.992296,"in":null,"tags":{"highway":"residential","name:en":"Street 14"}}
+J {"id":"w23033743","name":"اسٹریٹ 17","lat":33.66495,"lon":72.992191,"in":null,"tags":{"highway":"residential","name:en":"Street 17"}}
+J {"id":"w23033748","name":"اسٹریٹ 13","lat":33.664012,"lon":72.99255,"in":null,"tags":{"highway":"residential","name:en":"Street 13"}}
+J {"id":"w23033753","name":"اسٹریٹ 19","lat":33.665607,"lon":72.994327,"in":null,"tags":{"highway":"residential","name:en":"Street 19"}}
+J {"id":"w23033754","name":"اسٹریٹ 18","lat":33.664914,"lon":72.993008,"in":null,"tags":{"highway":"residential","name:en":"Street 18"}}
+J {"id":"w23033756","name":"اسٹریٹ 15","lat":33.664508,"lon":72.991783,"in":null,"tags":{"highway":"residential","name:en":"Street 15"}}
+J {"id":"w23033795","name":"Street 125","lat":33.66407,"lon":73.003838,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23033801","name":"اسٹریٹ 4","lat":33.66099,"lon":72.994755,"in":null,"tags":{"highway":"residential","name:en":"Street 4"}}
+J {"id":"w23033809","name":"اسٹریٹ 11","lat":33.664009,"lon":72.99347,"in":null,"tags":{"highway":"residential","name:en":"Street 11"}}
+J {"id":"w23033814","name":"اسٹریٹ 16","lat":33.664811,"lon":72.991551,"in":null,"tags":{"highway":"residential","name:en":"Street 16"}}
+J {"id":"w23033818","name":"Street 165","lat":33.664423,"lon":72.997188,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23033827","name":"Street 157","lat":33.66381,"lon":72.998307,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23033829","name":"Street 161","lat":33.664026,"lon":72.999203,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23033858","name":"Street 159","lat":33.66341,"lon":72.999647,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23037848","name":"Street 158","lat":33.664287,"lon":72.996629,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23037850","name":"Street 166","lat":33.665371,"lon":72.998198,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w23037853","name":"اسٹریٹ 13","lat":33.664776,"lon":72.994017,"in":null,"tags":{"highway":"residential","name:en":"Street 13"}}
+J {"id":"w23037854","name":"اسٹریٹ 14","lat":33.665115,"lon":72.993764,"in":null,"tags":{"highway":"residential","name:en":"Street 14"}}
+J {"id":"w23037856","name":"اسٹریٹ 5","lat":33.661665,"lon":72.994765,"in":null,"tags":{"highway":"residential","name:en":"Street 5"}}
+J {"id":"w23037857","name":"اسٹریٹ 6","lat":33.663047,"lon":72.995948,"in":null,"tags":{"highway":"residential","name:en":"Street 6"}}
+J {"id":"w23037859","name":"اسٹریٹ 1","lat":33.662123,"lon":73.000133,"in":null,"tags":{"highway":"residential","name:en":"Street 1","access":"no"}}
+J {"id":"w23039367","name":"اسٹریٹ 12","lat":33.665414,"lon":72.990354,"in":null,"tags":{"highway":"residential","name:en":"Street 12"}}
+J {"id":"w23049022","name":"3 AK Brohi Rd","lat":33.654421,"lon":73.011734,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w23052177","name":"اسٹریٹ 9","lat":33.661972,"lon":72.996746,"in":null,"tags":{"highway":"residential","name:en":"Street 9"}}
+J {"id":"w23056048","name":"Golra Road","lat":33.623467,"lon":72.970305,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w23554383","name":"AK Brohi Road","lat":33.664741,"lon":73.000834,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w23557083","name":"اسٹریٹ 12","lat":33.664026,"lon":72.991395,"in":null,"tags":{"highway":"residential","name:en":"Street 12"}}
+J {"id":"w23557499","name":"اسٹریٹ 8","lat":33.663851,"lon":72.996351,"in":null,"tags":{"highway":"tertiary","name:en":"Street 8"}}
+J {"id":"w23557506","name":"Public Park","lat":33.663697,"lon":72.999089,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"w27728299","name":"Street 165","lat":33.655824,"lon":72.969583,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728410","name":"Street 161","lat":33.65517,"lon":72.970027,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728411","name":"Street 160","lat":33.65418,"lon":72.96989,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728415","name":"Street 687","lat":33.653566,"lon":72.969992,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w27728423","name":"G13 Link Road","lat":33.660618,"lon":72.972305,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728442","name":"Street 786","lat":33.648658,"lon":72.968949,"in":null,"tags":{"highway":"tertiary","alt_name":"Street 786"}}
+J {"id":"w27728525","name":"Street 149","lat":33.650633,"lon":72.970845,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728526","name":"Street 146","lat":33.648905,"lon":72.970239,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728530","name":"Street 145","lat":33.649034,"lon":72.97168,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728531","name":"Street 786","lat":33.648724,"lon":72.96908,"in":null,"tags":{"highway":"tertiary","alt_name":"Street 786"}}
+J {"id":"w27728534","name":"Street 139","lat":33.64726,"lon":72.970588,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728544","name":"Street 141","lat":33.648742,"lon":72.972313,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728546","name":"Street 136","lat":33.647817,"lon":72.973072,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728547","name":"Street 139","lat":33.648299,"lon":72.972633,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728593","name":"Street 138","lat":33.649572,"lon":72.972675,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728596","name":"Street 144","lat":33.650258,"lon":72.972878,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728609","name":"Street 154","lat":33.65234,"lon":72.970541,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728613","name":"Street 155","lat":33.652601,"lon":72.971039,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728616","name":"Street 156","lat":33.652106,"lon":72.971016,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728617","name":"Street 158","lat":33.65269,"lon":72.971688,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728641","name":"Street 152","lat":33.652315,"lon":72.969583,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728647","name":"Street 148","lat":33.65009,"lon":72.969577,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728650","name":"Street 150","lat":33.650649,"lon":72.969697,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728651","name":"Street 137","lat":33.649561,"lon":72.971046,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728655","name":"Street 151","lat":33.6514,"lon":72.969161,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728656","name":"Street 687","lat":33.653419,"lon":72.969982,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w27728684","name":"Street 153","lat":33.651835,"lon":72.970094,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728758","name":"Street 143","lat":33.650929,"lon":72.972838,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728798","name":"Saif Road","lat":33.653167,"lon":72.979949,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w27728903","name":"سروس روڈ ویسٹ جی-11","lat":33.662399,"lon":72.981469,"in":null,"tags":{"highway":"tertiary","name:en":"Service Road West G-11"}}
+J {"id":"w28485677","name":"Faqir Aipee Road","lat":33.654955,"lon":73.011197,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w208827279","name":"ASAB","lat":33.646364,"lon":72.987861,"in":null,"tags":{"amenity":"university","building":"school","official_name":"Atta ur Rahman School of Applied Biosciences"}}
+J {"id":"w208959445","name":"NUST Ibrahim Mess","lat":33.645316,"lon":72.988389,"in":null,"tags":{"building":"yes"}}
+J {"id":"w208960114","name":"Masjid-e-Rehmat","lat":33.644047,"lon":72.985989,"in":null,"tags":{"building":"mosque"}}
+J {"id":"w208960115","name":"IGIS Road","lat":33.645861,"lon":72.98773,"in":null,"tags":{"highway":"service"}}
+J {"id":"w208960605","name":"Rumi hostels","lat":33.643088,"lon":72.986001,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w208966637","name":"SCME Canteen","lat":33.64941,"lon":72.993524,"in":null,"tags":{"amenity":"public_building","building":"yes"}}
+J {"id":"w208966900","name":"Concordia-1","lat":33.646496,"lon":72.990236,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w208968723","name":"Innovation Drive","lat":33.64317,"lon":72.983818,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w208969441","name":"IAEC","lat":33.644091,"lon":72.987781,"in":null,"tags":{"building":"university"}}
+J {"id":"w209090692","name":"Attar Hostel Area","lat":33.640011,"lon":72.98926,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w209090693","name":"Attar 1","lat":33.639877,"lon":72.989279,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209090803","name":"Ghazali 1","lat":33.640129,"lon":72.987917,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209091615","name":"Ghazali Hostel Area","lat":33.64041,"lon":72.987701,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w209091616","name":"Ghazali 2","lat":33.640598,"lon":72.98756,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209093819","name":"Short Cut","lat":33.641209,"lon":72.98935,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w209093821","name":"Attar Hostels Road","lat":33.639916,"lon":72.988405,"in":null,"tags":{"highway":"service"}}
+J {"id":"w209141896","name":"NUST Main Office","lat":33.642552,"lon":72.993074,"in":null,"tags":{"building":"university","building:levels":"4"}}
+J {"id":"w209188521","name":"Liaquat","lat":33.639536,"lon":72.988829,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209189592","name":"NICE","lat":33.640704,"lon":72.985235,"in":null,"tags":{"amenity":"university","building":"school"}}
+J {"id":"w209190033","name":"NIT Lawn","lat":33.640411,"lon":72.984636,"in":null,"tags":{"landuse":"conservation"}}
+J {"id":"w209190555","name":"NICE parking Area","lat":33.641192,"lon":72.984834,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w209650351","name":"Concordia 2 (C2)","lat":33.643003,"lon":72.988117,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w209650973","name":"Central Ac Chiller","lat":33.642665,"lon":72.989508,"in":null,"tags":{}}
+J {"id":"w209651866","name":"SEECS Car parking","lat":33.643159,"lon":72.989615,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w209655563","name":"footpath","lat":33.643214,"lon":72.987116,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w209666241","name":"IAEC & RIMMS Car Parking","lat":33.644095,"lon":72.987239,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w209668231","name":"RIMMS","lat":33.64436,"lon":72.987054,"in":null,"tags":{"building":"university"}}
+J {"id":"w209668232","name":"Scholar Avenue","lat":33.644069,"lon":72.988749,"in":null,"tags":{"highway":"service","access":"permit"}}
+J {"id":"w209668233","name":"Scholar Avenue","lat":33.644339,"lon":72.988899,"in":null,"tags":{"highway":"service","access":"permit"}}
+J {"id":"w209670519","name":"Central Ac Chiller","lat":33.644854,"lon":72.990879,"in":null,"tags":{"building":"yes"}}
+J {"id":"w209670695","name":"Basket Ball Court","lat":33.644299,"lon":72.992401,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"w209832437","name":"Rumi Hostel Area","lat":33.645527,"lon":72.992008,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209832719","name":"Rumi II","lat":33.645595,"lon":72.992393,"in":null,"tags":{"building":"yes","tourism":"hostel"}}
+J {"id":"w209832802","name":"Rumi I","lat":33.645795,"lon":72.991848,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209832837","name":"NUST Old Gym","lat":33.644925,"lon":72.993209,"in":null,"tags":{"building":"yes","leisure":"fitness_centre"}}
+J {"id":"w209832968","name":"NBS Lawn","lat":33.644864,"lon":72.991913,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w209835326","name":"Zainab Hostel","lat":33.645572,"lon":72.994055,"in":null,"tags":{"building":"yes","tourism":"hostel"}}
+J {"id":"w209835585","name":"Fatima Hostels Area","lat":33.645268,"lon":72.99413,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"w209836754","name":"SEECS Faculty Block","lat":33.642965,"lon":72.990732,"in":null,"tags":{"building":"university","building:levels":"3"}}
+J {"id":"w209836876","name":"NUST Auditorium","lat":33.643278,"lon":72.993235,"in":null,"tags":{"building":"university"}}
+J {"id":"w209838290","name":"Iqra Apartments","lat":33.646843,"lon":72.993583,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w209841365","name":"ASAB Animal House","lat":33.64805,"lon":72.988023,"in":null,"tags":{"tourism":"zoo"}}
+J {"id":"w209845731","name":"NBS Ground","lat":33.64542,"lon":72.990018,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"w209846155","name":"IGIS Parking","lat":33.645109,"lon":72.98874,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w209846720","name":"New Igis Parking","lat":33.645207,"lon":72.988077,"in":null,"tags":{"amenity":"parking","operator":"Igis","access":"permit"}}
+J {"id":"w209849377","name":"IGIS lawn ll","lat":33.644672,"lon":72.988494,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w209851845","name":"NBS","lat":33.644465,"lon":72.990566,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w209855481","name":"Razi Hostel Area","lat":33.639919,"lon":72.986652,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w209856437","name":"Basketball Court","lat":33.639292,"lon":72.986556,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"w209858451","name":"Nust Lake","lat":33.639992,"lon":72.990004,"in":null,"tags":{}}
+J {"id":"w209858574","name":"SCME Cricket Ground","lat":33.648056,"lon":72.992544,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"w209859224","name":"Nust Medical Center","lat":33.644119,"lon":72.997872,"in":null,"tags":{"amenity":"hospital"}}
+J {"id":"w209868342","name":"NUST Reception","lat":33.648779,"lon":72.999599,"in":null,"tags":{"landuse":"commercial"}}
+J {"id":"w209972583","name":"SMME workshop","lat":33.63612,"lon":72.990696,"in":null,"tags":{"amenity":"university","building":"school"}}
+J {"id":"w209973769","name":"Luqman Avenue","lat":33.647493,"lon":72.996492,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w230936755","name":"T&T Colony","lat":33.62615,"lon":72.972743,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w230936758","name":"T&T Colony","lat":33.625925,"lon":72.971855,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w230936762","name":"T&T Colony","lat":33.626293,"lon":72.972589,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w231200607","name":"Naseerabad Road","lat":33.621651,"lon":72.97888,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w233419001","name":"Azmat Niazi","lat":33.661331,"lon":72.975278,"in":null,"tags":{"building":"yes"}}
+J {"id":"w235084098","name":"Quaid-e-Azam International Hospital","lat":33.625078,"lon":72.973032,"in":null,"tags":{"amenity":"hospital"}}
+J {"id":"w240227593","name":"Road Blocked","lat":33.664687,"lon":72.990401,"in":null,"tags":{"barrier":"yes"}}
+J {"id":"w241253507","name":"Nust villas","lat":33.642767,"lon":72.998042,"in":null,"tags":{"building":"yes"}}
+J {"id":"w241253508","name":"Isra Appartments","lat":33.64295,"lon":72.998966,"in":null,"tags":{"building":"yes"}}
+J {"id":"w260065508","name":"NUST Link Road","lat":33.649494,"lon":72.999945,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w260070650","name":"NUST Link Road","lat":33.649574,"lon":73.000078,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w260070652","name":"CIE Building","lat":33.642432,"lon":72.983266,"in":null,"tags":{"building":"yes","office":"educational_institution"}}
+J {"id":"w260129292","name":"Islamabad Model School and College for Girls G-11/1","lat":33.663493,"lon":72.993868,"in":null,"tags":{"amenity":"college","operator":"Federal Government"}}
+J {"id":"w260237334","name":"C2 Parking","lat":33.642272,"lon":72.988,"in":null,"tags":{"amenity":"parking","access":"yes"}}
+J {"id":"w260876121","name":"Indus Loop","lat":33.645493,"lon":72.985617,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w260876143","name":"Luqman Avenue","lat":33.64758,"lon":72.996424,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w273360485","name":"Indus Loop","lat":33.644281,"lon":72.98964,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w304773879","name":"پاکستان اسٹیٹ آئل","lat":33.645508,"lon":72.975982,"in":null,"tags":{"short_name":"پی ایس او","name:en":"Pakistan State Oil","landuse":"commercial"}}
+J {"id":"w364742847","name":"Service Road East-H-11","lat":33.662411,"lon":73.009989,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w364743105","name":"Service Road East-H-11","lat":33.661251,"lon":73.012094,"in":null,"tags":{"highway":"secondary","access":"destination"}}
+J {"id":"w387676863","name":"Admin Office","lat":33.644626,"lon":72.984818,"in":null,"tags":{"building":"yes","building:levels":"4"}}
+J {"id":"w391946902","name":"علی مرتضیٰ مسجد","lat":33.663698,"lon":72.995025,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","name:en":"Ali Murtaza Masjid","religion":"muslim"}}
+J {"id":"w391947342","name":"ویل میڈ ہسپتال","lat":33.664047,"lon":72.995949,"in":null,"tags":{"amenity":"hospital","operator":"ڈاکٹر شعیب حمید","name:en":"Well Med Hospital"}}
+J {"id":"w407719491","name":"قومی جامعہ برائے سائنس و ٹیکنالوجی","lat":33.6442,"lon":72.992243,"in":null,"tags":{"amenity":"university","name:en":"National University of Sciences and Technology (NUST)"}}
+J {"id":"w436944674","name":"National University Of Technology (NUTECH)","lat":33.628424,"lon":73.010886,"in":null,"tags":{"amenity":"university","landuse":"education"}}
+J {"id":"w436946349","name":"Islamabad Graveyard II","lat":33.660403,"lon":73.01137,"in":null,"tags":{"amenity":"grave_yard","religion":"muslim"}}
+J {"id":"w453648575","name":"Service Road South G11","lat":33.66268,"lon":73.003672,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w453650168","name":"3 AK Brohi Rd","lat":33.654121,"lon":73.00946,"in":null,"tags":{"highway":"tertiary"}}
+J {"id":"w468896134","name":"Street 139","lat":33.649384,"lon":72.974715,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w472326220","name":"Rock Lizzard Park","lat":33.648177,"lon":72.974764,"in":null,"tags":{"leisure":"park","operator":"FGEHA"}}
+J {"id":"w486382983","name":"اعوان ٹاؤن روڈ","lat":33.624634,"lon":72.98906,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w496319661","name":"F G Model School","lat":33.664122,"lon":72.998574,"in":null,"tags":{"amenity":"school","operator":"Federal Government"}}
+J {"id":"w496319662","name":"PHA C-Type Apartments","lat":33.664768,"lon":73.002164,"in":null,"tags":{"building":"apartments"}}
+J {"id":"w496319663","name":"D Type Foundation Apartments","lat":33.665056,"lon":73.00449,"in":null,"tags":{"building":"apartments"}}
+J {"id":"w496319665","name":"اسلام آباد ماڈل کالج برائے لڑکوں","lat":33.662069,"lon":72.996237,"in":null,"tags":{"amenity":"college","operator":"Federal Government","name:en":"Islamabad Model College for Boys"}}
+J {"id":"w496319666","name":"Federal Courts Complex","lat":33.6598,"lon":72.996824,"in":null,"tags":{"amenity":"courthouse","building":"yes"}}
+J {"id":"w530126713","name":"School of Mechanical and Manufacturing Engineering","lat":33.636179,"lon":72.98939,"in":null,"tags":{"building":"university","operator":"NUST"}}
+J {"id":"w530126734","name":"Zubair Shah Road","lat":33.642014,"lon":72.979683,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w530126735","name":"Zubair Shah Road","lat":33.641755,"lon":72.977377,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w533322743","name":"G-11","lat":33.668842,"lon":72.998285,"in":null,"tags":{"name:en":"G-11"}}
+J {"id":"w536942055","name":"S3H","lat":33.644356,"lon":72.992998,"in":null,"tags":{"building":"yes"}}
+J {"id":"w539481330","name":"Service Road South G11","lat":33.657591,"lon":72.994807,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w558044277","name":"Imam Tirmizi Mosque","lat":33.662908,"lon":73.002686,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w567649271","name":"Exam center","lat":33.64174,"lon":72.983677,"in":null,"tags":{"building":"yes"}}
+J {"id":"w608321005","name":"PHA Appartments Children's Playground","lat":33.665095,"lon":73.00284,"in":null,"tags":{"leisure":"park","tourism":"attraction"}}
+J {"id":"w608321008","name":"PHA Appartments Children's Playground","lat":33.66482,"lon":73.002625,"in":null,"tags":{"leisure":"park","tourism":"attraction"}}
+J {"id":"w608324278","name":"PHA Flats Internal Collony Road","lat":33.66482,"lon":73.003265,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w608328653","name":"Khadija tul Kubra Masjid PHA Appartements G-11/4 Islamabad","lat":33.665148,"lon":73.002396,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w617266395","name":"Zubair Shah Road","lat":33.641592,"lon":72.971991,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w617266397","name":"Zubair Shah Road","lat":33.641785,"lon":72.974189,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w652165537","name":"p6","lat":33.642029,"lon":73.003729,"in":null,"tags":{}}
+J {"id":"w652165539","name":"p1","lat":33.641844,"lon":73.003701,"in":null,"tags":{}}
+J {"id":"w652165540","name":"p2","lat":33.64189,"lon":73.003765,"in":null,"tags":{}}
+J {"id":"w652165541","name":"p3","lat":33.641933,"lon":73.003825,"in":null,"tags":{}}
+J {"id":"w652165542","name":"p4","lat":33.641974,"lon":73.00389,"in":null,"tags":{}}
+J {"id":"w652165543","name":"sedimentation pond","lat":33.64176,"lon":73.003771,"in":null,"tags":{"man_made":"wastewater_plant"}}
+J {"id":"w652165544","name":"collection pond","lat":33.642249,"lon":73.003176,"in":null,"tags":{"man_made":"water_well"}}
+J {"id":"w656070626","name":"P7","lat":33.641992,"lon":73.003678,"in":null,"tags":{}}
+J {"id":"w656070627","name":"P8","lat":33.641954,"lon":73.003601,"in":null,"tags":{}}
+J {"id":"w661630147","name":"SEECS PG Block","lat":33.642623,"lon":72.990564,"in":null,"tags":{"building":"university","building:levels":"3"}}
+J {"id":"w661630148","name":"SEECS UG Block","lat":33.642296,"lon":72.990329,"in":null,"tags":{"building":"university","building:levels":"3"}}
+J {"id":"w670471045","name":"NUST volley ball","lat":33.645731,"lon":72.989803,"in":null,"tags":{"leisure":"pitch","sport":"volleyball"}}
+J {"id":"w670473222","name":"Indus Loop round about","lat":33.645491,"lon":72.985621,"in":null,"tags":{"landuse":"grass"}}
+J {"id":"w670473305","name":"Central Library Cafe","lat":33.64181,"lon":72.991764,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w670475711","name":"Central Library Parking","lat":33.641679,"lon":72.992535,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w670478587","name":"Capital Hostel for Girls","lat":33.641622,"lon":72.980577,"in":null,"tags":{}}
+J {"id":"w670478873","name":"RETRO","lat":33.639351,"lon":72.988117,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w670479588","name":"c4","lat":33.63572,"lon":72.989061,"in":null,"tags":{"amenity":"cafe"}}
+J {"id":"w670480052","name":"NUST Saddle Club","lat":33.637355,"lon":72.992503,"in":null,"tags":{"leisure":"horse_riding"}}
+J {"id":"w700231516","name":"اسٹریٹ 2","lat":33.635974,"lon":72.982637,"in":null,"tags":{"highway":"residential","name:en":"Street 2"}}
+J {"id":"w700231517","name":"اسٹریٹ 5","lat":33.634705,"lon":72.982229,"in":null,"tags":{"highway":"residential","name:en":"Street 5"}}
+J {"id":"w700231518","name":"Street 8","lat":33.635876,"lon":72.981361,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w700231520","name":"Karim Bakhsh Street","lat":33.635659,"lon":72.985291,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w701407524","name":"Street 52","lat":33.640696,"lon":73.010153,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w721102903","name":"Service Road South G11","lat":33.663061,"lon":73.004622,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w721235901","name":"جی-12","lat":33.659633,"lon":72.980782,"in":null,"tags":{"name:en":"G-12"}}
+J {"id":"w735197801","name":"IGIS Shed","lat":33.645194,"lon":72.988615,"in":null,"tags":{"amenity":"shelter","building":"shed"}}
+J {"id":"w735224164","name":"Basketball Court","lat":33.645507,"lon":72.989651,"in":null,"tags":{"leisure":"pitch","sport":"basketball","access":"yes"}}
+J {"id":"w738027653","name":"SADA","lat":33.645972,"lon":72.988814,"in":null,"tags":{"building":"university","official_name":"School of Art, Design and Architecture","building:levels":"4"}}
+J {"id":"w815872377","name":"Street 140","lat":33.647845,"lon":72.970563,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w820434665","name":"جی-13/4","lat":33.649159,"lon":72.96992,"in":null,"tags":{"name:en":"G-13/4","landuse":"residential"}}
+J {"id":"w821895097","name":"جی-13","lat":33.650798,"lon":72.963286,"in":null,"tags":{"name:en":"G-13"}}
+J {"id":"w822463102","name":"Street 689","lat":33.657767,"lon":72.969048,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w822463105","name":"Street 787","lat":33.651227,"lon":72.973853,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w822463106","name":"Street 787","lat":33.651288,"lon":72.973964,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w822463108","name":"Street 689","lat":33.657674,"lon":72.968971,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w822538585","name":"St 3","lat":33.651184,"lon":72.975388,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w823818042","name":"جی-13/3","lat":33.65557,"lon":72.965108,"in":null,"tags":{"name:en":"G-13/3","landuse":"residential"}}
+J {"id":"w844314744","name":"Service Road South G11","lat":33.658486,"lon":72.995918,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w848044705","name":"IGIS Road","lat":33.646262,"lon":72.989616,"in":null,"tags":{"highway":"service"}}
+J {"id":"w868229244","name":"Dean parking","lat":33.644971,"lon":72.987891,"in":null,"tags":{}}
+J {"id":"w887640745","name":"اسٹریٹ 1","lat":33.660145,"lon":72.996399,"in":null,"tags":{"highway":"residential","name:en":"Street 1"}}
+J {"id":"w920178238","name":"street road","lat":33.643365,"lon":72.976197,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w923253334","name":"HBL Cricket Ground","lat":33.643551,"lon":72.982773,"in":null,"tags":{"leisure":"pitch","sport":"cricket","access":"yes"}}
+J {"id":"w941556497","name":"footpath","lat":33.643265,"lon":72.987584,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w967599587","name":"Al-Barkat Business Centre","lat":33.650782,"lon":72.971578,"in":null,"tags":{"building":"commercial","building:levels":"3"}}
+J {"id":"w967599588","name":"Zahid Iqbal Centre","lat":33.650656,"lon":72.971672,"in":null,"tags":{"building":"commercial","building:levels":"3"}}
+J {"id":"w967623124","name":"FGEHA Society Office","lat":33.650205,"lon":72.970816,"in":null,"tags":{"building":"yes","office":"Society_Office"}}
+J {"id":"w978737016","name":"گرینڈ ٹرنک روڈ","lat":33.62537,"lon":72.969979,"in":null,"tags":{"highway":"trunk","ref":"N-5","name:en":"Grand Trunk Road"}}
+J {"id":"w978737018","name":"Golra Road","lat":33.625317,"lon":72.969954,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w993904625","name":"میٹرو بس ٹریک","lat":33.664956,"lon":73.011151,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904627","name":"میٹرو بس ٹریک","lat":33.663112,"lon":73.007617,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904628","name":"میٹرو بس ٹریک","lat":33.662115,"lon":73.00572,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904631","name":"میٹرو بس ٹریک","lat":33.659338,"lon":73.000439,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904636","name":"میٹرو بس ٹریک","lat":33.65552,"lon":72.993125,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904637","name":"میٹرو بس ٹریک","lat":33.656599,"lon":72.995211,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904638","name":"میٹرو بس ٹریک","lat":33.652797,"lon":72.987931,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904639","name":"میٹرو بس ٹریک","lat":33.648741,"lon":72.979603,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904640","name":"میٹرو بس ٹریک","lat":33.650089,"lon":72.982795,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904641","name":"میٹرو بس ٹریک","lat":33.645798,"lon":72.973636,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904642","name":"میٹرو بس ٹریک","lat":33.649083,"lon":72.980735,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904643","name":"میٹرو بس ٹریک","lat":33.650089,"lon":72.982795,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904644","name":"میٹرو بس ٹریک","lat":33.65552,"lon":72.993125,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w993904645","name":"میٹرو بس ٹریک","lat":33.663112,"lon":73.007617,"in":null,"tags":{"highway":"busway","name:en":"Metro Bus Track","access":"no"}}
+J {"id":"w1010275137","name":"Service Road South","lat":33.650638,"lon":72.98084,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w1034403732","name":"Football Ground","lat":33.645294,"lon":72.990277,"in":null,"tags":{"leisure":"pitch","sport":"soccer"}}
+J {"id":"w1034444875","name":"small_lawn","lat":33.645513,"lon":72.98895,"in":null,"tags":{}}
+J {"id":"w1034445883","name":"Football Grounds","lat":33.644464,"lon":72.983938,"in":null,"tags":{"leisure":"pitch","operator":"Basmah","sport":"soccer"}}
+J {"id":"w1035898772","name":"USPCAS-E","lat":33.642253,"lon":72.984413,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1035938240","name":"Fatima III","lat":33.643262,"lon":72.985653,"in":null,"tags":{"building":"apartments"}}
+J {"id":"w1035942966","name":"School of Chemical and Materials Engineering","lat":33.649104,"lon":72.993027,"in":null,"tags":{"building":"yes","building:levels":"2"}}
+J {"id":"w1035967214","name":"NICE Ground","lat":33.641324,"lon":72.985686,"in":null,"tags":{"leisure":"pitch","sport":"cricket","landuse":"open feld"}}
+J {"id":"w1036457769","name":"Isra Appartment Parking","lat":33.6429,"lon":72.9997,"in":null,"tags":{"amenity":"parking"}}
+J {"id":"w1038351309","name":"Football Grounds","lat":33.644498,"lon":72.983629,"in":null,"tags":{"leisure":"pitch","operator":"Basmah","sport":"soccer"}}
+J {"id":"w1038351310","name":"Football Grounds","lat":33.64453,"lon":72.983325,"in":null,"tags":{"leisure":"pitch","operator":"Basmah","sport":"soccer"}}
+J {"id":"w1044125377","name":"سرینگر ہائی وے","lat":33.662911,"lon":73.00623,"in":null,"tags":{"highway":"trunk_link","name:en":"Srinagar Highway"}}
+J {"id":"w1044125378","name":"سرینگر ہائی وے","lat":33.652812,"lon":72.986996,"in":null,"tags":{"highway":"trunk_link","name:en":"Srinagar Highway"}}
+J {"id":"w1044125381","name":"سرینگر ہائی وے","lat":33.662095,"lon":73.004802,"in":null,"tags":{"highway":"trunk_link","name:en":"Srinagar Highway"}}
+J {"id":"w1044125382","name":"سرینگر ہائی وے","lat":33.651965,"lon":72.985489,"in":null,"tags":{"highway":"trunk_link","name:en":"Srinagar Highway"}}
+J {"id":"w1056118368","name":"NUST Central Library","lat":33.642037,"lon":72.992513,"in":null,"tags":{"amenity":"library","building":"yes"}}
+J {"id":"w1056121374","name":"SINES","lat":33.646112,"lon":72.997874,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1056121375","name":"NSTP Cafe","lat":33.646463,"lon":72.99693,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w1084937959","name":"Auto Repair Market","lat":33.655205,"lon":72.971931,"in":null,"tags":{"amenity":"marketplace"}}
+J {"id":"w1085050749","name":"21","lat":33.648584,"lon":72.971154,"in":null,"tags":{"building":"house"}}
+J {"id":"w1085050750","name":"7","lat":33.648554,"lon":72.969929,"in":null,"tags":{"building":"house"}}
+J {"id":"w1085062481","name":"Dr. A.Q Khan School","lat":33.658143,"lon":72.969636,"in":null,"tags":{"building":"school"}}
+J {"id":"w1085062487","name":"Meharabadi Hardware Market","lat":33.651857,"lon":72.974274,"in":null,"tags":{"landuse":"retail"}}
+J {"id":"w1085082352","name":"Prayer Area","lat":33.64513,"lon":72.975975,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w1085692690","name":"Gate 10","lat":33.64878,"lon":72.999188,"in":null,"tags":{"building":"yes","office":"security"}}
+J {"id":"w1085692691","name":"Gate 1","lat":33.648984,"lon":72.999039,"in":null,"tags":{"building":"yes","office":"security"}}
+J {"id":"w1085692716","name":"Jamia Masjid","lat":33.659912,"lon":73.009736,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w1085913990","name":"Punjab Market","lat":33.650381,"lon":72.97127,"in":null,"tags":{"landuse":"retail"}}
+J {"id":"w1148401429","name":"Sports Complex","lat":33.64126,"lon":72.995598,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w1148401430","name":"NUST Grid Station","lat":33.648503,"lon":72.991205,"in":null,"tags":{}}
+J {"id":"w1149587591","name":"entrance","lat":33.640202,"lon":72.988421,"in":null,"tags":{"highway":"service"}}
+J {"id":"w1149587770","name":"Bhittai Mess 1","lat":33.640328,"lon":72.988508,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1150520234","name":"Nust School of Health Sciences","lat":33.64822,"lon":72.994943,"in":null,"tags":{"building":"school","building:levels":"1"}}
+J {"id":"w1152594082","name":"NUST Convocation Ground","lat":33.642849,"lon":72.992285,"in":null,"tags":{}}
+J {"id":"w1152594118","name":"Khadija Hostel","lat":33.644549,"lon":72.994841,"in":null,"tags":{"building":"yes","building:levels":"4"}}
+J {"id":"w1152601619","name":"NUST Creative Learning School","lat":33.645019,"lon":73.002059,"in":null,"tags":{"building":"school"}}
+J {"id":"w1152605115","name":"Squash court","lat":33.640951,"lon":72.9871,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1152739642","name":"Lawn Tennis Court","lat":33.644031,"lon":72.984245,"in":null,"tags":{"leisure":"pitch","sport":"tennis","access":"yes"}}
+J {"id":"w1152789399","name":"Swimming Pool","lat":33.641922,"lon":72.99478,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1152789400","name":"Skating Rink","lat":33.640525,"lon":72.995677,"in":null,"tags":{"leisure":"pitch","sport":"skateboard"}}
+J {"id":"w1152882077","name":"CIH - Capital International Hospital","lat":33.649856,"lon":72.976641,"in":null,"tags":{"building":"yes","building:levels":"3"}}
+J {"id":"w1153465311","name":"Masjid","lat":33.64237,"lon":72.995762,"in":null,"tags":{"building":"mosque","building:levels":"2"}}
+J {"id":"w1159109322","name":"اسٹریٹ 6","lat":33.635861,"lon":72.981872,"in":null,"tags":{"highway":"residential","name:en":"Street 6"}}
+J {"id":"w1159109323","name":"Landmark III Tower","lat":33.638824,"lon":72.983701,"in":null,"tags":{"building":"yes","building:levels":"13"}}
+J {"id":"w1159109326","name":"Shangrila Comforts","lat":33.638173,"lon":72.984366,"in":null,"tags":{"building":"yes","building:levels":"7"}}
+J {"id":"w1159109328","name":"KK Residences","lat":33.639035,"lon":72.983671,"in":null,"tags":{"building":"yes","building:levels":"9"}}
+J {"id":"w1159109329","name":"Sapphire Heights 2","lat":33.638816,"lon":72.982823,"in":null,"tags":{"building":"apartments","building:levels":"6"}}
+J {"id":"w1159109380","name":"Hamza Street","lat":33.635688,"lon":72.984432,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1159109382","name":"اسٹریٹ 7","lat":33.634901,"lon":72.981859,"in":null,"tags":{"highway":"residential","name:en":"Street 7"}}
+J {"id":"w1159109388","name":"Street 10","lat":33.636241,"lon":72.980932,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1159109389","name":"Street 14","lat":33.635872,"lon":72.980144,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1159109390","name":"Street 16","lat":33.635859,"lon":72.979745,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1159109394","name":"Street 1","lat":33.632602,"lon":72.982558,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1159109398","name":"اسٹریٹ 3","lat":33.634777,"lon":72.982565,"in":null,"tags":{"highway":"residential","name:en":"Street 3"}}
+J {"id":"w1159109399","name":"اسٹریٹ 4","lat":33.636002,"lon":72.982265,"in":null,"tags":{"highway":"residential","name:en":"Street 4"}}
+J {"id":"w1159186155","name":"Gym and Badminton Court","lat":33.641471,"lon":72.994516,"in":null,"tags":{"landuse":"meadow"}}
+J {"id":"w1159186156","name":"Swimming Pool Area","lat":33.641172,"lon":72.993989,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1164031674","name":"اسٹریٹ 11","lat":33.63522,"lon":72.981008,"in":null,"tags":{"highway":"residential","name:en":"Street 11"}}
+J {"id":"w1164031675","name":"Street 9","lat":33.635059,"lon":72.981343,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1164031677","name":"Street 15","lat":33.635368,"lon":72.980147,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1164031678","name":"اسٹریٹ 4","lat":33.635452,"lon":72.982251,"in":null,"tags":{"highway":"residential","name:en":"Street 4"}}
+J {"id":"w1164031679","name":"f block","lat":33.635129,"lon":72.982805,"in":null,"tags":{"highway":"residential","name:en":"F Block Street"}}
+J {"id":"w1175397135","name":"سروس روڈ","lat":33.650856,"lon":72.981112,"in":null,"tags":{"highway":"secondary","name:en":"Service Road"}}
+J {"id":"w1175397142","name":"سروس روڈ","lat":33.650244,"lon":72.981082,"in":null,"tags":{"highway":"trunk_link","name:en":"Service Road"}}
+J {"id":"w1210145531","name":"NUST Football Ground","lat":33.645119,"lon":72.983699,"in":null,"tags":{"leisure":"pitch","alt_name":"HBL Football Ground","sport":"soccer"}}
+J {"id":"w1211695230","name":"QIH","lat":33.624696,"lon":72.972845,"in":null,"tags":{"highway":"service"}}
+J {"id":"w1213411464","name":"ASAB Greenhouse","lat":33.64652,"lon":72.987443,"in":null,"tags":{"building":"yes","building:levels":"2"}}
+J {"id":"w1213442951","name":"Rumi Foot Path","lat":33.64548,"lon":72.991965,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w1213450042","name":"Nust Link Road","lat":33.636162,"lon":72.993951,"in":null,"tags":{"highway":"unclassified"}}
+J {"id":"w1213453948","name":"Maryam Mess","lat":33.643867,"lon":72.994714,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1213687805","name":"Boys salon","lat":33.639714,"lon":72.987876,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1213729204","name":"Fatima I","lat":33.642797,"lon":72.985844,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1213729216","name":"Sir Syed Mess","lat":33.641253,"lon":72.986875,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w1214392841","name":"Salon","lat":33.641346,"lon":72.997257,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1237803016","name":"Football Ground","lat":33.645405,"lon":72.989999,"in":null,"tags":{"leisure":"pitch","operator":"NUST","sport":"soccer"}}
+J {"id":"w1237804937","name":"NICE","lat":33.640186,"lon":72.985431,"in":null,"tags":{}}
+J {"id":"w1237807072","name":"parking area","lat":33.637006,"lon":72.99065,"in":null,"tags":{"landuse":"parking"}}
+J {"id":"w1253900709","name":"IGIS","lat":33.644985,"lon":72.988266,"in":null,"tags":{"building":"yes","office":"educational_institution","official_name":"Institute of Geographical Information Systems"}}
+J {"id":"w1253905399","name":"Capital House","lat":33.637142,"lon":72.974661,"in":null,"tags":{}}
+J {"id":"w1256471914","name":"Rahmat Sidewalk","lat":33.64025,"lon":72.98625,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w1256471915","name":"Rahmat to Zakarya","lat":33.639941,"lon":72.986246,"in":null,"tags":{"highway":"footway"}}
+J {"id":"w1256473184","name":"Razi Play Ground","lat":33.639539,"lon":72.986366,"in":null,"tags":{"leisure":"pitch","sport":"cricket"}}
+J {"id":"w1256889785","name":"South Edge Café","lat":33.641879,"lon":72.993942,"in":null,"tags":{"building":"yes","alt_name":"C-3","name:en":"C3"}}
+J {"id":"w1257368930","name":"HBL nets","lat":33.643476,"lon":72.983841,"in":null,"tags":{"leisure":"pitch","sport":"cricket","access":"private"}}
+J {"id":"w1257369449","name":"SNS ground","lat":33.636615,"lon":72.991808,"in":null,"tags":{"leisure":"pitch","sport":"cricket","access":"private"}}
+J {"id":"w1271273973","name":"District Courts Complex (New Katchehri) Islamabad","lat":33.665214,"lon":73.007189,"in":null,"tags":{"amenity":"courthouse","building":"yes"}}
+J {"id":"w1271382357","name":"Gehleez Marquee","lat":33.637414,"lon":72.982513,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471689","name":"212","lat":33.635803,"lon":72.981951,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471690","name":"211","lat":33.635886,"lon":72.981952,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471691","name":"210","lat":33.635957,"lon":72.981953,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471692","name":"209","lat":33.636025,"lon":72.981954,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471693","name":"208","lat":33.636094,"lon":72.981955,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471694","name":"207","lat":33.636195,"lon":72.981956,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471696","name":"205","lat":33.636115,"lon":72.981716,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273471697","name":"206","lat":33.636197,"lon":72.981722,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1273491451","name":"Street 12","lat":33.635858,"lon":72.980572,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1279575386","name":"F Block, Paris City","lat":33.635228,"lon":72.981356,"in":null,"tags":{}}
+J {"id":"w1305799312","name":"گرینڈ ٹرنک روڈ","lat":33.625246,"lon":72.970029,"in":null,"tags":{"highway":"trunk","ref":"N-5","name:en":"Grand Trunk Road"}}
+J {"id":"w1305989830","name":"سروس روڈ","lat":33.624676,"lon":72.971488,"in":null,"tags":{"highway":"trunk_link","name:en":"Service Road"}}
+J {"id":"w1305989831","name":"سروس روڈ","lat":33.630825,"lon":72.968273,"in":null,"tags":{"highway":"residential","name:en":"Service Road"}}
+J {"id":"w1308562366","name":"Islamabad Model School and College for Girls G-11/1","lat":33.66326,"lon":72.993816,"in":null,"tags":{"building":"college"}}
+J {"id":"w1359811158","name":"CIPS 2","lat":33.645411,"lon":72.987287,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1359812880","name":"SNS New Building","lat":33.648622,"lon":72.994254,"in":null,"tags":{"leisure":"pitch","building:levels":"5"}}
+J {"id":"w1359817911","name":"SADA Parking Lot","lat":33.646552,"lon":72.989074,"in":null,"tags":{"amenity":"parking","building:levels":"0"}}
+J {"id":"w1359821158","name":"Iqbal Mess","lat":33.640661,"lon":72.986198,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1364449583","name":"IGIS road","lat":33.644887,"lon":72.988837,"in":null,"tags":{}}
+J {"id":"w1364449584","name":"Footpath","lat":33.645011,"lon":72.988512,"in":null,"tags":{}}
+J {"id":"w1364458412","name":"HBL nets","lat":33.643499,"lon":72.98388,"in":null,"tags":{"leisure":"pitch","sport":"cricket"}}
+J {"id":"w1364609715","name":"NUST Science and Technology Park","lat":33.646224,"lon":72.996443,"in":null,"tags":{"landuse":"industrial"}}
+J {"id":"w1375600682","name":"NUST Metro Bus Area","lat":33.655522,"lon":72.993124,"in":null,"tags":{"amenity":"bus_station","building":"bus_station","public_transport":"station"}}
+J {"id":"w1375600687","name":"Service Road South G11","lat":33.657668,"lon":72.995056,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w1375600688","name":"Service Road South G11","lat":33.658076,"lon":72.994992,"in":null,"tags":{"highway":"secondary"}}
+J {"id":"w1375600690","name":"سرینگر ہائی وے","lat":33.645334,"lon":72.973112,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w1408824387","name":"PHA Flats","lat":33.627103,"lon":73.004922,"in":null,"tags":{"landuse":"residential"}}
+J {"id":"w1408824388","name":"I-12","lat":33.627701,"lon":73.001759,"in":null,"tags":{"operator":"CDA","landuse":"construction"}}
+J {"id":"w1433971945","name":"Awais ul Rehman Khokhar","lat":33.63043,"lon":72.982343,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1435844791","name":"Tufan Plaza","lat":33.636122,"lon":72.984625,"in":null,"tags":{"building":"house","building:levels":"3"}}
+J {"id":"w1435865700","name":"Peer Mehr Ali Shah Masjid","lat":33.635685,"lon":72.984889,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w1435865703","name":"AFIE","lat":33.635035,"lon":72.983197,"in":null,"tags":{"building":"school","building:levels":"3"}}
+J {"id":"w1436201571","name":"Street 13","lat":33.635295,"lon":72.98056,"in":null,"tags":{"highway":"living_street"}}
+J {"id":"w1436390204","name":"Masjid e quba","lat":33.636251,"lon":72.980973,"in":null,"tags":{"amenity":"place_of_worship","building":"yes","religion":"muslim"}}
+J {"id":"w1452456075","name":"ARAMCO Fuel Station (company operated)","lat":33.644118,"lon":72.973273,"in":null,"tags":{"amenity":"fuel","operator":"ARAMCO"}}
+J {"id":"w1469648360","name":"Saim Street","lat":33.659265,"lon":72.984302,"in":null,"tags":{"highway":"residential"}}
+J {"id":"w1473385368","name":"Nust Law School","lat":33.643703,"lon":72.992487,"in":null,"tags":{"building":"university"}}
+J {"id":"w1479492092","name":"C1 Canopy","lat":33.646449,"lon":72.990923,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w1479492228","name":"CEMTECH","lat":33.646097,"lon":72.999363,"in":null,"tags":{"building":"industrial","building:levels":"7"}}
+J {"id":"w1479495220","name":"Greenery","lat":33.6492,"lon":72.989863,"in":null,"tags":{}}
+J {"id":"w1479498245","name":"Grass","lat":33.645121,"lon":72.988001,"in":null,"tags":{}}
+J {"id":"w1479498246","name":"Backyard","lat":33.644834,"lon":72.98811,"in":null,"tags":{}}
+J {"id":"w1479505164","name":"Gannay Ka Juice","lat":33.645867,"lon":72.989612,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+J {"id":"w1479505177","name":"SNS NETS","lat":33.636674,"lon":72.990854,"in":null,"tags":{"leisure":"pitch","sport":"cricket"}}
+J {"id":"w1479505182","name":"Green Area Masjid Route","lat":33.64477,"lon":72.986351,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w1479507183","name":"Filetered Water Point","lat":33.639303,"lon":72.985582,"in":null,"tags":{}}
+J {"id":"w1479507994","name":"SADA walon ki jhoprian","lat":33.645663,"lon":72.989081,"in":null,"tags":{"building":"house"}}
+J {"id":"w1480357635","name":"C1 BENCHES","lat":33.64663,"lon":72.990569,"in":null,"tags":{"leisure":"park"}}
+J {"id":"w1481032812","name":"corn khoka","lat":33.642139,"lon":72.985483,"in":null,"tags":{"building":"retail"}}
+J {"id":"w1481148852","name":"IESE COURT","lat":33.647997,"lon":72.989296,"in":null,"tags":{"leisure":"pitch","sport":"volleyball","access":"yes"}}
+J {"id":"w1483591824","name":"Seecs Backyard","lat":33.642536,"lon":72.991123,"in":null,"tags":{}}
+J {"id":"w1489628752","name":"گرینڈ ٹرنک روڈ","lat":33.624626,"lon":72.971485,"in":null,"tags":{"highway":"trunk","ref":"N-5","name:en":"Grand Trunk Road"}}
+J {"id":"w1489628753","name":"گرینڈ ٹرنک روڈ","lat":33.624544,"lon":72.97141,"in":null,"tags":{"highway":"trunk","ref":"N-5","name:en":"Grand Trunk Road"}}
+J {"id":"w1490875849","name":"سرینگر ہائی وے","lat":33.648555,"lon":72.979238,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w1490875850","name":"سرینگر ہائی وے","lat":33.652825,"lon":72.987407,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+J {"id":"w1519589328","name":"DZR Center","lat":33.663954,"lon":72.994811,"in":null,"tags":{"building":"office","building:levels":"4"}}
+J {"id":"w1561054933","name":"Plantation Site 804","lat":33.650069,"lon":72.9804,"in":null,"tags":{}}
+J {"id":"w1570306597","name":"aps building","lat":33.653584,"lon":73.005097,"in":null,"tags":{"building":"yes"}}
+J {"id":"w1570307292","name":"FG Model School Ground","lat":33.664054,"lon":72.99857,"in":null,"tags":{"leisure":"playground"}}
+J {"id":"r192267","name":"Азиатский маршрут AH4","lat":39.917129,"lon":79.966665,"in":null,"tags":{"ref":"AH4","name:en":"Asian Highway AH4"}}
+J {"id":"r357988","name":"پنجاب","lat":30.862152,"lon":72.321617,"in":null,"tags":{"name:en":"Punjab"}}
+J {"id":"r358002","name":"وفاقی دارالحکومت اسلام آباد","lat":33.644049,"lon":73.096236,"in":null,"tags":{"short_name":"اسلام آباد","name:en":"Islamabad Capital Territory"}}
+J {"id":"r3329631","name":"قومی شاہراہ 5","lat":29.426166,"lon":70.740607,"in":null,"tags":{"ref":"N-5","operator":"نیشنل ہائی وے اتھارٹی","name:en":"N-5 National Highway"}}
+J {"id":"r3489900","name":"ایچ بی ایل پاکستان","lat":33.643295,"lon":72.98487,"in":null,"tags":{"amenity":"bank","building":"yes","short_name":"ایچ بی ایل","name:en":"Habib Bank Limited"}}
+J {"id":"r6122567","name":"پشاور - اٹک - راولپنڈی ریلوے لائن","lat":33.811779,"lon":72.31975,"in":null,"tags":{"operator":"پاکستان ریلویز","name:en":"Peshawar - Attock - Rawalpindi Railway Line"}}
+J {"id":"r8161545","name":"ضلع راولپنڈی","lat":33.474221,"lon":73.135618,"in":null,"tags":{"name:en":"Rawalpindi District"}}
+J {"id":"r8295216","name":"راولپنڈی","lat":33.512438,"lon":73.049144,"in":null,"tags":{"name:en":"Rawalpindi"}}
+J {"id":"r9325709","name":"IGIS Ground","lat":33.644649,"lon":72.989548,"in":null,"tags":{"alt_name":"Helipad Ground"}}
+J {"id":"r12100193","name":"گرینڈ ٹرنک روڈ","lat":32.673463,"lon":72.833734,"in":null,"tags":{"ref":"N-5","name:en":"Grand Trunk Road"}}
+J {"id":"r13773097","name":"گولڑہ","lat":33.62281,"lon":72.970563,"in":null,"tags":{"name:en":"Golra"}}
+J {"id":"r13911250","name":"اورینج میٹرو بس","lat":33.619013,"lon":72.944981,"in":null,"tags":{"operator":"Capital Development Authority","name:en":"Orange Line"}}
+J {"id":"r16341699","name":"راولپنڈی ڈویژن","lat":33.213561,"lon":72.746876,"in":null,"tags":{"name:en":"Rawalpindi Division"}}
+J {"id":"r16347297","name":"زون 1","lat":33.661403,"lon":73.005976,"in":null,"tags":{"name:en":"Zone 1"}}
+J {"id":"r16441514","name":"NUST Business School","lat":33.644103,"lon":72.991337,"in":null,"tags":{"building":"university","short_name":"NBS"}}
+J {"id":"r16441515","name":"IESE (Institute of Environmental Sciences and Engineering)","lat":33.6479,"lon":72.98972,"in":null,"tags":{"building":"university"}}
+J {"id":"r16442296","name":"Ayesha Hostel","lat":33.645033,"lon":72.994472,"in":null,"tags":{"building":"residential","tourism":"hostel","building:levels":"4"}}
+J {"id":"r16448907","name":"Rehmat","lat":33.64005,"lon":72.986571,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"r16448908","name":"Hajveri Hostel","lat":33.639186,"lon":72.986003,"in":null,"tags":{"building":"yes","tourism":"hostel","building:levels":"4"}}
+J {"id":"r16448909","name":"Zakariya Hostel","lat":33.639693,"lon":72.98565,"in":null,"tags":{"building":"yes","tourism":"hostel","building:levels":"4"}}
+J {"id":"r16448910","name":"NIT","lat":33.640484,"lon":72.984674,"in":null,"tags":{"amenity":"university","building":"school"}}
+J {"id":"r16449233","name":"Fatima II","lat":33.642903,"lon":72.986429,"in":null,"tags":{"building":"yes","tourism":"hostel"}}
+J {"id":"r16449234","name":"Razi 1","lat":33.639595,"lon":72.986895,"in":null,"tags":{"tourism":"hostel"}}
+J {"id":"r18956209","name":"NUST Metro Bus Station","lat":33.656043,"lon":72.994073,"in":null,"tags":{"public_transport":"stop_area"}}
+J {"id":"r19834928","name":"Rehman Baba Express 48DN: Peshawar Cantt → Karachi Cantt","lat":29.403602,"lon":70.576914,"in":null,"tags":{"ref":"48DN","operator":"Pakistan Railways"}}
+J {"id":"r21187806","name":"تحصیل راولپنڈی شہر","lat":33.581919,"lon":72.990686,"in":null,"tags":{"name:en":"Rawalpindi City Tehsil"}}
+=== 564 features ===
