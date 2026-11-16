@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
 import { DistanceControl } from "@/components/DistanceControl";
 import { LocationMap } from "@/components/LocationMap";
+import { PlaceSearch } from "@/components/PlaceSearch";
 import { NUST_CENTER } from "@/config/app";
 import { inServiceArea, type LatLng } from "@/lib/geo";
 import { putJson } from "@/lib/api-client";
@@ -39,6 +40,8 @@ type Props = {
   initial: LocationsFormState;
 };
 
+const CAMPUS_CHIP_LIMIT = 24;
+
 const natural = (a: PlaceOption, b: PlaceOption) =>
   a.name.localeCompare(b.name, undefined, { numeric: true });
 
@@ -49,6 +52,8 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
   const [busy, setBusy] = useState(false);
   const [problems, setProblems] = useState<string[]>([]);
   const [geoNote, setGeoNote] = useState<string | null>(null);
+  const [campusQ, setCampusQ] = useState("");
+  const [showAll, setShowAll] = useState<Record<string, boolean>>({});
 
   const sectors = useMemo(
     () => places.filter((p) => p.kind === "SECTOR").sort(natural),
@@ -112,6 +117,21 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
   }
 
   const campus = (kind: string) => places.filter((p) => p.kind === kind).sort(natural);
+  /** Chips for one kind: filtered by the search box, chosen ones first, long lists cut short with a "show all". */
+  const visibleCampus = (kind: string) => {
+    const all = campus(kind);
+    const q = campusQ.trim().toLowerCase();
+    const filtered = q ? all.filter((p) => p.name.toLowerCase().includes(q)) : all;
+    if (q || showAll[kind] || filtered.length <= CAMPUS_CHIP_LIMIT)
+      return { list: filtered, hidden: 0 };
+    const chosen = filtered.filter((p) => s.campusPlaces.includes(p.code));
+    const rest = filtered.filter((p) => !s.campusPlaces.includes(p.code));
+    const list = [...chosen, ...rest].slice(
+      0,
+      Math.max(CAMPUS_CHIP_LIMIT, chosen.length),
+    );
+    return { list, hidden: filtered.length - list.length };
+  };
   const toggleCampus = (code: string) =>
     patch({
       campusPlaces: s.campusPlaces.includes(code)
@@ -200,8 +220,19 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
                   />
                 </Field>
               )}
+              <PlaceSearch
+                places={places}
+                onChoose={(p) =>
+                  patch({
+                    pin: { lat: p.lat, lng: p.lng },
+                    ...(s.anchorKind === "CUSTOM" && !s.label.trim()
+                      ? { label: p.name }
+                      : {}),
+                  })
+                }
+              />
               <p className="text-muted text-sm">
-                Tap the map to drop a pin, then drag it to adjust.
+                Or tap the map to drop a pin. Then drag it to the exact spot.
                 {s.pin ? " Pin placed." : ""}
               </p>
               <div>
@@ -326,40 +357,69 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         />
         {!s.anywhere && (
           <div className="flex flex-col gap-4">
+            <Field
+              label="Find a place at NUST"
+              htmlFor="campus-filter"
+              hint="Type part of a name, for example a hostel, a cafe or a school."
+            >
+              <Input
+                id="campus-filter"
+                value={campusQ}
+                autoComplete="off"
+                onChange={(e) => setCampusQ(e.target.value)}
+              />
+            </Field>
             {(
               [
                 ["NUST_GATE", "Gates"],
                 ["NUST_DEPARTMENT", "Schools and departments"],
                 ["NUST_LANDMARK", "Landmarks"],
               ] as const
-            ).map(([kind, title]) => (
-              <fieldset key={kind}>
-                <legend className="mb-1.5 text-sm font-medium">{title}</legend>
-                <div className="flex flex-wrap gap-2">
-                  {campus(kind).map((p) => {
-                    const on = s.campusPlaces.includes(p.code);
-                    return (
-                      <label
-                        key={p.code}
-                        className={`has-[:focus-visible]:outline-brand cursor-pointer rounded-full border px-3 py-1.5 text-sm has-[:focus-visible]:outline-2 ${
-                          on
-                            ? "border-brand bg-brand text-brand-foreground"
-                            : "border-border bg-surface hover:bg-background"
-                        }`}
+            ).map(([kind, title]) => {
+              const { list, hidden } = visibleCampus(kind);
+              if (list.length === 0) return null;
+              return (
+                <fieldset key={kind}>
+                  <legend className="mb-1.5 text-sm font-medium">{title}</legend>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map((p) => {
+                      const on = s.campusPlaces.includes(p.code);
+                      return (
+                        <label
+                          key={p.code}
+                          className={`has-[:focus-visible]:outline-brand cursor-pointer rounded-full border px-3 py-1.5 text-sm has-[:focus-visible]:outline-2 ${
+                            on
+                              ? "border-brand bg-brand text-brand-foreground"
+                              : "border-border bg-surface hover:bg-background"
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            className="sr-only"
+                            checked={on}
+                            onChange={() => toggleCampus(p.code)}
+                          />
+                          {p.name}
+                        </label>
+                      );
+                    })}
+                    {hidden > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setShowAll((c) => ({ ...c, [kind]: true }))}
+                        className="text-brand rounded-full px-3 py-1.5 text-sm underline"
                       >
-                        <input
-                          type="checkbox"
-                          className="sr-only"
-                          checked={on}
-                          onChange={() => toggleCampus(p.code)}
-                        />
-                        {p.name}
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
-            ))}
+                        Show all {list.length + hidden}
+                      </button>
+                    )}
+                  </div>
+                </fieldset>
+              );
+            })}
+            {campusQ.trim() &&
+              (["NUST_GATE", "NUST_DEPARTMENT", "NUST_LANDMARK"] as const).every(
+                (k) => visibleCampus(k).list.length === 0,
+              ) && <p className="text-muted text-sm">No place at NUST matches that.</p>}
           </div>
         )}
       </section>
