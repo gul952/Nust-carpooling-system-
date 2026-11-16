@@ -97,8 +97,7 @@ async function Content({
             </p>
             <p>
               <span className="text-muted">Vehicle:</span> {t.vehicle ?? "n/a"}
-              {t.seats && ` · ${t.seats}`} · <span className="text-muted">Fare:</span>{" "}
-              {t.fare ?? "not set"}
+              {t.seats && ` · ${t.seats}`}
             </p>
             {t.status === "ACTIVE" && (
               <p className="mt-2">

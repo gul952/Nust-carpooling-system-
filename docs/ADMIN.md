@@ -12,14 +12,14 @@ Every function in `service.ts` begins with `assertAdmin`, so a page that forgot 
 
 ## Pages
 
-| Page                   | What it does                                                                                                                                              |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/admin`               | Counts of students (active, inactive, removed), active trips, and requests by status                                                                      |
-| `/admin/profiles`      | Search by name or email, department, batch, degree, gender, status, Offer/Find/Either, vehicle, trip type and sector or place. 25 per page                |
-| `/admin/profiles/[id]` | Identity, status, trips with schedule, general areas, vehicle, seats and fare range; Deactivate, Remove, Restore; "use in manual pairing" on active trips |
-| `/admin/suggestions`   | The strongest pairs among all active trips (70% or more), best first, with their request status and **Send request to both**                              |
-| `/admin/pairs`         | Pick one ride offer and one ride request, see the engine's score and explanation (or why they cannot match), and send                                     |
-| `/admin/matches`       | Every request and match, filtered by status, with who started it                                                                                          |
+| Page                   | What it does                                                                                                                                  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/admin`               | Counts of students (active, inactive, removed), active trips, and requests by status                                                          |
+| `/admin/profiles`      | Search by name or email, department, batch, degree, gender, status, Offer/Find/Either, vehicle, trip type and sector or place. 25 per page    |
+| `/admin/profiles/[id]` | Identity, status, trips with schedule, general areas, vehicle and seats; Deactivate, Remove, Restore; "use in manual pairing" on active trips |
+| `/admin/suggestions`   | The strongest pairs among all active trips (70% or more), best first, with their request status and **Send request to both**                  |
+| `/admin/pairs`         | Pick one ride offer and one ride request, see the engine's score and explanation (or why they cannot match), and send                         |
+| `/admin/matches`       | Every request and match, filtered by status, with who started it                                                                              |
 
 Search and pairing use plain GET forms, so they work without JavaScript. The dashboard shows an "Open the admin area" link to admins only.
 
@@ -38,7 +38,7 @@ Only pairs the engine accepts can be sent (so a man and a woman, a full ride or 
 
 ## Privacy for admins
 
-An admin sees names, emails and fare ranges (needed to review and to understand scores) but **never** exact map points, custom place names or password hashes.
+An admin sees names, emails, trips and general areas, but **never** fares, exact map points, custom place names or password hashes. (Fares were visible to admins until the owner decided they should not be.)
 
 ## Tests
 

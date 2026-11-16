@@ -323,18 +323,21 @@ describe("searching profiles", () => {
 });
 
 describe("viewing a profile", () => {
-  it("shows identity, trips, general areas and fare, but no pin, custom place name or password hash", async () => {
+  it("shows identity, trips and general areas, but no fare, pin, custom place name or password hash", async () => {
     const a = await admin();
     const { seeker, provider } = await pair();
     const view = await getProfileForAdmin(tdb.prisma, a, seeker.id);
     expect(view).toMatchObject({
       name: SEEKER_NAME,
       email: "sara.bscs24seecs@seecs.edu.pk",
-      trips: [{ role: "FIND", fare: "Rs 437 to 481" }],
+      trips: [{ role: "FIND" }],
     });
     const json = JSON.stringify(await getProfileForAdmin(tdb.prisma, a, seeker.id));
     expect(json).not.toContain(SECRET_LABEL);
     expect(json).not.toMatch(/33\.654|72\.958|passwordHash/);
+    // Fares are private to the student: not even the administrator sees them.
+    expect(json.toLowerCase()).not.toContain("fare");
+    expect(json).not.toMatch(/\b437\b|\b481\b|\b412\b|\b499\b/);
     expect(view.trips[0].pickup).toEqual(["A custom place"]);
     const pv = await getProfileForAdmin(tdb.prisma, a, provider.id);
     expect(pv.trips[0].pickup).toContain("G-13/1");

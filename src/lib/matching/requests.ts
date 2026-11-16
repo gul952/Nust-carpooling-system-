@@ -5,6 +5,7 @@ import { TripError } from "@/lib/trips/service";
 import { toMatchTrip, type MatchRow } from "./adapter";
 import { describeAreas } from "./cards";
 import { matchTrips } from "./pair";
+import { bookedSlots, overlaps } from "./slots";
 import { matchInclude } from "./service";
 import {
   StatusError,
@@ -40,6 +41,70 @@ async function takeSeat(tx: Tx, providerTripId: string) {
       "FULL",
       "This ride has no seats left, so it cannot be confirmed.",
     );
+}
+
+type Client = Pick<PrismaClient, "match" | "trip">;
+
+const dateOf = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
+
+/** The slots one stored match covers, or null when it can no longer be computed (finished event, paused trip...). */
+async function slotsOfMatch(
+  client: Client,
+  m: { providerTripId: string; seekerTripId: string },
+  now: Date,
+): Promise<string[] | null> {
+  const [p, s] = await Promise.all([
+    client.trip.findUnique({ where: { id: m.providerTripId }, include: matchInclude }),
+    client.trip.findUnique({ where: { id: m.seekerTripId }, include: matchInclude }),
+  ]);
+  if (!p || !s) return null;
+  const a = toMatchTrip(p as MatchRow, now);
+  const b = toMatchTrip(s as MatchRow, now);
+  if (!a || !b) return null;
+  const r = matchTrips(a, b);
+  return r.match ? bookedSlots(r, dateOf(p.eventDate)) : null;
+}
+
+/**
+ * A seeker cannot be booked twice for the same ride: if they already have a CONFIRMED carpool that
+ * covers any of the same days and directions, the new one is refused. They must withdraw the old one
+ * first (which tells the provider and frees the seat). Different days or directions are fine.
+ */
+export async function assertSeekerFree(
+  client: Client,
+  args: {
+    seekerStudentId: string;
+    slots: readonly string[];
+    excludeMatchId?: string;
+    /** Who is acting: it decides the wording only. */
+    actorIsSeeker: boolean;
+    now: Date;
+  },
+): Promise<void> {
+  const booked = await client.match.findMany({
+    where: {
+      seekerStudentId: args.seekerStudentId,
+      status: "CONFIRMED",
+      ...(args.excludeMatchId ? { id: { not: args.excludeMatchId } } : {}),
+    },
+    select: { providerTripId: true, seekerTripId: true },
+  });
+  for (const m of booked) {
+    const taken = await slotsOfMatch(client, m, args.now);
+    if (taken && overlaps(taken, args.slots))
+      throw new TripError(
+        409,
+        "SEEKER_BOOKED",
+        args.actorIsSeeker
+          ? "You already have a confirmed carpool for some of those days. Withdraw it first if you want to take this one."
+          : "This student already has a confirmed carpool for some of those days, so this cannot be confirmed.",
+      );
+  }
+}
+
+/** Serialises the confirmations of one seeker, so two providers cannot both confirm the same seeker at once. */
+async function lockSeeker(tx: Tx, seekerStudentId: string) {
+  await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${seekerStudentId}))`;
 }
 
 /** Rule refusals become API errors. */
@@ -118,10 +183,20 @@ export async function requestMatch(
 
     const settle = async (): Promise<RequestOutcome> =>
       db.$transaction(async (tx) => {
+        await lockSeeker(tx, seekerRow.studentId);
         const existing = await tx.match.findUnique({
           where: { providerTripId_seekerTripId: key },
         });
+        const free = () =>
+          assertSeekerFree(tx, {
+            seekerStudentId: seekerRow.studentId,
+            slots: bookedSlots(result, dateOf(providerRow.eventDate)),
+            excludeMatchId: existing?.id,
+            actorIsSeeker: mySide === "SEEKER",
+            now,
+          });
         if (!existing) {
+          await free();
           const created = await tx.match.create({
             data: {
               ...key,
@@ -144,6 +219,7 @@ export async function requestMatch(
             outcome: "ALREADY_REQUESTED",
           };
         const patch = accept(existing, actor.id, now);
+        if (takesSeat(patch)) await free();
         const res = await tx.match.updateMany({
           where: { id: existing.id, status: existing.status },
           data: patch,
@@ -210,6 +286,18 @@ export async function respondToMatch(
       action === "ACCEPT" ? accept(m, actor.id, now) : decline(m, actor.id, now);
     if (Object.keys(patch).length === 0) return { matchId, status: m.status };
     await db.$transaction(async (tx) => {
+      if (takesSeat(patch)) {
+        await lockSeeker(tx, m.seekerStudentId);
+        const slots = await slotsOfMatch(tx, m, now);
+        if (slots)
+          await assertSeekerFree(tx, {
+            seekerStudentId: m.seekerStudentId,
+            slots,
+            excludeMatchId: m.id,
+            actorIsSeeker: m.seekerStudentId === actor.id,
+            now,
+          });
+      }
       const res = await tx.match.updateMany({
         where: { id: matchId, status: m.status },
         data: patch,
@@ -243,6 +331,16 @@ export async function confirmMatch(
     const patch = confirm(m, actor.id, now);
     if (Object.keys(patch).length === 0) return { matchId, status: m.status };
     await db.$transaction(async (tx) => {
+      await lockSeeker(tx, m.seekerStudentId);
+      const slots = await slotsOfMatch(tx, m, now);
+      if (slots)
+        await assertSeekerFree(tx, {
+          seekerStudentId: m.seekerStudentId,
+          slots,
+          excludeMatchId: m.id,
+          actorIsSeeker: m.seekerStudentId === actor.id,
+          now,
+        });
       const res = await tx.match.updateMany({
         where: { id: matchId, status: "MUTUALLY_ACCEPTED" },
         data: patch,
@@ -282,7 +380,12 @@ export async function cancelMatch(
     if (m.status === "MUTUALLY_ACCEPTED" || m.status === "CONFIRMED") {
       const otherId =
         m.providerStudentId === actor.id ? m.seekerStudentId : m.providerStudentId;
-      await tell(notify, { type: "CANCELLED", to: await recipients(db, [otherId]) });
+      const [who] = await recipients(db, [actor.id]);
+      await tell(notify, {
+        type: "CANCELLED",
+        to: await recipients(db, [otherId]),
+        by: who?.name,
+      });
     }
     return { matchId, status: "CANCELLED" };
   });

@@ -2,6 +2,8 @@ import { z } from "zod";
 import type { Prisma, PrismaClient } from "@/generated/prisma/client";
 import { toMatchTrip, type MatchRow } from "@/lib/matching/adapter";
 import { findAllMatches, matchTrips } from "@/lib/matching/pair";
+import { assertSeekerFree } from "@/lib/matching/requests";
+import { bookedSlots } from "@/lib/matching/slots";
 import { matchInclude } from "@/lib/matching/service";
 import { FINAL_STATUSES } from "@/lib/matching/status";
 import type { Notifier } from "@/lib/notify";
@@ -151,7 +153,6 @@ export type AdminTripView = {
   dropoff: string[];
   vehicle: string | null;
   seats: string | null;
-  fare: string | null;
 };
 
 const LOCATION_LABEL: Record<string, string> = {
@@ -161,8 +162,8 @@ const LOCATION_LABEL: Record<string, string> = {
 };
 
 /**
- * An administrator reviewing a profile sees identity, status, trips, general areas and fare
- * ranges. Exact map points and custom place names are NOT shown even here: nobody needs them.
+ * An administrator reviewing a profile sees identity, status, trips and general areas. Fares,
+ * exact map points and custom place names are NOT shown, even here: they are private to the student.
  */
 export async function getProfileForAdmin(db: Db, admin: AdminActor, studentId: string) {
   assertAdmin(admin);
@@ -202,8 +203,6 @@ export async function getProfileForAdmin(db: Db, admin: AdminActor, studentId: s
       t.role === "OFFER" && t.totalSeats !== null
         ? `${t.seatsAvailable} of ${t.totalSeats} free`
         : null,
-    fare:
-      t.fareMin !== null && t.fareMax !== null ? `Rs ${t.fareMin} to ${t.fareMax}` : null,
   }));
   return {
     id: s.id,
@@ -547,6 +546,20 @@ export async function sendAdminRequest(
         : "A request between these students already exists.",
     );
   const { score, explanation } = c.pair;
+  // The student must not already be booked for the same days and directions.
+  const providerTrip = await db.trip.findUnique({
+    where: { id: providerTripId },
+    select: { eventDate: true },
+  });
+  await assertSeekerFree(db, {
+    seekerStudentId: c.seeker.id,
+    slots: bookedSlots(
+      c.pair,
+      providerTrip?.eventDate?.toISOString().slice(0, 10) ?? null,
+    ),
+    actorIsSeeker: false,
+    now,
+  });
   const preview = c;
   let matchId: string;
   try {

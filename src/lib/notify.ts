@@ -7,7 +7,7 @@ export type MatchEvent =
   | { type: "REQUESTED"; to: { email: string; name: string }[] }
   | { type: "SUGGESTED"; to: { email: string; name: string }[] }
   | { type: "CONFIRMED"; to: { email: string; name: string }[] }
-  | { type: "CANCELLED"; to: { email: string; name: string }[] };
+  | { type: "CANCELLED"; to: { email: string; name: string }[]; by?: string };
 
 export type Notifier = (event: MatchEvent) => Promise<void>;
 
@@ -17,7 +17,12 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt
  * The wording never names the other student: before both accept, who asked is private. The email
  * says only that something is waiting and where to look.
  */
-export function buildMatchEmail(event: MatchEvent["type"], name: string, appUrl: string) {
+export function buildMatchEmail(
+  event: MatchEvent["type"],
+  name: string,
+  appUrl: string,
+  by?: string,
+) {
   const first = name.split(" ")[0] || "there";
   const link = `${appUrl.replace(/\/$/, "")}/requests`;
   const lines: Record<MatchEvent["type"], { subject: string; body: string }> = {
@@ -35,14 +40,16 @@ export function buildMatchEmail(event: MatchEvent["type"], name: string, appUrl:
     },
     CANCELLED: {
       subject: `A carpool was cancelled`,
-      body: "One of your carpool matches was cancelled. Log in to see the current status.",
+      body: by
+        ? `${by} has withdrawn from your carpool, so it is cancelled and the seat is free again. Log in to see the current status.`
+        : "One of your carpool matches was cancelled. Log in to see the current status.",
     },
   };
   const { subject, body } = lines[event];
   const text = `Hi ${first},\n\n${body}\n\n${link}\n\n${APP_NAME}`;
   const html =
     `<div style="font-family:system-ui,sans-serif;max-width:460px;margin:auto">` +
-    `<h2 style="color:#1e3a8a">${APP_NAME}</h2><p>Hi ${escapeHtml(first)},</p><p>${body}</p>` +
+    `<h2 style="color:#1e3a8a">${APP_NAME}</h2><p>Hi ${escapeHtml(first)},</p><p>${escapeHtml(body)}</p>` +
     `<p><a href="${link}">Open your requests</a></p></div>`;
   return { subject: `${subject} · ${APP_NAME}`, text, html };
 }
@@ -76,6 +83,7 @@ export function createNotifier(): Notifier {
         event.type,
         r.name,
         env.NEXT_PUBLIC_APP_URL,
+        event.type === "CANCELLED" ? event.by : undefined,
       );
       await transport.sendMail({ from, to: r.email, subject, text, html });
     }
