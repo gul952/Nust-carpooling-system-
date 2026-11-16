@@ -2,12 +2,17 @@
 """Export every named OpenStreetMap feature inside the NUST H-12 campus as JSON lines, for
 curating the place list. Data (c) OpenStreetMap contributors, ODbL. Run from GitHub Actions
 (the dev sandbox cannot reach Overpass)."""
-import json, sys, time, urllib.parse, urllib.request
+import json, socket, sys, time, urllib.parse, urllib.request
+
+# Some runners have no IPv6 route to Overpass; use IPv4 only.
+_orig = socket.getaddrinfo
+socket.getaddrinfo = lambda *a, **k: [r for r in _orig(*a, **k) if r[0] == socket.AF_INET] or _orig(*a, **k)
 
 ENDPOINTS = [
     "https://overpass-api.de/api/interpreter",
     "https://overpass.kumi.systems/api/interpreter",
     "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
 UA = "nust-carpool-seed-research/1.0 (student project; github.com/gul952/Nust-carpooling-system-)"
 KEEP = ["amenity", "building", "barrier", "entrance", "highway", "leisure", "office", "tourism",
@@ -18,7 +23,7 @@ KEEP = ["amenity", "building", "barrier", "entrance", "highway", "leisure", "off
 
 def overpass(query):
     last = None
-    for attempt in range(2):
+    for attempt in range(3):
         for ep in ENDPOINTS:
             try:
                 data = urllib.parse.urlencode({"data": query}).encode()
@@ -39,43 +44,56 @@ def point(el):
     return (c["lat"], c["lon"]) if c else (None, None)
 
 
-UNI = """
-(
-  way["amenity"="university"]["name"~"NUST|National University of Sciences",i];
-  relation["amenity"="university"]["name"~"NUST|National University of Sciences",i];
-  way["landuse"="education"]["name"~"NUST|National University of Sciences",i];
-)
-"""
+BBOX = "33.625,72.970,33.665,73.010"
 
-print("=== university areas ===")
-uni = overpass(f"[out:json][timeout:60];{UNI};out center tags bb;")["elements"]
+
+def inside(poly, lat, lon):
+    """Ray casting: is the point inside the ring [(lat, lon), ...]?"""
+    c = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        yi, xi = poly[i]
+        yj, xj = poly[j]
+        if (yi > lat) != (yj > lat) and lon < (xj - xi) * (lat - yi) / ((yj - yi) or 1e-12) + xi:
+            c = not c
+        j = i
+    return c
+
+
+print("=== university outlines in", BBOX, "===")
+uni = overpass(f"""[out:json][timeout:60];
+(way["amenity"="university"]({BBOX});relation["amenity"="university"]({BBOX});
+ way["landuse"="education"]({BBOX}););
+out geom tags;""")["elements"]
+rings = []
 for el in uni:
     t = el.get("tags", {})
-    print(el["type"], el["id"], t.get("name"), el.get("bounds"))
+    name = t.get("name", "")
+    ok = ("nust" in name.lower()) or ("national university of sciences" in name.lower())
+    print(el["type"], el["id"], repr(name), "NUST" if ok else "other")
+    if not ok:
+        continue
+    if el["type"] == "way" and el.get("geometry"):
+        rings.append([(g["lat"], g["lon"]) for g in el["geometry"]])
+    for m in el.get("members", []):
+        if m.get("role") == "outer" and m.get("geometry"):
+            rings.append([(g["lat"], g["lon"]) for g in m["geometry"]])
+print("rings:", len(rings), "points:", [len(r) for r in rings])
 
-area_q = f"""[out:json][timeout:120];
-{UNI}->.u;
-.u map_to_area -> .a;
-(
-  nwr(area.a)["name"];
-  nwr(area.a)["entrance"];
-  nwr(area.a)["barrier"="gate"];
-);
-out center tags;"""
-els = overpass(area_q)["elements"]
-mode = "area"
-if len(els) < 20:
-    mode = "bbox-fallback"
-    bbox = "33.625,72.970,33.665,73.010"
-    els = overpass(f"""[out:json][timeout:120];
-(nwr["name"]({bbox});nwr["entrance"]({bbox});nwr["barrier"="gate"]({bbox}););
+print("=== named features ===")
+els = overpass(f"""[out:json][timeout:90];
+(nwr["name"]({BBOX});nwr["entrance"]({BBOX});nwr["barrier"="gate"]({BBOX}););
 out center tags;""")["elements"]
-print(f"=== {len(els)} features ({mode}) ===")
+count = 0
 for el in els:
     lat, lon = point(el)
     if lat is None:
         continue
     t = el.get("tags", {})
     row = {"id": el["type"][0] + str(el["id"]), "name": t.get("name", ""),
-           "lat": round(lat, 6), "lon": round(lon, 6), "tags": {k: t[k] for k in KEEP if k in t}}
+           "lat": round(lat, 6), "lon": round(lon, 6),
+           "in": any(inside(r, lat, lon) for r in rings) if rings else None,
+           "tags": {k: t[k] for k in KEEP if k in t}}
     print("J " + json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+    count += 1
+print(f"=== {count} features ===")
