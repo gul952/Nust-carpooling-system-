@@ -79,12 +79,14 @@ for el in uni:
         if m.get("role") == "outer" and m.get("geometry"):
             rings.append([(g["lat"], g["lon"]) for g in m["geometry"]])
 print("rings:", len(rings), "points:", [len(r) for r in rings])
+print("university-like elements:", len(uni))
 
 print("=== named features ===")
 els = overpass(f"""[out:json][timeout:90];
 (nwr["name"]({BBOX});nwr["entrance"]({BBOX});nwr["barrier"="gate"]({BBOX}););
 out center tags;""")["elements"]
 count = 0
+out = open("features.jsonl", "w", encoding="utf-8")
 for el in els:
     lat, lon = point(el)
     if lat is None:
@@ -94,6 +96,7 @@ for el in els:
            "lat": round(lat, 6), "lon": round(lon, 6),
            "in": any(inside(r, lat, lon) for r in rings) if rings else None,
            "tags": {k: t[k] for k in KEEP if k in t}}
-    print("J " + json.dumps(row, ensure_ascii=False, separators=(",", ":")))
+    out.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     count += 1
-print(f"=== {count} features ===")
+out.close()
+print(f"=== {count} features written to features.jsonl ===")
