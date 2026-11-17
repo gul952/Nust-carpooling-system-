@@ -1,0 +1,120 @@
+{"id":"n67237197","name":"ایچ-11","lat":33.654391,"lon":73.009154,"in":null,"tags":{"name:en":"H-11"}}
+{"id":"n248789061","name":"Golra Mor","lat":33.625053,"lon":72.970165,"in":null,"tags":{"highway":"crossing"}}
+{"id":"n2192126529","name":"Faculty Lounge","lat":33.645396,"lon":72.988501,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n2198465014","name":"C2 ROAD","lat":33.643005,"lon":72.988427,"in":null,"tags":{}}
+{"id":"n2200204230","name":"Concordia 2 Cafe","lat":33.643023,"lon":72.98827,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n2200224153","name":"NUST VILLAS","lat":33.641668,"lon":72.997663,"in":null,"tags":{"building":"house"}}
+{"id":"n2200269370","name":"","lat":33.646142,"lon":72.980572,"in":null,"tags":{"barrier":"gate","access":"yes"}}
+{"id":"n2201295155","name":"CIPS construction","lat":33.645893,"lon":72.98591,"in":null,"tags":{}}
+{"id":"n2505816487","name":"Rumi Hostel","lat":33.645585,"lon":72.992009,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n2781836682","name":"South Edge cafe","lat":33.641748,"lon":72.993737,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n3093742233","name":"Allied Bank Ltd - ATM Only","lat":33.645393,"lon":72.975649,"in":null,"tags":{"amenity":"bank"}}
+{"id":"n4422265789","name":"Allah Ho Restaurant","lat":33.625627,"lon":72.970287,"in":null,"tags":{"amenity":"restaurant","name:en":"Allah Ho Restaurent"}}
+{"id":"n4430279289","name":"Post Office Mosque","lat":33.627443,"lon":72.970915,"in":null,"tags":{"amenity":"place_of_worship","building":"mosque","religion":"muslim"}}
+{"id":"n4728036392","name":"shafi janjua road","lat":33.625352,"lon":72.974777,"in":null,"tags":{"tourism":"viewpoint","name:en":"shafi janjua road"}}
+{"id":"n4728058990","name":"Pakistan Restaurant","lat":33.62551,"lon":72.970476,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n4880262567","name":"Zaiqa Restaurant","lat":33.664995,"lon":72.98994,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n4880262569","name":"Madina Paint & Hardware","lat":33.664579,"lon":72.990259,"in":null,"tags":{"shop":"hardware"}}
+{"id":"n4880262570","name":"عمیر ہونڈا سروس","lat":33.663298,"lon":72.991199,"in":null,"tags":{"amenity":"car_wash","name:en":"Umair Honda Service"}}
+{"id":"n4880262571","name":"چوہدری آٹوز","lat":33.663289,"lon":72.991385,"in":null,"tags":{"shop":"car","name:en":"Chaudary Autos"}}
+{"id":"n4880262572","name":"مسٹر چکن شاپ","lat":33.663187,"lon":72.99131,"in":null,"tags":{"shop":"yes","name:en":"Mr Chicken Shop"}}
+{"id":"n4880262573","name":"سبحان اللہ ہوٹل","lat":33.662896,"lon":72.99151,"in":null,"tags":{"amenity":"cafe","name:en":"Subhanallah Hotel"}}
+{"id":"n4880262574","name":"Awami Hotel & Restaurant","lat":33.662987,"lon":72.991447,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n4880262575","name":"باری آٹوز","lat":33.662143,"lon":72.992066,"in":null,"tags":{"shop":"car","name:en":"Bari Autos"}}
+{"id":"n4880262576","name":"نیا عباسی ہوٹل","lat":33.662289,"lon":72.991974,"in":null,"tags":{"tourism":"hotel","name:en":"New Abbasi Hotel"}}
+{"id":"n4880262577","name":"سہیل آٹوز اور ورک شاپ","lat":33.662747,"lon":72.991832,"in":null,"tags":{"shop":"car_repair","name:en":"Sohail Autos And Work Shop"}}
+{"id":"n4880262578","name":"دار ارقم اسکول","lat":33.660601,"lon":72.993205,"in":null,"tags":{"amenity":"school","name:en":"Dar-e-Arqam School"}}
+{"id":"n4880262579","name":"پزیلا پیزا","lat":33.660426,"lon":72.993303,"in":null,"tags":{"amenity":"restaurant","name:en":"pizzilla pizza"}}
+{"id":"n4880262580","name":"سوپر گرل ریستوراں","lat":33.659475,"lon":72.994221,"in":null,"tags":{"amenity":"restaurant","name:en":"Sooper Grill Restaurant"}}
+{"id":"n4880262581","name":"اعوان الیکٹرک اسٹور","lat":33.659488,"lon":72.994001,"in":null,"tags":{"shop":"electronics","name:en":"Awan Electric Store"}}
+{"id":"n5083536021","name":"ib academy","lat":33.649705,"lon":73.008161,"in":null,"tags":{"office":"company","name:en":"ib academy"}}
+{"id":"n5216159221","name":"gulshan plaza","lat":33.625553,"lon":72.970332,"in":null,"tags":{"shop":"supermarket"}}
+{"id":"n5348544222","name":"Isra Apartments","lat":33.642177,"lon":73.000407,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n5463538298","name":"Exam center","lat":33.642077,"lon":72.983723,"in":null,"tags":{}}
+{"id":"n5669954421","name":"Epic Fish and Shinwari","lat":33.645394,"lon":72.978456,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n5715373324","name":"مکڈونلڈز","lat":33.645298,"lon":72.975764,"in":null,"tags":{"amenity":"fast_food","name:en":"McDonald's"}}
+{"id":"n5763598364","name":"PHA Flats C-Type Apartments","lat":33.664589,"lon":73.001271,"in":null,"tags":{}}
+{"id":"n6153567185","name":"Rayyan boys hostel","lat":33.640964,"lon":72.980579,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n6186141086","name":"ایچ بی ایل پاکستان","lat":33.650633,"lon":72.971362,"in":null,"tags":{"amenity":"bank","short_name":"ایچ بی ایل","name:en":"Habib Bank Limited"}}
+{"id":"n6186153590","name":"Royal Biryani House","lat":33.650881,"lon":72.97154,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n6186153592","name":"Hot N Spicy","lat":33.65024,"lon":72.971142,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n6186154785","name":"Bin Habib Super Store","lat":33.650281,"lon":72.971465,"in":null,"tags":{"shop":"convenience"}}
+{"id":"n6186157085","name":"Awami Resturant","lat":33.650457,"lon":72.970898,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n6186157086","name":"Bakeman","lat":33.650337,"lon":72.971397,"in":null,"tags":{"shop":"convenience"}}
+{"id":"n6186163285","name":"4 Season Foods","lat":33.650027,"lon":72.97083,"in":null,"tags":{"amenity":"restaurant"}}
+{"id":"n6219183586","name":"بسم اللہ سجی ٹیک وے","lat":33.663423,"lon":72.996347,"in":null,"tags":{"amenity":"fast_food","name:en":"Bismillah Sajji Takeaway"}}
+{"id":"n6219183587","name":"اسٹریٹ 14 پیزا","lat":33.66458,"lon":72.995051,"in":null,"tags":{"amenity":"fast_food","name:en":"14 Street Pizza"}}
+{"id":"n6219189985","name":"Bismillah Naan Centre","lat":33.664517,"lon":72.997938,"in":null,"tags":{"shop":"convenience"}}
+{"id":"n6219190085","name":"ویسٹ اینڈ پلازہ","lat":33.661832,"lon":72.998091,"in":null,"tags":{"shop":"supermarket","name:en":"West End Plaza"}}
+{"id":"n6219190086","name":"Jamia Masjid Abu Ayub Ansari","lat":33.66166,"lon":72.99526,"in":null,"tags":{"amenity":"place_of_worship"}}
+{"id":"n6219191986","name":"ماؤنٹ اسٹارٹ اکیڈمی","lat":33.661563,"lon":72.992746,"in":null,"tags":{"amenity":"school","name:en":"Mount Start Academy"}}
+{"id":"n6278647723","name":"Entrance Cafe","lat":33.648714,"lon":72.999594,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n6278729085","name":"Jango","lat":33.639396,"lon":72.988019,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n6278729086","name":"SMME","lat":33.636322,"lon":72.989413,"in":null,"tags":{}}
+{"id":"n6338029385","name":"NPA","lat":33.649765,"lon":73.001564,"in":null,"tags":{"amenity":"police"}}
+{"id":"n6521262008","name":"Hagler Bailly Pakistan (EMA Laboratory)","lat":33.650416,"lon":72.971499,"in":null,"tags":{}}
+{"id":"n6621790686","name":"PHA Apartments  \"D\" Type Flats,  (Sector I-12 Project)","lat":33.627365,"lon":73.004706,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n6640272185","name":"I-12 (PHA Flats)","lat":33.627384,"lon":73.004683,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n6680896289","name":"I-12 (PHA Flats)","lat":33.626956,"lon":73.004736,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n6969161392","name":"Yaseen IQC Home","lat":33.629689,"lon":72.973042,"in":null,"tags":{"amenity":"bar"}}
+{"id":"n7193296985","name":"home","lat":33.625247,"lon":72.974699,"in":null,"tags":{"tourism":"hostel","name:en":"home گہر"}}
+{"id":"n7217872285","name":"Shandoor Boys Hostel","lat":33.649919,"lon":72.976354,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n7292892021","name":"مزار","lat":33.658505,"lon":72.996568,"in":null,"tags":{"amenity":"place_of_worship","building":"encroachment","name:en":"Shrine","religion":"muslim"}}
+{"id":"n7500052685","name":"Electrobes","lat":33.634602,"lon":72.98461,"in":null,"tags":{"shop":"electronics"}}
+{"id":"n7913313555","name":"","lat":33.646056,"lon":72.980641,"in":null,"tags":{"barrier":"gate","access":"yes"}}
+{"id":"n8074834728","name":"South Asian Sourcing Pvt Ltd","lat":33.650777,"lon":72.971555,"in":null,"tags":{"office":"company"}}
+{"id":"n8363177002","name":"جی-12","lat":33.65954,"lon":72.980982,"in":null,"tags":{}}
+{"id":"n8379608917","name":"House 513 , Street 9 Zia Ur Rehman","lat":33.662188,"lon":72.997306,"in":null,"tags":{"tourism":"motel"}}
+{"id":"n8544485961","name":"ghulam hussain flat","lat":33.643395,"lon":72.977043,"in":null,"tags":{"landuse":"residential"}}
+{"id":"n8559730418","name":"PHA Apartments (I-12) N-BLOCK","lat":33.627485,"lon":73.005083,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n8570579979","name":"Iqbal Square","lat":33.645454,"lon":72.985562,"in":null,"tags":{}}
+{"id":"n8951612483","name":"Al-Rashid Associates","lat":33.650594,"lon":72.971628,"in":null,"tags":{"office":"estate_agent"}}
+{"id":"n8951637863","name":"Vise Comm","lat":33.650538,"lon":72.97166,"in":null,"tags":{"office":"Call_Centre"}}
+{"id":"n9182614325","name":"NUST Gate 10","lat":33.646433,"lon":73.001553,"in":null,"tags":{"barrier":"gate"}}
+{"id":"n9182623554","name":"Police Foundation Metro Station","lat":33.663361,"lon":73.008253,"in":null,"tags":{"highway":"bus_stop","ref":"3","operator":"Capital Mass Transit Authority","public_transport":"platform"}}
+{"id":"n9182623575","name":"NUST Metro Bus Station","lat":33.65535,"lon":72.992984,"in":null,"tags":{"highway":"bus_stop","ref":"4","operator":"Capital Mass Transit Authority","public_transport":"platform"}}
+{"id":"n9182623597","name":"G-12 west nust station","lat":33.650022,"lon":72.982486,"in":null,"tags":{"highway":"bus_stop","ref":"5","public_transport":"platform"}}
+{"id":"n9182623600","name":"NUST Metro Bus Station","lat":33.655489,"lon":72.992853,"in":null,"tags":{"highway":"bus_stop","ref":"4","operator":"Capital Mass Transit Authority","public_transport":"platform"}}
+{"id":"n9349088312","name":"ایچ-12","lat":33.643728,"lon":72.991979,"in":null,"tags":{}}
+{"id":"n9349088313","name":"ایچ-13","lat":33.636677,"lon":72.97545,"in":null,"tags":{}}
+{"id":"n9892483611","name":"Noor Lodge","lat":33.64959,"lon":72.976815,"in":null,"tags":{"tourism":"hotel"}}
+{"id":"n9925726786","name":"Najeeb Pharmacy","lat":33.650484,"lon":72.971829,"in":null,"tags":{"amenity":"pharmacy"}}
+{"id":"n9941141107","name":"Najeeb Superstore","lat":33.650529,"lon":72.971808,"in":null,"tags":{"shop":"supermarket"}}
+{"id":"n9941191125","name":"Nasir Auto Repair","lat":33.655254,"lon":72.972032,"in":null,"tags":{"shop":"car_repair","operator":"Nasir"}}
+{"id":"n9942287872","name":"Al Falah Car Wash","lat":33.655401,"lon":72.972025,"in":null,"tags":{"amenity":"car_wash"}}
+{"id":"n9948211672","name":"Gate-01","lat":33.648993,"lon":72.99898,"in":null,"tags":{}}
+{"id":"n9950185931","name":"Book Street Book Store","lat":33.650335,"lon":72.971333,"in":null,"tags":{"shop":"books"}}
+{"id":"n9950203076","name":"Carwaan Tyres Decoration workshop","lat":33.656105,"lon":72.971143,"in":null,"tags":{"shop":"tyres"}}
+{"id":"n9950203077","name":"Supex Wheel Alignment","lat":33.655048,"lon":72.971985,"in":null,"tags":{"shop":"car_repair"}}
+{"id":"n10153853634","name":"Amna Hostel","lat":33.644002,"lon":72.995217,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n10250742011","name":"تاج علی ہاؤس مرآبادی","lat":33.664747,"lon":72.989246,"in":null,"tags":{"name:en":"Taj Ali House Merabadi"}}
+{"id":"n10702474633","name":"NUST Security CheckPost","lat":33.645969,"lon":72.980126,"in":null,"tags":{}}
+{"id":"n10702572913","name":"Medical School","lat":33.648584,"lon":72.994856,"in":null,"tags":{}}
+{"id":"n10825687204","name":"G-12 West nust station","lat":33.649907,"lon":72.982583,"in":null,"tags":{"highway":"bus_stop","ref":"5","public_transport":"platform"}}
+{"id":"n10825690520","name":"Police Foundation Metro Station","lat":33.663476,"lon":73.008178,"in":null,"tags":{"highway":"bus_stop","ref":"3","operator":"Capital Mass Transit Authority","public_transport":"platform"}}
+{"id":"n11201331123","name":"زون 1","lat":33.661646,"lon":72.986867,"in":null,"tags":{"name:en":"Zone 1"}}
+{"id":"n11242321135","name":"Rector House","lat":33.64311,"lon":72.995535,"in":null,"tags":{}}
+{"id":"n11271491210","name":"Hostel","lat":33.641038,"lon":72.980445,"in":null,"tags":{}}
+{"id":"n11827023369","name":"Taj Ali's House (New)","lat":33.664225,"lon":72.987642,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n12736736612","name":"NUST Metro Bus Station North","lat":33.656881,"lon":72.992853,"in":null,"tags":{"highway":"bus_stop","public_transport":"platform"}}
+{"id":"n12736736613","name":"NUST Metro Bus Station South","lat":33.656021,"lon":72.99462,"in":null,"tags":{"highway":"bus_stop","public_transport":"platform"}}
+{"id":"n13124408501","name":"NUST Gate no. 2, H-12, Islamabad","lat":33.646101,"lon":72.98058,"in":null,"tags":{"amenity":"university"}}
+{"id":"n13124408601","name":"Dreamland Hostel","lat":33.643467,"lon":72.977179,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n13124880201","name":"SECCS","lat":33.642864,"lon":72.990209,"in":null,"tags":{"amenity":"school"}}
+{"id":"n13130495601","name":"Gate 16 NUST","lat":33.642964,"lon":72.988862,"in":null,"tags":{"amenity":"university"}}
+{"id":"n13130545201","name":"SNS Old Building","lat":33.636845,"lon":72.990216,"in":null,"tags":{"amenity":"school"}}
+{"id":"n13142988701","name":"NUST Gate 15","lat":33.642092,"lon":72.985711,"in":null,"tags":{"amenity":"university"}}
+{"id":"n13155069201","name":"NUST Gate 4","lat":33.641065,"lon":72.983672,"in":null,"tags":{"amenity":"university"}}
+{"id":"n13155069301","name":"NUST Gate","lat":33.642547,"lon":72.982567,"in":null,"tags":{"amenity":"university"}}
+{"id":"n13155098601","name":"Coffee Lounge","lat":33.647575,"lon":72.990839,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n13202409529","name":"Karyana store","lat":33.635485,"lon":72.984886,"in":null,"tags":{"shop":"yes"}}
+{"id":"n13274059601","name":"Federal Insurance Ombudsman Regional Office","lat":33.659885,"lon":72.996806,"in":null,"tags":{"amenity":"courthouse"}}
+{"id":"n13275345001","name":"Federal Insurance Ombudsman Regional Office Islamabad","lat":33.659905,"lon":72.996822,"in":null,"tags":{"amenity":"courthouse"}}
+{"id":"n13382677238","name":"PHA Flats C-Type","lat":33.660708,"lon":72.994268,"in":null,"tags":{"landuse":"residential"}}
+{"id":"n13410174703","name":"Maryam Mess","lat":33.643876,"lon":72.994698,"in":null,"tags":{"amenity":"fast_food"}}
+{"id":"n13410243119","name":"C3 Cafe","lat":33.641862,"lon":72.993859,"in":null,"tags":{"amenity":"cafe"}}
+{"id":"n13512491583","name":"Shawarma Ladz","lat":33.647764,"lon":72.990669,"in":null,"tags":{"amenity":"fast_food"}}
+{"id":"n13512491584","name":"SCME Faculty Parking","lat":33.648522,"lon":72.993194,"in":null,"tags":{"amenity":"parking"}}
+{"id":"n13512491585","name":"NUST Trail","lat":33.647936,"lon":72.996741,"in":null,"tags":{"leisure":"park"}}
+{"id":"n13512491586","name":"NSTP Parking","lat":33.645908,"lon":72.996958,"in":null,"tags":{"amenity":"parking"}}
+{"id":"n13514244369","name":"IESE Parking","lat":33.647721,"lon":72.989028,"in":null,"tags":{"amenity":"parking"}}
