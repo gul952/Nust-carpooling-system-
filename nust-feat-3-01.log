@@ -1,0 +1,120 @@
+{"id":"n13514244370","name":"Sada Student Parking","lat":33.646551,"lon":72.989071,"in":null,"tags":{"amenity":"parking"}}
+{"id":"n13514244371","name":"NBS Ground","lat":33.645641,"lon":72.989934,"in":null,"tags":{"amenity":"school"}}
+{"id":"n13514244372","name":"NBS Parking","lat":33.645096,"lon":72.991173,"in":null,"tags":{"amenity":"parking"}}
+{"id":"n13571780606","name":"Rector house","lat":33.643104,"lon":72.994932,"in":null,"tags":{"leisure":"park"}}
+{"id":"n13656605201","name":"Galaxy Boys Hostsel","lat":33.641888,"lon":72.979568,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n13799992362","name":"Sky Girls Hostel (Sector B)","lat":33.629893,"lon":72.974163,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"n13807525301","name":"PHA Flats C-Type","lat":33.664587,"lon":73.001266,"in":null,"tags":{"tourism":"apartment"}}
+{"id":"n14376761701","name":"Hairdresser","lat":33.663003,"lon":72.987498,"in":null,"tags":{"shop":"hairdresser","name:en":"Muzammil Barber shop"}}
+{"id":"n14376761702","name":"LALA General Store","lat":33.662497,"lon":72.987795,"in":null,"tags":{"shop":"convenience"}}
+{"id":"n14376761801","name":"LALA General Store","lat":33.662511,"lon":72.987758,"in":null,"tags":{"shop":"convenience"}}
+{"id":"w6356199","name":"اسٹریٹ 10","lat":33.662942,"lon":72.994269,"in":null,"tags":{"highway":"residential","name:en":"Street 10"}}
+{"id":"w8104015","name":"اسٹریٹ 6","lat":33.662208,"lon":72.994355,"in":null,"tags":{"highway":"residential","name:en":"Street 6"}}
+{"id":"w8573337","name":"Golra Road","lat":33.633248,"lon":72.967351,"in":null,"tags":{"highway":"secondary"}}
+{"id":"w8893403","name":"سرینگر ہائی وے","lat":33.663057,"lon":73.006204,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+{"id":"w9263778","name":"اسٹریٹ 3","lat":33.661233,"lon":72.993829,"in":null,"tags":{"highway":"residential","name:en":"Street 3"}}
+{"id":"w9894057","name":"AK Brohi Road","lat":33.664666,"lon":73.000692,"in":null,"tags":{"highway":"tertiary"}}
+{"id":"w9894098","name":"اسٹریٹ 2","lat":33.662849,"lon":72.999643,"in":null,"tags":{"highway":"residential","name:en":"Street 2"}}
+{"id":"w10316050","name":"سرینگر ہائی وے","lat":33.648163,"lon":72.977892,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+{"id":"w10655555","name":"اسٹریٹ 5","lat":33.662516,"lon":72.996343,"in":null,"tags":{"highway":"residential","name:en":"Street 5"}}
+{"id":"w11704411","name":"Faqir Aipee Road","lat":33.658002,"lon":73.00916,"in":null,"tags":{"highway":"secondary"}}
+{"id":"w12523956","name":"سروس روڈ ویسٹ جی-11","lat":33.665067,"lon":72.989923,"in":null,"tags":{"highway":"secondary","name:en":"Service Road West G-11"}}
+{"id":"w19848984","name":"جی-11/1","lat":33.663058,"lon":72.995869,"in":null,"tags":{"name:en":"G-11/1","landuse":"residential"}}
+{"id":"w19848994","name":"جی-11/4","lat":33.667327,"lon":73.005122,"in":null,"tags":{"name:en":"G-11/4","landuse":"residential"}}
+{"id":"w19885886","name":"سرینگر ہائی وے","lat":33.664414,"lon":73.009605,"in":null,"tags":{"highway":"trunk","ref":"E-75","name:en":"Srinagar Highway"}}
+{"id":"w23031237","name":"Street 148","lat":33.665309,"lon":73.003048,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031385","name":"Street 155","lat":33.664241,"lon":73.000101,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031387","name":"Street 160","lat":33.663486,"lon":72.998947,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031391","name":"Street 157","lat":33.662965,"lon":72.998905,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031398","name":"Street 154","lat":33.664482,"lon":72.998339,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031413","name":"Street 156","lat":33.664305,"lon":72.998869,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031414","name":"Street 161","lat":33.663384,"lon":72.997965,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031444","name":"Street 158","lat":33.662958,"lon":72.997624,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031448","name":"Street 159","lat":33.662768,"lon":72.998409,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031450","name":"Street 163","lat":33.663689,"lon":72.997737,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031453","name":"Street 162","lat":33.664518,"lon":72.999302,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031469","name":"Street 167","lat":33.665474,"lon":72.997595,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031504","name":"Street 157","lat":33.664776,"lon":72.997578,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031507","name":"Street 156","lat":33.664978,"lon":72.998367,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031508","name":"Street 166","lat":33.664729,"lon":72.996959,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031519","name":"Street 172","lat":33.665143,"lon":72.996286,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23031573","name":"اسٹریٹ 2","lat":33.660832,"lon":72.995831,"in":null,"tags":{"highway":"residential","name:en":"Street 2"}}
+{"id":"w23031596","name":"اسٹریٹ 7","lat":33.662169,"lon":72.995619,"in":null,"tags":{"highway":"residential","name:en":"Street 7"}}
+{"id":"w23033733","name":"اسٹریٹ 22","lat":33.665636,"lon":72.992246,"in":null,"tags":{"highway":"residential","name:en":"Street 22"}}
+{"id":"w23033739","name":"اسٹریٹ 14","lat":33.664344,"lon":72.992296,"in":null,"tags":{"highway":"residential","name:en":"Street 14"}}
+{"id":"w23033743","name":"اسٹریٹ 17","lat":33.66495,"lon":72.992191,"in":null,"tags":{"highway":"residential","name:en":"Street 17"}}
+{"id":"w23033748","name":"اسٹریٹ 13","lat":33.664012,"lon":72.99255,"in":null,"tags":{"highway":"residential","name:en":"Street 13"}}
+{"id":"w23033753","name":"اسٹریٹ 19","lat":33.665607,"lon":72.994327,"in":null,"tags":{"highway":"residential","name:en":"Street 19"}}
+{"id":"w23033754","name":"اسٹریٹ 18","lat":33.664914,"lon":72.993008,"in":null,"tags":{"highway":"residential","name:en":"Street 18"}}
+{"id":"w23033756","name":"اسٹریٹ 15","lat":33.664508,"lon":72.991783,"in":null,"tags":{"highway":"residential","name:en":"Street 15"}}
+{"id":"w23033795","name":"Street 125","lat":33.66407,"lon":73.003838,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23033801","name":"اسٹریٹ 4","lat":33.66099,"lon":72.994755,"in":null,"tags":{"highway":"residential","name:en":"Street 4"}}
+{"id":"w23033809","name":"اسٹریٹ 11","lat":33.664009,"lon":72.99347,"in":null,"tags":{"highway":"residential","name:en":"Street 11"}}
+{"id":"w23033814","name":"اسٹریٹ 16","lat":33.664811,"lon":72.991551,"in":null,"tags":{"highway":"residential","name:en":"Street 16"}}
+{"id":"w23033818","name":"Street 165","lat":33.664423,"lon":72.997188,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23033827","name":"Street 157","lat":33.66381,"lon":72.998307,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23033829","name":"Street 161","lat":33.664026,"lon":72.999203,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23033858","name":"Street 159","lat":33.66341,"lon":72.999647,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23037848","name":"Street 158","lat":33.664287,"lon":72.996629,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23037850","name":"Street 166","lat":33.665371,"lon":72.998198,"in":null,"tags":{"highway":"residential"}}
+{"id":"w23037853","name":"اسٹریٹ 13","lat":33.664776,"lon":72.994017,"in":null,"tags":{"highway":"residential","name:en":"Street 13"}}
+{"id":"w23037854","name":"اسٹریٹ 14","lat":33.665115,"lon":72.993764,"in":null,"tags":{"highway":"residential","name:en":"Street 14"}}
+{"id":"w23037856","name":"اسٹریٹ 5","lat":33.661665,"lon":72.994765,"in":null,"tags":{"highway":"residential","name:en":"Street 5"}}
+{"id":"w23037857","name":"اسٹریٹ 6","lat":33.663047,"lon":72.995948,"in":null,"tags":{"highway":"residential","name:en":"Street 6"}}
+{"id":"w23037859","name":"اسٹریٹ 1","lat":33.662123,"lon":73.000133,"in":null,"tags":{"highway":"residential","name:en":"Street 1","access":"no"}}
+{"id":"w23039367","name":"اسٹریٹ 12","lat":33.665414,"lon":72.990354,"in":null,"tags":{"highway":"residential","name:en":"Street 12"}}
+{"id":"w23049022","name":"3 AK Brohi Rd","lat":33.654421,"lon":73.011734,"in":null,"tags":{"highway":"tertiary"}}
+{"id":"w23052177","name":"اسٹریٹ 9","lat":33.661972,"lon":72.996746,"in":null,"tags":{"highway":"residential","name:en":"Street 9"}}
+{"id":"w23056048","name":"Golra Road","lat":33.623467,"lon":72.970305,"in":null,"tags":{"highway":"secondary"}}
+{"id":"w23554383","name":"AK Brohi Road","lat":33.664741,"lon":73.000834,"in":null,"tags":{"highway":"tertiary"}}
+{"id":"w23557083","name":"اسٹریٹ 12","lat":33.664026,"lon":72.991395,"in":null,"tags":{"highway":"residential","name:en":"Street 12"}}
+{"id":"w23557499","name":"اسٹریٹ 8","lat":33.663851,"lon":72.996351,"in":null,"tags":{"highway":"tertiary","name:en":"Street 8"}}
+{"id":"w23557506","name":"Public Park","lat":33.663697,"lon":72.999089,"in":null,"tags":{"leisure":"playground"}}
+{"id":"w27728299","name":"Street 165","lat":33.655824,"lon":72.969583,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728410","name":"Street 161","lat":33.65517,"lon":72.970027,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728411","name":"Street 160","lat":33.65418,"lon":72.96989,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728415","name":"Street 687","lat":33.653566,"lon":72.969992,"in":null,"tags":{"highway":"tertiary"}}
+{"id":"w27728423","name":"G13 Link Road","lat":33.660618,"lon":72.972305,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728442","name":"Street 786","lat":33.648658,"lon":72.968949,"in":null,"tags":{"highway":"tertiary","alt_name":"Street 786"}}
+{"id":"w27728525","name":"Street 149","lat":33.650633,"lon":72.970845,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728526","name":"Street 146","lat":33.648905,"lon":72.970239,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728530","name":"Street 145","lat":33.649034,"lon":72.97168,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728531","name":"Street 786","lat":33.648724,"lon":72.96908,"in":null,"tags":{"highway":"tertiary","alt_name":"Street 786"}}
+{"id":"w27728534","name":"Street 139","lat":33.64726,"lon":72.970588,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728544","name":"Street 141","lat":33.648742,"lon":72.972313,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728546","name":"Street 136","lat":33.647817,"lon":72.973072,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728547","name":"Street 139","lat":33.648299,"lon":72.972633,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728593","name":"Street 138","lat":33.649572,"lon":72.972675,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728596","name":"Street 144","lat":33.650258,"lon":72.972878,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728609","name":"Street 154","lat":33.65234,"lon":72.970541,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728613","name":"Street 155","lat":33.652601,"lon":72.971039,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728616","name":"Street 156","lat":33.652106,"lon":72.971016,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728617","name":"Street 158","lat":33.65269,"lon":72.971688,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728641","name":"Street 152","lat":33.652315,"lon":72.969583,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728647","name":"Street 148","lat":33.65009,"lon":72.969577,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728650","name":"Street 150","lat":33.650649,"lon":72.969697,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728651","name":"Street 137","lat":33.649561,"lon":72.971046,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728655","name":"Street 151","lat":33.6514,"lon":72.969161,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728656","name":"Street 687","lat":33.653419,"lon":72.969982,"in":null,"tags":{"highway":"tertiary"}}
+{"id":"w27728684","name":"Street 153","lat":33.651835,"lon":72.970094,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728758","name":"Street 143","lat":33.650929,"lon":72.972838,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728798","name":"Saif Road","lat":33.653167,"lon":72.979949,"in":null,"tags":{"highway":"residential"}}
+{"id":"w27728903","name":"سروس روڈ ویسٹ جی-11","lat":33.662399,"lon":72.981469,"in":null,"tags":{"highway":"tertiary","name:en":"Service Road West G-11"}}
+{"id":"w28485677","name":"Faqir Aipee Road","lat":33.654955,"lon":73.011197,"in":null,"tags":{"highway":"secondary"}}
+{"id":"w208827279","name":"ASAB","lat":33.646364,"lon":72.987861,"in":null,"tags":{"amenity":"university","building":"school","official_name":"Atta ur Rahman School of Applied Biosciences"}}
+{"id":"w208959445","name":"NUST Ibrahim Mess","lat":33.645316,"lon":72.988389,"in":null,"tags":{"building":"yes"}}
+{"id":"w208960114","name":"Masjid-e-Rehmat","lat":33.644047,"lon":72.985989,"in":null,"tags":{"building":"mosque"}}
+{"id":"w208960115","name":"IGIS Road","lat":33.645861,"lon":72.98773,"in":null,"tags":{"highway":"service"}}
+{"id":"w208960605","name":"Rumi hostels","lat":33.643088,"lon":72.986001,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"w208966637","name":"SCME Canteen","lat":33.64941,"lon":72.993524,"in":null,"tags":{"amenity":"public_building","building":"yes"}}
+{"id":"w208966900","name":"Concordia-1","lat":33.646496,"lon":72.990236,"in":null,"tags":{"amenity":"cafe","building":"yes"}}
+{"id":"w208968723","name":"Innovation Drive","lat":33.64317,"lon":72.983818,"in":null,"tags":{"highway":"unclassified"}}
+{"id":"w208969441","name":"IAEC","lat":33.644091,"lon":72.987781,"in":null,"tags":{"building":"university"}}
+{"id":"w209090692","name":"Attar Hostel Area","lat":33.640011,"lon":72.98926,"in":null,"tags":{"landuse":"residential"}}
+{"id":"w209090693","name":"Attar 1","lat":33.639877,"lon":72.989279,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"w209090803","name":"Ghazali 1","lat":33.640129,"lon":72.987917,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"w209091615","name":"Ghazali Hostel Area","lat":33.64041,"lon":72.987701,"in":null,"tags":{"landuse":"residential"}}
+{"id":"w209091616","name":"Ghazali 2","lat":33.640598,"lon":72.98756,"in":null,"tags":{"tourism":"hostel"}}
+{"id":"w209093819","name":"Short Cut","lat":33.641209,"lon":72.98935,"in":null,"tags":{"highway":"footway"}}
+{"id":"w209093821","name":"Attar Hostels Road","lat":33.639916,"lon":72.988405,"in":null,"tags":{"highway":"service"}}
+{"id":"w209141896","name":"NUST Main Office","lat":33.642552,"lon":72.993074,"in":null,"tags":{"building":"university","building:levels":"4"}}
