@@ -16,8 +16,15 @@ jobs:
         run: |
           set -o pipefail
           python3 scripts/osm-nust-export.py 2>&1 | tee run.log
-      - name: Publish log
+      - name: Publish summary and features
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/publish-log.py "nust-export-${{ github.run_number }}" run.log
+        run: |
+          python3 scripts/publish-log.py "nust-summary-${{ github.run_number }}" run.log
+          if [ -f features.jsonl ]; then
+            split -l 120 -d features.jsonl feat-part-
+            for f in feat-part-*; do
+              python3 scripts/publish-log.py "nust-feat-${{ github.run_number }}-${f#feat-part-}" "$f"
+            done
+          fi
