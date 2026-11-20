@@ -6,6 +6,7 @@ import {
   REGION_BOUNDS,
   RETIRED_PLACE_CODES,
 } from "../prisma/seed-data";
+import { NUST_EXTRA_PLACES } from "../prisma/seed-nust-places";
 
 const km = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
   Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 92.5);
@@ -53,9 +54,17 @@ describe("seed data integrity", () => {
 describe("NUST campus places", () => {
   const campus = PLACES.filter((p) => p.kind !== "SECTOR");
 
-  it("has the mapped gates (1, 2, 4, 10) and no invented ones", () => {
+  it("has the mapped gates (1, 2, 4, 10, 15, 16) and no invented ones", () => {
+    // Every gate here is a named gate in OpenStreetMap; do not add one from memory.
     const gates = PLACES.filter((p) => p.kind === "NUST_GATE").map((p) => p.code);
-    expect(gates.sort()).toEqual(["GATE_1", "GATE_10", "GATE_2", "GATE_4"]);
+    expect(gates.sort()).toEqual([
+      "GATE_1",
+      "GATE_10",
+      "GATE_15",
+      "GATE_16",
+      "GATE_2",
+      "GATE_4",
+    ]);
   });
 
   it("has a place for every H-12 school the plan mentions", () => {
@@ -114,5 +123,72 @@ describe("verification flags", () => {
       "SECTOR_G-14/2",
       "SECTOR_G-14/3",
     ]);
+  });
+});
+
+describe("the extra NUST places curated from OpenStreetMap", () => {
+  const extra = NUST_EXTRA_PLACES;
+  const norm = (n: string) =>
+    n
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+
+  it("adds a substantial list, all marked as taken from OpenStreetMap data", () => {
+    expect(extra.length).toBeGreaterThanOrEqual(60);
+    for (const p of extra) expect(p.verified, p.code).toBe(true);
+  });
+
+  it("only uses campus kinds, never a department (those must match real departments)", () => {
+    for (const p of extra)
+      expect(["NUST_LANDMARK", "NUST_GATE"], p.code).toContain(p.kind);
+  });
+
+  it("has unique codes and unique names across the whole list", () => {
+    const all = PLACES.filter((p) => p.kind !== "SECTOR");
+    expect(new Set(all.map((p) => p.code)).size).toBe(all.length);
+    expect(new Set(all.map((p) => norm(p.name))).size).toBe(all.length);
+  });
+
+  it("keeps every extra place on or next to the campus", () => {
+    for (const p of extra) {
+      const north = p.name.includes("Metro Bus Station") ? 33.66 : 33.653;
+      expect(p.lat, p.code).toBeGreaterThanOrEqual(33.632);
+      expect(p.lat, p.code).toBeLessThanOrEqual(north);
+      expect(p.lng, p.code).toBeGreaterThanOrEqual(72.981);
+      expect(p.lng, p.code).toBeLessThanOrEqual(73.001);
+    }
+  });
+
+  it("has plain, readable names (no markup, no stray characters, sensible length)", () => {
+    for (const p of extra) {
+      expect(p.name, p.code).toMatch(/^[A-Za-z0-9 ()&',.\-/]+$/);
+      expect(p.name.length, p.code).toBeGreaterThan(2);
+      expect(p.name.length, p.code).toBeLessThanOrEqual(60);
+      expect(p.name, p.code).toBe(p.name.trim());
+    }
+  });
+
+  it("covers what students actually name: hostels, food, sport, institutes and the library area", () => {
+    const names = extra.map((p) => p.name).join("|");
+    for (const word of [
+      "Hostel",
+      "Mess",
+      "Cafe",
+      "Ground",
+      "Court",
+      "Swimming Pool",
+      "RIMMS",
+      "IAEC",
+      "Masjid",
+    ])
+      expect(names, word).toContain(word);
+  });
+
+  it("leaves out roads, car parks, lawns and private housing", () => {
+    for (const p of extra)
+      expect(p.name, p.code).not.toMatch(
+        /street|road|avenue|parking|\blawn\b(?! tennis)|apartment|residences|plaza|tower/i,
+      );
   });
 });

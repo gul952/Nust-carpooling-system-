@@ -39,6 +39,10 @@ Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) 
 
 Students register with a NUST ID and email, say whether they offer or find rides, create a regular or one-time trip, and see anonymous matches. One side requests, the other accepts, and that confirms the carpool and reveals both profiles. Administrators (emails in `ADMIN_EMAILS`) search profiles and send pairings that both students must accept. Details: [`docs/REQUESTS.md`](docs/REQUESTS.md), [`docs/DASHBOARD.md`](docs/DASHBOARD.md), [`docs/ADMIN.md`](docs/ADMIN.md).
 
+## Maps and places
+
+Maps, place search and many place names are (c) OpenStreetMap contributors, ODbL (<https://www.openstreetmap.org/copyright>). See [`docs/LOCATIONS.md`](docs/LOCATIONS.md).
+
 ## Security and launch
 
 [`docs/SECURITY.md`](docs/SECURITY.md) explains the protections and what is not covered. [`docs/LAUNCH.md`](docs/LAUNCH.md) is the checklist to go live.
