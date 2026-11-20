@@ -3,6 +3,15 @@ name: Data · OSM NUST export
 # network and publishes them to the ci-logs branch. Data (c) OpenStreetMap contributors (ODbL).
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: "Export script in scripts/"
+        required: true
+        default: "osm-nust-export.py"
+        type: choice
+        options:
+          - osm-nust-export.py
+          - osm-areas-export.py
 
 permissions:
   contents: write
@@ -15,7 +24,7 @@ jobs:
       - name: Query Overpass
         run: |
           set -o pipefail
-          python3 scripts/osm-nust-export.py 2>&1 | tee run.log
+          python3 scripts/${{ inputs.script }} 2>&1 | tee run.log
       - name: Publish summary and features
         if: always()
         env:
