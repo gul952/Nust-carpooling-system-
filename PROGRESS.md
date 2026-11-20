@@ -214,6 +214,14 @@ Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limi
 - **Forgot password** (decisions 125 to 127, `docs/AUTH.md`): new table `PasswordReset` (migration `add_password_reset`, **to be applied with DB · Deploy**), two pages, two routes, a "Forgot your password?" link on login. 14 tests, three mutation checks, and a live HTTP run (identical answers for known and unknown emails, email sent after the reply, code works once, wrong code and unknown email give the same error, old sessions signed out, old password refused, new one accepted, per-email limit).
 - **Finished events stop matching** (decision 128, `docs/MATCHING.md` section 10): found while reviewing the plan's concert example; fixed centrally in the engine adapter, with tests that pin the clock.
 
+## Owner's answers applied (round 2)
+
+- **No double booking** (decision 130, `docs/REQUESTS.md`): a seeker cannot hold two confirmed carpools covering the same direction and day; requesting and confirming are both refused; switching means withdrawing the confirmed one, which frees the seat and emails the provider by name (decision 131). 11 tests, plus a mutation check.
+- **Admins no longer see fares** (decision 129).
+- **Seats stay 1 to 6; login lasts 30 days.**
+- **Map search and more places** (decisions 132 to 135, `docs/LOCATIONS.md`): a search box above the map (our sectors and NUST places instantly, plus OpenStreetMap's search for anywhere in Islamabad and Rawalpindi), then drag the pin to the exact spot; **73 more NUST places** from OpenStreetMap (104 on the campus list); a filter for the long campus list. Google Maps is not used because it needs a card. 14 tests on the search logic and 7 on the new place data. **Not verified in a real browser or on a phone**: how the search box, the results list and the pin look and behave, and whether OpenStreetMap's public search answers from a student's browser (it is designed to; the sandbox cannot reach it). The new places must be seeded into Neon (DB · Deploy with seed on).
+- The design is left for later, as the owner said.
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, plus the owner's design, which is applied last.

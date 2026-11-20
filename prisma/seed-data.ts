@@ -13,6 +13,8 @@
  * Sector centres are the centre of the mapped area, good for relative distances.
  */
 
+import { NUST_EXTRA_PLACES } from "./seed-nust-places";
+
 export type PlaceKind = "SECTOR" | "NUST_GATE" | "NUST_DEPARTMENT" | "NUST_LANDMARK";
 
 export type PlaceSeed = {
@@ -264,6 +266,7 @@ export const PLACES: PlaceSeed[] = [
   ...NUST_GATES,
   ...NUST_DEPARTMENTS,
   ...NUST_LANDMARKS,
+  ...NUST_EXTRA_PLACES,
 ];
 
 /**

@@ -1,0 +1,219 @@
+[
+  {
+    "code": "GATE_1",
+    "kind": "NUST_GATE",
+    "name": "Gate 1",
+    "lat": 33.64898,
+    "lng": 72.99904
+  },
+  {
+    "code": "GATE_2",
+    "kind": "NUST_GATE",
+    "name": "Gate 2",
+    "lat": 33.6461,
+    "lng": 72.98058
+  },
+  {
+    "code": "GATE_4",
+    "kind": "NUST_GATE",
+    "name": "Gate 4",
+    "lat": 33.64107,
+    "lng": 72.98367
+  },
+  {
+    "code": "GATE_10",
+    "kind": "NUST_GATE",
+    "name": "Gate 10",
+    "lat": 33.64643,
+    "lng": 73.00155
+  },
+  {
+    "code": "DEPT_SEECS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SEECS",
+    "lat": 33.6423,
+    "lng": 72.99033
+  },
+  {
+    "code": "DEPT_SMME",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SMME",
+    "lat": 33.63618,
+    "lng": 72.98939
+  },
+  {
+    "code": "DEPT_SCEE",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SCEE",
+    "lat": 33.6407,
+    "lng": 72.98524
+  },
+  {
+    "code": "DEPT_NICE",
+    "kind": "NUST_DEPARTMENT",
+    "name": "NICE",
+    "lat": 33.6407,
+    "lng": 72.98524
+  },
+  {
+    "code": "DEPT_IESE",
+    "kind": "NUST_DEPARTMENT",
+    "name": "IESE",
+    "lat": 33.6479,
+    "lng": 72.98972
+  },
+  {
+    "code": "DEPT_NIT",
+    "kind": "NUST_DEPARTMENT",
+    "name": "NIT",
+    "lat": 33.64048,
+    "lng": 72.98467
+  },
+  {
+    "code": "DEPT_IGIS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "IGIS",
+    "lat": 33.64499,
+    "lng": 72.98827
+  },
+  {
+    "code": "DEPT_SCME",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SCME",
+    "lat": 33.6491,
+    "lng": 72.99303
+  },
+  {
+    "code": "DEPT_SINES",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SINES",
+    "lat": 33.64611,
+    "lng": 72.99787
+  },
+  {
+    "code": "DEPT_NBS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "NBS",
+    "lat": 33.6441,
+    "lng": 72.99134
+  },
+  {
+    "code": "DEPT_S3H",
+    "kind": "NUST_DEPARTMENT",
+    "name": "S3H",
+    "lat": 33.64436,
+    "lng": 72.993
+  },
+  {
+    "code": "DEPT_SADA",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SADA",
+    "lat": 33.64597,
+    "lng": 72.98881
+  },
+  {
+    "code": "DEPT_SNS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "SNS",
+    "lat": 33.63684,
+    "lng": 72.99022
+  },
+  {
+    "code": "DEPT_ASAB",
+    "kind": "NUST_DEPARTMENT",
+    "name": "ASAB",
+    "lat": 33.64636,
+    "lng": 72.98786
+  },
+  {
+    "code": "DEPT_NLS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "NLS",
+    "lat": 33.6437,
+    "lng": 72.99249
+  },
+  {
+    "code": "DEPT_NSHS",
+    "kind": "NUST_DEPARTMENT",
+    "name": "NSHS",
+    "lat": 33.64822,
+    "lng": 72.99494
+  },
+  {
+    "code": "LM_CENTRAL_LIBRARY",
+    "kind": "NUST_LANDMARK",
+    "name": "Central Library",
+    "lat": 33.64204,
+    "lng": 72.99251
+  },
+  {
+    "code": "LM_HQ",
+    "kind": "NUST_LANDMARK",
+    "name": "NUST Headquarters (Main Office)",
+    "lat": 33.64255,
+    "lng": 72.99307
+  },
+  {
+    "code": "LM_AUDITORIUM",
+    "kind": "NUST_LANDMARK",
+    "name": "NUST Auditorium",
+    "lat": 33.64328,
+    "lng": 72.99324
+  },
+  {
+    "code": "LM_SPORTS_COMPLEX",
+    "kind": "NUST_LANDMARK",
+    "name": "Sports Complex",
+    "lat": 33.64126,
+    "lng": 72.9956
+  },
+  {
+    "code": "LM_C1",
+    "kind": "NUST_LANDMARK",
+    "name": "Concordia 1 (C-1)",
+    "lat": 33.6465,
+    "lng": 72.99024
+  },
+  {
+    "code": "LM_C2",
+    "kind": "NUST_LANDMARK",
+    "name": "Concordia 2 (C-2)",
+    "lat": 33.643,
+    "lng": 72.98812
+  },
+  {
+    "code": "LM_C3",
+    "kind": "NUST_LANDMARK",
+    "name": "C-3 Cafe",
+    "lat": 33.64186,
+    "lng": 72.99386
+  },
+  {
+    "code": "LM_C4",
+    "kind": "NUST_LANDMARK",
+    "name": "C-4 Cafe",
+    "lat": 33.63572,
+    "lng": 72.98906
+  },
+  {
+    "code": "LM_NSTP",
+    "kind": "NUST_LANDMARK",
+    "name": "NUST Science & Technology Park (NSTP)",
+    "lat": 33.64622,
+    "lng": 72.99644
+  },
+  {
+    "code": "LM_MEDICAL_CENTER",
+    "kind": "NUST_LANDMARK",
+    "name": "NUST Medical Center",
+    "lat": 33.64412,
+    "lng": 72.99787
+  },
+  {
+    "code": "LM_METRO",
+    "kind": "NUST_LANDMARK",
+    "name": "NUST Metro Station",
+    "lat": 33.65535,
+    "lng": 72.99298
+  }
+]
