@@ -1,0 +1,120 @@
+{"g":"area","id":"n458337738","name":"Gulzar-e-Quaid","lat":33.598912,"lon":73.130041,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2442152283","name":"Lalazar","lat":33.570851,"lon":73.060713,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442157540","name":"Askari 14","lat":33.542109,"lon":73.066985,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442157547","name":"MORGAH","lat":33.554601,"lon":73.089348,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442348567","name":"GAWALMANDI","lat":33.606757,"lon":73.056877,"tags":{"place":"locality","addr:city":"راولپنڈی"}}
+{"g":"area","id":"n2454988299","name":"Lalazar","lat":33.56836,"lon":73.055093,"tags":{"place":"locality","addr:city":"راولپنڈی"}}
+{"g":"area","id":"n2642083734","name":"Airport Housing Society","lat":33.594102,"lon":73.130739,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2642087227","name":"Fazal Town Phase 1","lat":33.603355,"lon":73.118102,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2642087229","name":"Fazal Town Phase 2","lat":33.60564,"lon":73.10953,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2670277308","name":"Ghauri Town","lat":33.802215,"lon":72.750124,"tags":{"place":"suburb"}}
+{"g":"area","id":"n2691454100","name":"Naval Anchorage","lat":33.569581,"lon":73.195919,"tags":{"place":"suburb"}}
+{"g":"area","id":"n2944484963","name":"Raja Bazaar","lat":33.612309,"lon":73.05634,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n3240487332","name":"DHA Phase I","lat":33.544761,"lon":73.093674,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n3240509974","name":"Soan Garden","lat":33.562535,"lon":73.153499,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n5220894755","name":"Ghauri Town Phase 3","lat":33.615929,"lon":73.128876,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220894756","name":"Ghauri Town Phase 5","lat":33.611837,"lon":73.13129,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220899781","name":"Ghauri Town Phase 2","lat":33.618525,"lon":73.12634,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220899782","name":"Ghauri Town Phase 1","lat":33.62301,"lon":73.124923,"tags":{"place":"suburb"}}
+{"g":"area","id":"n9490362908","name":"Shahdara","lat":33.778004,"lon":73.169497,"tags":{"place":"locality"}}
+{"g":"area","id":"n14072313530","name":"Kuri","lat":33.681542,"lon":73.178638,"tags":{"place":"village"}}
+{"g":"area","id":"n14072371330","name":"Ali Pur","lat":33.643359,"lon":73.184618,"tags":{"place":"village"}}
+{"g":"area","id":"n14109184700","name":"Shahdara","lat":33.788838,"lon":73.17564,"tags":{"place":"hamlet"}}
+{"g":"area","id":"w230099291","name":"Morgah","lat":33.547453,"lon":73.084966,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w567159496","name":"Bahria Town Sector E","lat":33.484515,"lon":73.084398,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"area","id":"w619698946","name":"DHA Phase 2","lat":33.52726,"lon":73.153651,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w717832505","name":"Askari 14","lat":33.542148,"lon":73.067332,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w867010470","name":"Mumtaz City","lat":33.588232,"lon":72.856655,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w888220717","name":"Sector B","lat":33.495034,"lon":73.071032,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w895018178","name":"Naval Anchorage","lat":33.588165,"lon":73.194637,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899740002","name":"Media Town","lat":33.562794,"lon":73.126414,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899755156","name":"CBR Town Block B","lat":33.559087,"lon":73.151505,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1169170388","name":"Askari 14 Sector D","lat":33.53982,"lon":73.05995,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"metro","id":"n104638370","name":"مارگلہ ریلوے اسٹیشن","lat":33.663539,"lon":73.047219,"tags":{"public_transport":"station","railway":"station","addr:city":"اسلام آباد","name:en":"Margalla Railway Station"}}
+{"g":"metro","id":"n248036851","name":"چک لالہ ریلوے اسٹیشن","lat":33.600917,"lon":73.096446,"tags":{"public_transport":"station","railway":"station","name:en":"Chaklala"}}
+{"g":"metro","id":"n1674214383","name":"Trolly Adda","lat":33.629511,"lon":73.109158,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n2027815167","name":"Metro Bus Terminal Shamsabad","lat":33.650442,"lon":73.080342,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n2160198093","name":"نور ریلوے اسٹیشن","lat":33.628843,"lon":73.01343,"tags":{"public_transport":"station","railway":"station","name:en":"Nur"}}
+{"g":"metro","id":"n2424054019","name":"حسن ابدال","lat":33.826796,"lon":72.699076,"tags":{"public_transport":"station","railway":"station","name:en":"‎Hasan Abdal"}}
+{"g":"metro","id":"n2432186140","name":"واہ","lat":33.817464,"lon":72.737173,"tags":{"public_transport":"station","railway":"station","name:en":"Wah"}}
+{"g":"metro","id":"n2432186144","name":"ٹیکسلا","lat":33.742279,"lon":72.81452,"tags":{"public_transport":"station","railway":"station","addr:city":"ٹیکسلا","name:en":"Taxila"}}
+{"g":"metro","id":"n2433164392","name":"سنگجانی","lat":33.696303,"lon":72.850373,"tags":{"public_transport":"station","railway":"station","name:en":"Sangjani"}}
+{"g":"metro","id":"n2433164394","name":"‎مدنیتہ الحجاج ریلوے اسٹیشن","lat":33.632634,"lon":72.968585,"tags":{"public_transport":"station","railway":"station","name:en":"Madina Tul Hujjaj"}}
+{"g":"metro","id":"n2433164395","name":"لوہی بھیر ریلوے اسٹیشن","lat":33.574035,"lon":73.157528,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan Railway","name:en":"Lohi Bher"}}
+{"g":"metro","id":"n2433164398","name":"مانکیالہ ریلوے اسٹیشن","lat":33.477508,"lon":73.240431,"tags":{"public_transport":"station","railway":"station","name:en":"Mankiala"}}
+{"g":"metro","id":"n2640862163","name":"Metro Bus Terminal Marir Chowk","lat":33.599788,"lon":73.062973,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n2924052075","name":"Lari Adda","lat":33.905213,"lon":73.38727,"tags":{"amenity":"bus_station","public_transport":"station","highway":"bus_stop"}}
+{"g":"metro","id":"n3064100544","name":"فتح جنگ ریلوے اسٹیشن","lat":33.575802,"lon":72.641865,"tags":{"railway":"station","name:en":"Fateh Jang Railway Station"}}
+{"g":"metro","id":"n4273484291","name":"Metro Bus Terminal Committee Chowk","lat":33.613851,"lon":73.065079,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4273565394","name":"Faiz Abad Adda ","lat":33.661641,"lon":73.084588,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n4273586191","name":"Metro Bus Terminal - Saddar","lat":33.593503,"lon":73.055833,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774740068","name":"Metro Bus Terminal Rehmanabad","lat":33.636088,"lon":73.074889,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774740070","name":"Metro Bus Terminal Sixth Road","lat":33.643608,"lon":73.077894,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774773822","name":"Metro Bus Terminal Khyban-e-Johar","lat":33.66916,"lon":73.059278,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro station khyban-e-johar"}}
+{"g":"metro","id":"n4774776645","name":"Metro Bus Terminal IJP","lat":33.6565,"lon":73.071978,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro Bus Terminal IJP"}}
+{"g":"metro","id":"n4945457425","name":"Metro Bus Terminal Liaquat Bagh","lat":33.606075,"lon":73.065816,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4996274621","name":"Metro Bus Terminal Chandni Chowk","lat":33.629977,"lon":73.071952,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Chandni Chowk Metro Bus Stop"}}
+{"g":"metro","id":"n5220454815","name":"Metro Bus Terminal Pak Secretariat","lat":33.735125,"lon":73.092319,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5220455039","name":"PIMS Metro Bus Station","lat":33.705899,"lon":73.048437,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5325452224","name":"Metro Bus Station Photohar","lat":33.660964,"lon":73.065445,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"PMTA"}}
+{"g":"metro","id":"n5681049021","name":"Metro Bus Terminal Parade Ground","lat":33.724595,"lon":73.084066,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681049022","name":"Metro Bus Terminal Shaheed-E-Millat","lat":33.72141,"lon":73.077946,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681049024","name":"Metro Bus Station Ibn-e-Sina","lat":33.696042,"lon":73.038372,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681054721","name":"Metro Bus Terminal 7th Avenue","lat":33.718256,"lon":73.071917,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681054722","name":"Metro Bus Terminal Stock Exchange","lat":33.711509,"lon":73.059024,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681067022","name":"Metro Bus Terminal Katchery","lat":33.702477,"lon":73.041795,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n6323018984","name":"NIIA Metro Station","lat":33.55597,"lon":72.837443,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n6422526503","name":"گولڑہ شریف جنکشن ریلوے اسٹیشن","lat":33.670498,"lon":72.947845,"tags":{"public_transport":"station","railway":"station","name:en":"Golra Sharif Junction"}}
+{"g":"metro","id":"n8559730417","name":"Teri & Nari Panos Flyingcoach Adda Mandi Morr Rawalpindi","lat":33.634467,"lon":73.033075,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n9160141497","name":"Metro Bus Terminal Waris Khan","lat":33.620802,"lon":73.06613,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Chandni Chowk Metro Bus Stop"}}
+{"g":"metro","id":"n9160142166","name":"Metro Bus Terminal Faizabad","lat":33.661338,"lon":73.082947,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro Bus Terminal IJP"}}
+{"g":"metro","id":"n9182481570","name":"Metro Bus Terminal Peshawar Mor","lat":33.685031,"lon":73.047234,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182481571","name":"Metro Bus Terminal Chaman","lat":33.690184,"lon":73.042763,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182481616","name":"PIMS Metro Bus Station","lat":33.705988,"lon":73.048356,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182623542","name":"G10 Metro Station","lat":33.667596,"lon":73.016289,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623554","name":"Police Foundation Metro Station","lat":33.663361,"lon":73.008253,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623575","name":"NUST Metro Bus Station","lat":33.65535,"lon":72.992984,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623600","name":"NUST Metro Bus Station","lat":33.655489,"lon":72.992853,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623635","name":"G13 Golra Metro Station","lat":33.64043,"lon":72.961475,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623670","name":"N5 Metro Station","lat":33.632161,"lon":72.944123,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9581803356","name":"مندرہ ریلوے اسٹیشن","lat":33.364657,"lon":73.238034,"tags":{"public_transport":"station","railway":"station","name:en":"Mandra"}}
+{"g":"metro","id":"n10825690505","name":"G13 Golra Metro Station","lat":33.640542,"lon":72.96137,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690506","name":"N5 Metro Station","lat":33.632278,"lon":72.944205,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690520","name":"Police Foundation Metro Station","lat":33.663476,"lon":73.008178,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690521","name":"G10 Metro Station","lat":33.667681,"lon":73.016219,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10826292712","name":"NHA Metro Station","lat":33.676832,"lon":73.034001,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10826292713","name":"NHA Metro Station","lat":33.676956,"lon":73.0339,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n11258115819","name":"سِہالہ ریلوے اسٹیشن","lat":33.551484,"lon":73.201032,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railways","network":"Pakistan Railways","name:en":"Sihala"}}
+{"g":"metro","id":"n11258198213","name":"کلیام آوان ریلوے اسٹیشن","lat":33.43277,"lon":73.223062,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan","name:en":"Kaliam Awan"}}
+{"g":"metro","id":"n11623216707","name":"قطبال ریلوے اسٹیشن","lat":33.577345,"lon":72.761524,"tags":{"public_transport":"station","railway":"station","name:en":"Qutbal Railway Station"}}
+{"g":"metro","id":"n11623655773","name":"ترنول ریلوے اسٹیشن","lat":33.649955,"lon":72.909802,"tags":{"public_transport":"station","railway":"station","name:en":"Tarnol Railway Station"}}
+{"g":"metro","id":"n12476007292","name":"Chamman Metro Station","lat":33.691738,"lon":73.043482,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Development Authority","network":"Islamabad Bus Service"}}
+{"g":"metro","id":"n12690963703","name":"PIMS Metro Bus Station South","lat":33.7056,"lon":73.048149,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12732941788","name":"PIMS Metro Bus Station North","lat":33.705872,"lon":73.047903,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12736736612","name":"NUST Metro Bus Station North","lat":33.656881,"lon":72.992853,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12736736613","name":"NUST Metro Bus Station South","lat":33.656021,"lon":72.99462,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12772382512","name":"Daewoo Express Faizabad Terminal","lat":33.660704,"lon":73.081281,"tags":{"amenity":"bus_station","public_transport":"station","operator":"Daewoo","addr:city":"Islamabad"}}
+{"g":"metro","id":"n12772382513","name":"Faisal Movers Faizabad Al-Makkah Terminal","lat":33.662133,"lon":73.083926,"tags":{"amenity":"bus_station","public_transport":"station","operator":"فیصل موورز","addr:city":"Islamabad"}}
+{"g":"metro","id":"n13301973858","name":"واہ کینٹ ریلوے","lat":33.758237,"lon":72.793033,"tags":{"public_transport":"station","railway":"station","name:en":"Wah Cantonment"}}
+{"g":"metro","id":"n13301973862","name":"بودھو","lat":33.794753,"lon":72.76792,"tags":{"public_transport":"station","railway":"station","name:en":"Budho"}}
+{"g":"metro","id":"w233732729","name":"Basti Adda","lat":33.783647,"lon":72.72371,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"w386960869","name":"Pirwadhai Mor Bus Station","lat":33.629887,"lon":73.042077,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559471","name":"Metro Bus Terminal Parade Ground","lat":33.724753,"lon":73.084342,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559472","name":"Metro Bus Terminal Pak Secretariat","lat":33.734674,"lon":73.092561,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559475","name":"Metro Bus Terminal Shaheed-E-Millat","lat":33.721499,"lon":73.078119,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559476","name":"Metro Bus Terminal 7th Avenue","lat":33.718038,"lon":73.071492,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559477","name":"Metro Bus Terminal Stock Exchange","lat":33.711656,"lon":73.059299,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559479","name":"PIMS Metro Bus Station","lat":33.705883,"lon":73.048291,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559480","name":"Metro Bus Terminal Katchery","lat":33.702342,"lon":73.041505,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559481","name":"Metro Bus Terminal Ibn-e-Sina","lat":33.695766,"lon":73.038567,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559482","name":"Metro bus stand Islamabad","lat":33.689812,"lon":73.043039,"tags":{"amenity":"bus_station","public_transport":"station","network":"Metro Bus Terminal Chaman","building":"yes"}}
+{"g":"metro","id":"w707559483","name":"Metro Bus Terminal Peshawar Mor","lat":33.68462,"lon":73.047556,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559484","name":"Metro Bus Terminal Faiz Ahmed Faiz","lat":33.675545,"lon":73.054481,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559485","name":"Metro Bus Terminal Khyban-e-Johar","lat":33.669024,"lon":73.059389,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559486","name":"Metro Bus Terminal Photohar","lat":33.660777,"lon":73.065604,"tags":{"public_transport":"station","railway":"station","operator":"Punjab","network":"Saddar-Secretriat","building":"yes"}}
+{"g":"metro","id":"w707559487","name":"Metro Bus Terminal IJP","lat":33.656501,"lon":73.072042,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559488","name":"Metro Bus Terminal Faizabad","lat":33.661263,"lon":73.083034,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559495","name":"Metro bus Mareer Chowk station","lat":33.599523,"lon":73.062663,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559496","name":"Metro Bus Saddar station","lat":33.593782,"lon":73.056151,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w810454622","name":"راولپنڈی ریلوے اسٹیشن","lat":33.603754,"lon":73.048295,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan","name:en":"Rawalpindi Railway Station","building":"train_station"}}
+{"g":"metro","id":"w943954724","name":"Kot Najibullah Station","lat":33.927976,"lon":72.862001,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railways","network":"Taxila–Khunjerab Railway Line","building":"yes"}}
