@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Alert, Button, Field, Input } from "@/components/ui";
+import { Alert, Button, Field, Input, Steps } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
 
 export function VerifyForm({ initialEmail }: { initialEmail: string }) {
@@ -50,6 +50,10 @@ export function VerifyForm({ initialEmail }: { initialEmail: string }) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+      <Steps
+        labels={["Scan ID", "Your details", "Account", "Verify email"]}
+        current={4}
+      />
       {!initialEmail && (
         <Field label="NUST university email" htmlFor="email">
           <Input

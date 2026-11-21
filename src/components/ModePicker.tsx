@@ -42,8 +42,8 @@ export function ModePicker({
             key={o.value}
             className={`has-[:focus-visible]:outline-brand flex cursor-pointer flex-col gap-0.5 rounded-md border px-4 py-3 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${
               selected === o.value
-                ? "border-brand bg-brand/5 ring-brand ring-1"
-                : "border-border bg-surface hover:bg-background"
+                ? "border-brand bg-tint ring-brand ring-1"
+                : "border-field bg-surface hover:bg-tint"
             }`}
           >
             <input
@@ -57,7 +57,7 @@ export function ModePicker({
               }}
               className="sr-only"
             />
-            <span className="font-semibold">{o.title}</span>
+            <span className="text-brand font-semibold">{o.title}</span>
             <span className="text-muted text-sm">{o.description}</span>
           </label>
         ))}

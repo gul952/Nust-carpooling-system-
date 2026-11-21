@@ -32,7 +32,7 @@ export function AvailabilityToggle({ initialActive }: { initialActive: boolean }
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <p className="font-medium" id="availability-label">
+          <p className="font-semibold" id="availability-label">
             Carpool availability: {active ? "Active" : "Inactive"}
           </p>
           <p className="text-muted text-sm">
@@ -49,7 +49,7 @@ export function AvailabilityToggle({ initialActive }: { initialActive: boolean }
           disabled={busy}
           onClick={toggle}
           className={`focus-visible:outline-brand relative h-7 w-12 shrink-0 rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 ${
-            active ? "bg-success" : "bg-muted/50"
+            active ? "bg-success" : "bg-field"
           }`}
         >
           <span

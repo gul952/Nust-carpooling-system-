@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { PageHeader, Steps } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { formStateFromTrip } from "@/lib/trips/form";
@@ -11,11 +12,18 @@ export const metadata: Metadata = { title: "Edit trip" };
 
 export default function EditTripPage({ params }: PageProps<"/trips/[id]/edit">) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
-      <h1 className="mb-6 text-2xl font-bold tracking-tight">Edit trip</h1>
+    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-7 sm:px-8">
+      <PageHeader title="Edit trip" />
+      <div className="mt-5 mb-6">
+        <Steps labels={["Schedule", "Locations", "Vehicle and fare"]} current={1} />
+      </div>
       <Suspense
         fallback={
-          <div aria-busy="true" className="bg-border/60 h-96 animate-pulse rounded-md" />
+          <div
+            aria-busy="true"
+            aria-label="Loading"
+            className="bg-border/60 h-96 animate-pulse rounded-md"
+          />
         }
       >
         <Content params={params} />

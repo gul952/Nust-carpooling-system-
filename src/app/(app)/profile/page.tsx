@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { ModePicker } from "@/components/ModePicker";
+import { MotionChoice } from "@/components/stage/MotionChoice";
+import { PageHeader } from "@/components/ui";
 import { DEPARTMENTS } from "@/config/departments";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import type { Mode } from "@/lib/profile/labels";
@@ -12,12 +14,13 @@ export const metadata: Metadata = { title: "Profile" };
 
 export default function ProfilePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
-      <h1 className="text-2xl font-bold tracking-tight">Your profile</h1>
+    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-7 sm:px-8">
+      <PageHeader title="Your profile" />
       <Suspense
         fallback={
           <div
             aria-busy="true"
+            aria-label="Loading your profile"
             className="bg-border/60 mt-8 h-96 animate-pulse rounded-md"
           />
         }
@@ -33,16 +36,16 @@ async function ProfileContent() {
   if (!student) redirect("/login");
 
   return (
-    <div className="mt-8 flex flex-col gap-8">
+    <div className="mt-6 flex flex-col gap-6">
       <section
         aria-labelledby="identity"
-        className="border-border bg-surface rounded-md border p-5"
+        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
       >
-        <h2 id="identity" className="text-lg font-semibold">
+        <h2 id="identity" className="text-xl font-semibold">
           Identity
         </h2>
         <dl className="divide-border mt-3 divide-y text-sm">
-          <Row label="NUST email" value={`${student.email}`} note="Verified ✓" />
+          <Row label="NUST email" value={`${student.email}`} note="Verified" />
           <Row label="Gender" value={student.gender === "MALE" ? "Male" : "Female"} />
         </dl>
         <p className="text-muted mt-3 text-xs">
@@ -53,9 +56,9 @@ async function ProfileContent() {
 
       <section
         aria-labelledby="details"
-        className="border-border bg-surface rounded-md border p-5"
+        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
       >
-        <h2 id="details" className="text-lg font-semibold">
+        <h2 id="details" className="text-xl font-semibold">
           Your details
         </h2>
         <p className="text-muted mt-1 mb-4 text-sm">
@@ -75,7 +78,7 @@ async function ProfileContent() {
 
       <section
         aria-labelledby="availability"
-        className="border-border bg-surface rounded-md border p-5"
+        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
       >
         <h2 id="availability" className="sr-only">
           Availability
@@ -86,9 +89,9 @@ async function ProfileContent() {
       <section
         id="looking-for"
         aria-labelledby="looking"
-        className="border-border bg-surface scroll-mt-6 rounded-md border p-5"
+        className="border-border bg-surface border-t-brand scroll-mt-24 rounded-md border border-t-4 p-5"
       >
-        <h2 id="looking" className="text-lg font-semibold">
+        <h2 id="looking" className="text-xl font-semibold">
           What are you looking for?
         </h2>
         <p className="text-muted mt-1 mb-4 text-sm">
@@ -96,6 +99,20 @@ async function ProfileContent() {
           kept.
         </p>
         <ModePicker current={(student.mode as Mode | null) ?? null} />
+      </section>
+
+      <section
+        aria-labelledby="motion"
+        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
+      >
+        <h2 id="motion" className="text-xl font-semibold">
+          Map animation
+        </h2>
+        <p className="text-muted mt-1 mb-4 text-sm">
+          The car driving between stops on the campus map. This is saved on this device
+          and browser.
+        </p>
+        <MotionChoice />
       </section>
     </div>
   );

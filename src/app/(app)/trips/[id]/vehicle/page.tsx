@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
+import { PageHeader, Steps } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { tripMissingSteps } from "@/lib/trips/completeness";
@@ -12,10 +13,14 @@ export const metadata: Metadata = { title: "Vehicle and fare" };
 
 export default function VehiclePage({ params }: PageProps<"/trips/[id]/vehicle">) {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-7 sm:px-8">
       <Suspense
         fallback={
-          <div aria-busy="true" className="bg-border/60 h-96 animate-pulse rounded-md" />
+          <div
+            aria-busy="true"
+            aria-label="Loading"
+            className="bg-border/60 h-96 animate-pulse rounded-md"
+          />
         }
       >
         <Content params={params} />
@@ -40,16 +45,15 @@ async function Content({
 
   return (
     <>
-      <p className="text-muted text-sm">
-        Step 3 of 3 · Schedule and locations done before this
-      </p>
-      <h1 className="mt-1 mb-1 text-2xl font-bold tracking-tight">
-        {trip.role === "OFFER" ? "Your vehicle and fare" : "Vehicle preference and fare"}
-      </h1>
-      <p className="text-muted mb-8 text-sm">
-        {trip.tripType === "ONE_TIME" ? trip.eventName : "Regular commute"} ·{" "}
-        {DIRECTION_LABEL[trip.direction]}
-      </p>
+      <PageHeader
+        title={
+          trip.role === "OFFER" ? "Your vehicle and fare" : "Vehicle preference and fare"
+        }
+        lead={`${trip.tripType === "ONE_TIME" ? trip.eventName : "Regular commute"} · ${DIRECTION_LABEL[trip.direction]}`}
+      />
+      <div className="mt-5 mb-6">
+        <Steps labels={["Schedule", "Locations", "Vehicle and fare"]} current={3} />
+      </div>
       <VehicleFareForm
         tripId={trip.id}
         role={trip.role}
