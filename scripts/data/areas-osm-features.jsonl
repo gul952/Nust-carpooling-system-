@@ -1,0 +1,263 @@
+{"g":"area","id":"n458337738","name":"Gulzar-e-Quaid","lat":33.598912,"lon":73.130041,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n1376527685","name":"Army Housing Morgah","lat":33.538624,"lon":73.082121,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442152283","name":"Lalazar","lat":33.570851,"lon":73.060713,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442157537","name":"NEW LALAZAR","lat":33.558856,"lon":73.067793,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442157540","name":"Askari 14","lat":33.542109,"lon":73.066985,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442157547","name":"MORGAH","lat":33.554601,"lon":73.089348,"tags":{"place":"locality"}}
+{"g":"area","id":"n2442348567","name":"GAWALMANDI","lat":33.606757,"lon":73.056877,"tags":{"place":"locality","addr:city":"راولپنڈی"}}
+{"g":"area","id":"n2454988299","name":"Lalazar","lat":33.56836,"lon":73.055093,"tags":{"place":"locality","addr:city":"راولپنڈی"}}
+{"g":"area","id":"n2642083734","name":"Airport Housing Society","lat":33.594102,"lon":73.130739,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2642087227","name":"Fazal Town Phase 1","lat":33.603355,"lon":73.118102,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2642087229","name":"Fazal Town Phase 2","lat":33.60564,"lon":73.10953,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n2645396011","name":"Kuri Rajgan","lat":33.406406,"lon":73.292034,"tags":{"place":"village"}}
+{"g":"area","id":"n2670277308","name":"Ghauri Town","lat":33.802215,"lon":72.750124,"tags":{"place":"suburb"}}
+{"g":"area","id":"n2670321184","name":"Lalazar ","lat":33.795146,"lon":72.722776,"tags":{"place":"village"}}
+{"g":"area","id":"n2691454100","name":"Naval Anchorage","lat":33.569581,"lon":73.195919,"tags":{"place":"suburb"}}
+{"g":"area","id":"n2944484963","name":"Raja Bazaar","lat":33.612309,"lon":73.05634,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n3240487332","name":"DHA Phase I","lat":33.544761,"lon":73.093674,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n3240509974","name":"Soan Garden","lat":33.562535,"lon":73.153499,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n4411449996","name":"Gulberg Green","lat":33.601927,"lon":73.156402,"tags":{"place":"suburb"}}
+{"g":"area","id":"n4710765694","name":"Sector B1","lat":33.551945,"lon":73.092659,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n5219422694","name":"Gulberg Markaz","lat":33.598804,"lon":73.211818,"tags":{"place":"quarter"}}
+{"g":"area","id":"n5220891408","name":"Ghauri Town Phase 4-A","lat":33.61785,"lon":73.13446,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220891409","name":"Ghauri Town Phase 4-B","lat":33.619176,"lon":73.14277,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220891410","name":"Ghauri Town Phase 5-B","lat":33.62057,"lon":73.140688,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220891411","name":"Ghauri Town Phase 5-A","lat":33.61528,"lon":73.137899,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220894755","name":"Ghauri Town Phase 3","lat":33.615929,"lon":73.128876,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220894756","name":"Ghauri Town Phase 5","lat":33.611837,"lon":73.13129,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220899781","name":"Ghauri Town Phase 2","lat":33.618525,"lon":73.12634,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5220899782","name":"Ghauri Town Phase 1","lat":33.62301,"lon":73.124923,"tags":{"place":"suburb"}}
+{"g":"area","id":"n5230429436","name":"Sector B, Phase 8","lat":33.495175,"lon":73.071761,"tags":{"place":"quarter"}}
+{"g":"area","id":"n5230478072","name":"Bahria Town Usman Block","lat":33.488482,"lon":73.091692,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n5615889573","name":"Satellite Town F Block","lat":33.645517,"lon":73.059165,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n7805754768","name":"Chaudhry Waris Khan","lat":33.619653,"lon":73.067205,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n9490362908","name":"Shahdara","lat":33.778004,"lon":73.169497,"tags":{"place":"locality"}}
+{"g":"area","id":"n11217378305","name":"Sector G, DHA Phase 2, Islamabad","lat":33.53007,"lon":73.173612,"tags":{"place":"neighbourhood"}}
+{"g":"area","id":"n14072267921","name":"Shahdara Khurd","lat":33.781161,"lon":73.160704,"tags":{"place":"village"}}
+{"g":"area","id":"n14072313530","name":"Kuri","lat":33.681542,"lon":73.178638,"tags":{"place":"village"}}
+{"g":"area","id":"n14072371318","name":"Tarlai Kalan","lat":33.641243,"lon":73.153585,"tags":{"place":"village"}}
+{"g":"area","id":"n14072371330","name":"Ali Pur","lat":33.643359,"lon":73.184618,"tags":{"place":"village"}}
+{"g":"area","id":"n14109184700","name":"Shahdara","lat":33.788838,"lon":73.17564,"tags":{"place":"hamlet"}}
+{"g":"area","id":"n14109259601","name":"Shahdara Kalan","lat":33.800799,"lon":73.19621,"tags":{"place":"hamlet"}}
+{"g":"area","id":"w154263123","name":"Tarlai Kalan","lat":33.640651,"lon":73.153034,"tags":{"place":"village"}}
+{"g":"area","id":"w1298545883","name":"Faisal Town Phase 1 - F18","lat":33.608166,"lon":72.873666,"tags":{"place":"suburb","landuse":"residential"}}
+{"g":"area","id":"w1573604919","name":"Dhoke Hassu North","lat":33.624753,"lon":73.024274,"tags":{"place":"suburb"}}
+{"g":"area","id":"w230099291","name":"Morgah","lat":33.547453,"lon":73.084966,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w508430375","name":"Model Town, Humak","lat":33.538478,"lon":73.140423,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w567157925","name":"Bahria Town Club City","lat":33.484062,"lon":73.066412,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"area","id":"w567159496","name":"Bahria Town Sector E","lat":33.484515,"lon":73.084398,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"area","id":"w619698946","name":"DHA Phase 2","lat":33.52726,"lon":73.153651,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w717832505","name":"Askari 14","lat":33.542148,"lon":73.067332,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w867010470","name":"Mumtaz City","lat":33.588232,"lon":72.856655,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w888220717","name":"Sector B","lat":33.495034,"lon":73.071032,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w895018178","name":"Naval Anchorage","lat":33.588165,"lon":73.194637,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899474767","name":"Sector F DHA","lat":33.51704,"lon":73.09891,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899725430","name":"Soan Garden Extension","lat":33.555993,"lon":73.163042,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899731818","name":"PWD Housing Society","lat":33.571199,"lon":73.145904,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899740002","name":"Media Town","lat":33.562794,"lon":73.126414,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w899755156","name":"CBR Town Block B","lat":33.559087,"lon":73.151505,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1144636902","name":"NGCP 500kV Grid Station Colony, Chakbeli Mor, Rawat, Islamabad","lat":33.475153,"lon":73.190729,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1169170388","name":"Askari 14 Sector D","lat":33.53982,"lon":73.05995,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"area","id":"w1235297380","name":"Satellite Town Wah","lat":33.774176,"lon":72.722275,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1253903961","name":"Golra Mor Area","lat":33.775717,"lon":72.695932,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1298545883","name":"Faisal Town Phase 1 - F18","lat":33.608166,"lon":72.873666,"tags":{"place":"suburb","landuse":"residential"}}
+{"g":"area","id":"w1362636289","name":"Meridian 1, EMaar DHA","lat":33.519209,"lon":73.192266,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1495772394","name":"Sector B Safari Homes","lat":33.499288,"lon":73.108855,"tags":{"landuse":"residential"}}
+{"g":"area","id":"w1495772397","name":"Bahria Town Staff Accomodations","lat":33.485498,"lon":73.097109,"tags":{"landuse":"residential"}}
+{"g":"area","id":"r12138172","name":"Bahria Town Awami Villas 3","lat":33.462436,"lon":73.057807,"tags":{"landuse":"residential","addr:city":"راولپنڈی"}}
+{"g":"area","id":"w575095174","name":"Tehsil Rawalpindi Cantonment - Tehsil Rawalpindi Saddar","lat":33.4108,"lon":72.983253,"tags":{}}
+{"g":"area","id":"w1547211215","name":"Taxila Tehsil - Rawalpindi City Tehsil","lat":33.616923,"lon":72.86719,"tags":{}}
+{"g":"metro","id":"n104638370","name":"مارگلہ ریلوے اسٹیشن","lat":33.663539,"lon":73.047219,"tags":{"public_transport":"station","railway":"station","addr:city":"اسلام آباد","name:en":"Margalla Railway Station"}}
+{"g":"metro","id":"n248036851","name":"چک لالہ ریلوے اسٹیشن","lat":33.600917,"lon":73.096446,"tags":{"public_transport":"station","railway":"station","name:en":"Chaklala"}}
+{"g":"metro","id":"n1674214383","name":"Trolly Adda","lat":33.629511,"lon":73.109158,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n2027815167","name":"Metro Bus Terminal Shamsabad","lat":33.650442,"lon":73.080342,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n2160198093","name":"نور ریلوے اسٹیشن","lat":33.628843,"lon":73.01343,"tags":{"public_transport":"station","railway":"station","name:en":"Nur"}}
+{"g":"metro","id":"n2424054019","name":"حسن ابدال","lat":33.826796,"lon":72.699076,"tags":{"public_transport":"station","railway":"station","name:en":"‎Hasan Abdal"}}
+{"g":"metro","id":"n2432186140","name":"واہ","lat":33.817464,"lon":72.737173,"tags":{"public_transport":"station","railway":"station","name:en":"Wah"}}
+{"g":"metro","id":"n2432186144","name":"ٹیکسلا","lat":33.742279,"lon":72.81452,"tags":{"public_transport":"station","railway":"station","addr:city":"ٹیکسلا","name:en":"Taxila"}}
+{"g":"metro","id":"n2433164392","name":"سنگجانی","lat":33.696303,"lon":72.850373,"tags":{"public_transport":"station","railway":"station","name:en":"Sangjani"}}
+{"g":"metro","id":"n2433164394","name":"‎مدنیتہ الحجاج ریلوے اسٹیشن","lat":33.632634,"lon":72.968585,"tags":{"public_transport":"station","railway":"station","name:en":"Madina Tul Hujjaj"}}
+{"g":"metro","id":"n2433164395","name":"لوہی بھیر ریلوے اسٹیشن","lat":33.574035,"lon":73.157528,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan Railway","name:en":"Lohi Bher"}}
+{"g":"metro","id":"n2433164398","name":"مانکیالہ ریلوے اسٹیشن","lat":33.477508,"lon":73.240431,"tags":{"public_transport":"station","railway":"station","name:en":"Mankiala"}}
+{"g":"metro","id":"n2640862163","name":"Metro Bus Terminal Marir Chowk","lat":33.599788,"lon":73.062973,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n2924052075","name":"Lari Adda","lat":33.905213,"lon":73.38727,"tags":{"amenity":"bus_station","public_transport":"station","highway":"bus_stop"}}
+{"g":"metro","id":"n3064100544","name":"فتح جنگ ریلوے اسٹیشن","lat":33.575802,"lon":72.641865,"tags":{"railway":"station","name:en":"Fateh Jang Railway Station"}}
+{"g":"metro","id":"n4273484291","name":"Metro Bus Terminal Committee Chowk","lat":33.613851,"lon":73.065079,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4273565394","name":"Faiz Abad Adda ","lat":33.661641,"lon":73.084588,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n4273586191","name":"Metro Bus Terminal - Saddar","lat":33.593503,"lon":73.055833,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774740068","name":"Metro Bus Terminal Rehmanabad","lat":33.636088,"lon":73.074889,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774740070","name":"Metro Bus Terminal Sixth Road","lat":33.643608,"lon":73.077894,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4774773822","name":"Metro Bus Terminal Khyban-e-Johar","lat":33.66916,"lon":73.059278,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro station khyban-e-johar"}}
+{"g":"metro","id":"n4774776645","name":"Metro Bus Terminal IJP","lat":33.6565,"lon":73.071978,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro Bus Terminal IJP"}}
+{"g":"metro","id":"n4945457425","name":"Metro Bus Terminal Liaquat Bagh","lat":33.606075,"lon":73.065816,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n4996274621","name":"Metro Bus Terminal Chandni Chowk","lat":33.629977,"lon":73.071952,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Chandni Chowk Metro Bus Stop"}}
+{"g":"metro","id":"n5220454815","name":"Metro Bus Terminal Pak Secretariat","lat":33.735125,"lon":73.092319,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5220455039","name":"PIMS Metro Bus Station","lat":33.705899,"lon":73.048437,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5325452224","name":"Metro Bus Station Photohar","lat":33.660964,"lon":73.065445,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"PMTA"}}
+{"g":"metro","id":"n5681049021","name":"Metro Bus Terminal Parade Ground","lat":33.724595,"lon":73.084066,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681049022","name":"Metro Bus Terminal Shaheed-E-Millat","lat":33.72141,"lon":73.077946,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681049024","name":"Metro Bus Station Ibn-e-Sina","lat":33.696042,"lon":73.038372,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681054721","name":"Metro Bus Terminal 7th Avenue","lat":33.718256,"lon":73.071917,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681054722","name":"Metro Bus Terminal Stock Exchange","lat":33.711509,"lon":73.059024,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n5681067022","name":"Metro Bus Terminal Katchery","lat":33.702477,"lon":73.041795,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n6323018984","name":"NIIA Metro Station","lat":33.55597,"lon":72.837443,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n6422526503","name":"گولڑہ شریف جنکشن ریلوے اسٹیشن","lat":33.670498,"lon":72.947845,"tags":{"public_transport":"station","railway":"station","name:en":"Golra Sharif Junction"}}
+{"g":"metro","id":"n8559730417","name":"Teri & Nari Panos Flyingcoach Adda Mandi Morr Rawalpindi","lat":33.634467,"lon":73.033075,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"n9160141497","name":"Metro Bus Terminal Waris Khan","lat":33.620802,"lon":73.06613,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Chandni Chowk Metro Bus Stop"}}
+{"g":"metro","id":"n9160142166","name":"Metro Bus Terminal Faizabad","lat":33.661338,"lon":73.082947,"tags":{"public_transport":"platform","highway":"bus_stop","name:en":"Metro Bus Terminal IJP"}}
+{"g":"metro","id":"n9182481570","name":"Metro Bus Terminal Peshawar Mor","lat":33.685031,"lon":73.047234,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182481571","name":"Metro Bus Terminal Chaman","lat":33.690184,"lon":73.042763,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182481616","name":"PIMS Metro Bus Station","lat":33.705988,"lon":73.048356,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n9182623542","name":"G10 Metro Station","lat":33.667596,"lon":73.016289,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623554","name":"Police Foundation Metro Station","lat":33.663361,"lon":73.008253,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623575","name":"NUST Metro Bus Station","lat":33.65535,"lon":72.992984,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623600","name":"NUST Metro Bus Station","lat":33.655489,"lon":72.992853,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623635","name":"G13 Golra Metro Station","lat":33.64043,"lon":72.961475,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9182623670","name":"N5 Metro Station","lat":33.632161,"lon":72.944123,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n9581803356","name":"مندرہ ریلوے اسٹیشن","lat":33.364657,"lon":73.238034,"tags":{"public_transport":"station","railway":"station","name:en":"Mandra"}}
+{"g":"metro","id":"n10825690505","name":"G13 Golra Metro Station","lat":33.640542,"lon":72.96137,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690506","name":"N5 Metro Station","lat":33.632278,"lon":72.944205,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690520","name":"Police Foundation Metro Station","lat":33.663476,"lon":73.008178,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10825690521","name":"G10 Metro Station","lat":33.667681,"lon":73.016219,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10826292712","name":"NHA Metro Station","lat":33.676832,"lon":73.034001,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n10826292713","name":"NHA Metro Station","lat":33.676956,"lon":73.0339,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Mass Transit Authority"}}
+{"g":"metro","id":"n11258115819","name":"سِہالہ ریلوے اسٹیشن","lat":33.551484,"lon":73.201032,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railways","network":"Pakistan Railways","name:en":"Sihala"}}
+{"g":"metro","id":"n11258198213","name":"کلیام آوان ریلوے اسٹیشن","lat":33.43277,"lon":73.223062,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan","name:en":"Kaliam Awan"}}
+{"g":"metro","id":"n11623216707","name":"قطبال ریلوے اسٹیشن","lat":33.577345,"lon":72.761524,"tags":{"public_transport":"station","railway":"station","name:en":"Qutbal Railway Station"}}
+{"g":"metro","id":"n11623655773","name":"ترنول ریلوے اسٹیشن","lat":33.649955,"lon":72.909802,"tags":{"public_transport":"station","railway":"station","name:en":"Tarnol Railway Station"}}
+{"g":"metro","id":"n12476007292","name":"Chamman Metro Station","lat":33.691738,"lon":73.043482,"tags":{"public_transport":"platform","highway":"bus_stop","operator":"Capital Development Authority","network":"Islamabad Bus Service"}}
+{"g":"metro","id":"n12690963703","name":"PIMS Metro Bus Station South","lat":33.7056,"lon":73.048149,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12732941788","name":"PIMS Metro Bus Station North","lat":33.705872,"lon":73.047903,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12736736612","name":"NUST Metro Bus Station North","lat":33.656881,"lon":72.992853,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12736736613","name":"NUST Metro Bus Station South","lat":33.656021,"lon":72.99462,"tags":{"public_transport":"platform","highway":"bus_stop"}}
+{"g":"metro","id":"n12772382512","name":"Daewoo Express Faizabad Terminal","lat":33.660704,"lon":73.081281,"tags":{"amenity":"bus_station","public_transport":"station","operator":"Daewoo","addr:city":"Islamabad"}}
+{"g":"metro","id":"n12772382513","name":"Faisal Movers Faizabad Al-Makkah Terminal","lat":33.662133,"lon":73.083926,"tags":{"amenity":"bus_station","public_transport":"station","operator":"فیصل موورز","addr:city":"Islamabad"}}
+{"g":"metro","id":"n13301973858","name":"واہ کینٹ ریلوے","lat":33.758237,"lon":72.793033,"tags":{"public_transport":"station","railway":"station","name:en":"Wah Cantonment"}}
+{"g":"metro","id":"n13301973862","name":"بودھو","lat":33.794753,"lon":72.76792,"tags":{"public_transport":"station","railway":"station","name:en":"Budho"}}
+{"g":"metro","id":"w233732729","name":"Basti Adda","lat":33.783647,"lon":72.72371,"tags":{"amenity":"bus_station"}}
+{"g":"metro","id":"w386960869","name":"Pirwadhai Mor Bus Station","lat":33.629887,"lon":73.042077,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559471","name":"Metro Bus Terminal Parade Ground","lat":33.724753,"lon":73.084342,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559472","name":"Metro Bus Terminal Pak Secretariat","lat":33.734674,"lon":73.092561,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559475","name":"Metro Bus Terminal Shaheed-E-Millat","lat":33.721499,"lon":73.078119,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559476","name":"Metro Bus Terminal 7th Avenue","lat":33.718038,"lon":73.071492,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559477","name":"Metro Bus Terminal Stock Exchange","lat":33.711656,"lon":73.059299,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559479","name":"PIMS Metro Bus Station","lat":33.705883,"lon":73.048291,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559480","name":"Metro Bus Terminal Katchery","lat":33.702342,"lon":73.041505,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559481","name":"Metro Bus Terminal Ibn-e-Sina","lat":33.695766,"lon":73.038567,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559482","name":"Metro bus stand Islamabad","lat":33.689812,"lon":73.043039,"tags":{"amenity":"bus_station","public_transport":"station","network":"Metro Bus Terminal Chaman","building":"yes"}}
+{"g":"metro","id":"w707559483","name":"Metro Bus Terminal Peshawar Mor","lat":33.68462,"lon":73.047556,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559484","name":"Metro Bus Terminal Faiz Ahmed Faiz","lat":33.675545,"lon":73.054481,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559485","name":"Metro Bus Terminal Khyban-e-Johar","lat":33.669024,"lon":73.059389,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559486","name":"Metro Bus Terminal Photohar","lat":33.660777,"lon":73.065604,"tags":{"public_transport":"station","railway":"station","operator":"Punjab","network":"Saddar-Secretriat","building":"yes"}}
+{"g":"metro","id":"w707559487","name":"Metro Bus Terminal IJP","lat":33.656501,"lon":73.072042,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559488","name":"Metro Bus Terminal Faizabad","lat":33.661263,"lon":73.083034,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559495","name":"Metro bus Mareer Chowk station","lat":33.599523,"lon":73.062663,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w707559496","name":"Metro Bus Saddar station","lat":33.593782,"lon":73.056151,"tags":{"amenity":"bus_station","public_transport":"station","building":"yes"}}
+{"g":"metro","id":"w810454622","name":"راولپنڈی ریلوے اسٹیشن","lat":33.603754,"lon":73.048295,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railway","network":"Pakistan","name:en":"Rawalpindi Railway Station","building":"train_station"}}
+{"g":"metro","id":"w943954724","name":"Kot Najibullah Station","lat":33.927976,"lon":72.862001,"tags":{"public_transport":"station","railway":"station","operator":"Pakistan Railways","network":"Taxila–Khunjerab Railway Line","building":"yes"}}
+{"g":"metro","id":"w1375600682","name":"NUST Metro Bus Area","lat":33.655522,"lon":72.993124,"tags":{"amenity":"bus_station","public_transport":"station","building":"bus_station"}}
+{"g":"hostel","id":"n2505816487","name":"Rumi Hostel","lat":33.645585,"lon":72.992009,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n4124181391","name":"Tariq Chacho","lat":33.671234,"lon":73.011961,"tags":{"tourism":"guest_house"}}
+{"g":"hostel","id":"n4396325295","name":"Malik Zafar Iqbal","lat":33.626642,"lon":73.026302,"tags":{"tourism":"guest_house","name:en":"Malil Zafar Iqbal"}}
+{"g":"hostel","id":"n4571678595","name":"Boys hostel","lat":33.684003,"lon":73.038959,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n4603321604","name":"government girls high school no 3","lat":33.616857,"lon":73.0378,"tags":{"amenity":"school","name:en":"government girls high school no 3"}}
+{"g":"hostel","id":"n4603321605","name":"government degree college for girls","lat":33.620569,"lon":73.035702,"tags":{"amenity":"school","name:en":"government degree college for girls"}}
+{"g":"hostel","id":"n4776289422","name":"PTA Hostel","lat":33.661217,"lon":73.03906,"tags":{"tourism":"hostel","name:en":"PTA Hostel"}}
+{"g":"hostel","id":"n4880262568","name":"Bachelor's Inn Boys Hostel","lat":33.665125,"lon":72.990062,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4880297949","name":"Usman's Hostel","lat":33.66855,"lon":72.987422,"tags":{"tourism":"hotel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4880297951","name":"NUCES FAST Boys Hostel #2","lat":33.66828,"lon":72.987619,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4880297952","name":"NUCES FAST Boys Hostel #1","lat":33.66816,"lon":72.987736,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4880332836","name":"MPPL Guest House","lat":33.683024,"lon":72.978954,"tags":{"tourism":"guest_house","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4887841026","name":"Islamabad Model College for Girls G-10/2","lat":33.67884,"lon":73.012333,"tags":{"amenity":"school","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4887841030","name":"Zeeshi International Hostel for Girls","lat":33.679288,"lon":73.005786,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4887841058","name":"Boys Hostel","lat":33.673809,"lon":73.022346,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4889677806","name":"Qureshi boys Hostel","lat":33.68314,"lon":73.022887,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4889677816","name":"Survey Of Pakistan Boys Hostel","lat":33.678768,"lon":73.033313,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4889677925","name":"Islamabad Boys Hostel","lat":33.683131,"lon":73.04011,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4889712227","name":"Chaudhary Hostel","lat":33.678311,"lon":73.030866,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4958492921","name":"Private Hostel","lat":33.670876,"lon":73.015242,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4958492923","name":"Comfort INN Boys Hostel","lat":33.670712,"lon":73.015944,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4958492926","name":"Milton","lat":33.671101,"lon":73.016331,"tags":{"tourism":"guest_house","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4958492937","name":"CCF boys Hostel","lat":33.678266,"lon":73.022621,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n4958568018","name":"Pedagogue Academy","lat":33.674482,"lon":73.01062,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n5136742922","name":"shan hostel","lat":33.671976,"lon":73.013552,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n6153567185","name":"Rayyan boys hostel","lat":33.640964,"lon":72.980579,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n6192235585","name":"Shaheen Hostel","lat":33.637864,"lon":72.952022,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n6341263685","name":"Shani’s house","lat":33.609749,"lon":72.967405,"tags":{"tourism":"guest_house"}}
+{"g":"hostel","id":"n7193296985","name":"home","lat":33.625247,"lon":72.974699,"tags":{"tourism":"hostel","name:en":"home گہر"}}
+{"g":"hostel","id":"n7217872285","name":"Shandoor Boys Hostel","lat":33.649919,"lon":72.976354,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n8093672307","name":"Eman's Girls Hostel","lat":33.676189,"lon":72.996853,"tags":{"tourism":"hostel","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"n9287056986","name":"Iqra Girls Hostel","lat":33.664163,"lon":73.04486,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n10153853634","name":"Amna Hostel","lat":33.644002,"lon":72.995217,"tags":{"tourism":"hostel","addr:city":"islamabad"}}
+{"g":"hostel","id":"n11271491210","name":"Hostel","lat":33.641038,"lon":72.980445,"tags":{}}
+{"g":"hostel","id":"n12229985615","name":"HOSTEL 5","lat":33.660452,"lon":73.02115,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985616","name":"HOSTEL 6","lat":33.661174,"lon":73.020955,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985617","name":"HAZRAT ABU BAKR (R.A) HOSTEL","lat":33.658461,"lon":73.021408,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985618","name":"IIUI UMAR HOSTEL","lat":33.657356,"lon":73.021721,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985619","name":"MOSQUE HOSTEL 4","lat":33.657429,"lon":73.020872,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985621","name":"HAZRAT USMAN (R.A) HOSTEL 3","lat":33.658103,"lon":73.020687,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n12229985637","name":"Girls Hostel Playground","lat":33.659098,"lon":73.031527,"tags":{"amenity":"school"}}
+{"g":"hostel","id":"n12229985648","name":"HAZRAT USMAN(R.A) 4","lat":33.657567,"lon":73.020978,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n13124408601","name":"Dreamland Hostel","lat":33.643467,"lon":72.977179,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n13656605201","name":"Galaxy Boys Hostsel","lat":33.641888,"lon":72.979568,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n13799992362","name":"Sky Girls Hostel (Sector B)","lat":33.629893,"lon":72.974163,"tags":{"tourism":"hostel","addr:city":"Islamabad"}}
+{"g":"hostel","id":"n13800005033","name":"Gulberg Homes Girls Hostel","lat":33.612172,"lon":72.98712,"tags":{"tourism":"hostel","addr:city":"Islamabad"}}
+{"g":"hostel","id":"n13800007449","name":"Gulberg Girls Residency","lat":33.621175,"lon":72.990288,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"n13800009414","name":"Al-Noor Female Hoste","lat":33.618436,"lon":72.981099,"tags":{"tourism":"hostel","addr:city":"Islamabad"}}
+{"g":"hostel","id":"w21275932","name":"Islamabad Model School for Girls G-9/1","lat":33.684804,"lon":73.031389,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w23273256","name":"Zeeshan Ahmad Shaheed Model School For Boys I-10/2","lat":33.648313,"lon":73.032603,"tags":{"amenity":"school"}}
+{"g":"hostel","id":"w23285661","name":"Islamabad Model College for Girls I-10/4 (Stem Intervention)","lat":33.644903,"lon":73.043212,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w23285665","name":"Federal Government Model School for Girls I-10/4","lat":33.646726,"lon":73.045184,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w28463129","name":"Islamabad Model College for Girls No.40 I-10/1","lat":33.641114,"lon":73.038173,"tags":{"amenity":"college"}}
+{"g":"hostel","id":"w28485542","name":"Islamabad Model School for Girls No.49 I-10/1","lat":33.640349,"lon":73.035052,"tags":{"amenity":"school"}}
+{"g":"hostel","id":"w159428235","name":"Liaquat Hostel","lat":33.619739,"lon":72.957833,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w159428274","name":"Iqbal Hostel","lat":33.620019,"lon":72.957746,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w159428638","name":"Way to Mess And Hostels","lat":33.620381,"lon":72.958015,"tags":{"highway":"cycleway"}}
+{"g":"hostel","id":"w208960605","name":"Rumi hostels","lat":33.643088,"lon":72.986001,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209090692","name":"Attar Hostel Area","lat":33.640011,"lon":72.98926,"tags":{"landuse":"residential"}}
+{"g":"hostel","id":"w209090693","name":"Attar 1","lat":33.639877,"lon":72.989279,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209090803","name":"Ghazali 1","lat":33.640129,"lon":72.987917,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209091615","name":"Ghazali Hostel Area","lat":33.64041,"lon":72.987701,"tags":{"landuse":"residential"}}
+{"g":"hostel","id":"w209091616","name":"Ghazali 2","lat":33.640598,"lon":72.98756,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209093821","name":"Attar Hostels Road","lat":33.639916,"lon":72.988405,"tags":{"highway":"service"}}
+{"g":"hostel","id":"w209188521","name":"Liaquat","lat":33.639536,"lon":72.988829,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209832437","name":"Rumi Hostel Area","lat":33.645527,"lon":72.992008,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209832719","name":"Rumi II","lat":33.645595,"lon":72.992393,"tags":{"tourism":"hostel","building":"yes"}}
+{"g":"hostel","id":"w209832802","name":"Rumi I","lat":33.645795,"lon":72.991848,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209835326","name":"Zainab Hostel","lat":33.645572,"lon":72.994055,"tags":{"tourism":"hostel","building":"yes"}}
+{"g":"hostel","id":"w209835585","name":"Fatima Hostels Area","lat":33.645268,"lon":72.99413,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"w209855481","name":"Razi Hostel Area","lat":33.639919,"lon":72.986652,"tags":{"landuse":"residential"}}
+{"g":"hostel","id":"w210374461","name":"Islamabad Model College for Boys I-10/1","lat":33.644058,"lon":73.038398,"tags":{"amenity":"school"}}
+{"g":"hostel","id":"w210374462","name":"Zargham Shaheed Model College for Boys No.16 I-10/1","lat":33.642201,"lon":73.037262,"tags":{"amenity":"college"}}
+{"g":"hostel","id":"w231354585","name":"FG Liaqat College for boys","lat":33.611173,"lon":73.001652,"tags":{"amenity":"school"}}
+{"g":"hostel","id":"w236358591","name":"Beacon House Senior branch Boys and girls","lat":33.606562,"lon":73.015321,"tags":{"amenity":"school","addr:city":"New Awan Town","building":"yes"}}
+{"g":"hostel","id":"w260128941","name":"Wasif Ali Shaheed Model School For Boys","lat":33.672244,"lon":72.990072,"tags":{"amenity":"school","operator":"Federal Government","building":"yes"}}
+{"g":"hostel","id":"w260129292","name":"Islamabad Model School and College for Girls G-11/1","lat":33.663493,"lon":72.993868,"tags":{"amenity":"college","operator":"Federal Government"}}
+{"g":"hostel","id":"w283407023","name":"Paying Cadet Hostel","lat":33.622911,"lon":72.963132,"tags":{"tourism":"hostel","building":"yes"}}
+{"g":"hostel","id":"w283737869","name":"ICT Hostel","lat":33.622764,"lon":72.964816,"tags":{"tourism":"hostel","operator":"EME College","building":"yes"}}
+{"g":"hostel","id":"w506068996","name":"IIUI HOSTELS TRACK","lat":33.68124,"lon":73.005795,"tags":{"addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w670478587","name":"Capital Hostel for Girls","lat":33.641622,"lon":72.980577,"tags":{}}
+{"g":"hostel","id":"w780222439","name":"Islamabad Model School for Girls G-10/3","lat":33.685322,"lon":73.015677,"tags":{"building":"school"}}
+{"g":"hostel","id":"w782031685","name":"Islamabad Model College for Girls","lat":33.679201,"lon":72.988227,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w782031691","name":"Islamabad Model College for Boys","lat":33.676004,"lon":72.985952,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w868317312","name":"Eman's Girls Hostel","lat":33.676194,"lon":72.996854,"tags":{}}
+{"g":"hostel","id":"w978724677","name":"Islamabad Model School for Boys","lat":33.614415,"lon":72.969662,"tags":{"amenity":"school","operator":"Ministry of Education","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w981703456","name":"Islamabad Model School for Girls I-14/3","lat":33.619876,"lon":72.969729,"tags":{"amenity":"school","operator":"Federal Government","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w981705455","name":"Islamabad Model College for Girls I-14/3","lat":33.619995,"lon":72.968366,"tags":{"amenity":"college","operator":"Federal Government","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w984308946","name":"Islamabad Model School for Boys","lat":33.61444,"lon":72.969589,"tags":{"addr:city":"اسلام آباد","building":"school"}}
+{"g":"hostel","id":"w1152594118","name":"Khadija Hostel","lat":33.644549,"lon":72.994841,"tags":{"addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"w1213687805","name":"Boys salon","lat":33.639714,"lon":72.987876,"tags":{"addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"w1219640702","name":"Way to Mess And Hostels","lat":33.619543,"lon":72.957649,"tags":{"highway":"cycleway"}}
+{"g":"hostel","id":"w1308562366","name":"Islamabad Model School and College for Girls G-11/1","lat":33.66326,"lon":72.993816,"tags":{"building":"college"}}
+{"g":"hostel","id":"w1308564501","name":"OPF Girls College","lat":33.685688,"lon":72.983773,"tags":{"amenity":"college","operator":"Federal Government"}}
+{"g":"hostel","id":"w1308567166","name":"Islamabad Model College for Girls G-10/2","lat":33.679039,"lon":73.012278,"tags":{"building":"school"}}
+{"g":"hostel","id":"w1308567961","name":"Islamabad Model College for Boys G-10/4","lat":33.676094,"lon":73.021961,"tags":{"building":"college"}}
+{"g":"hostel","id":"w1561057074","name":"Islamabad Model College for Girls IMCG G-13","lat":33.646277,"lon":72.963394,"tags":{"addr:city":"islamabad","building":"school"}}
+{"g":"hostel","id":"r10827582","name":"Islamabad Model School For Girls G-10/1","lat":33.672563,"lon":73.013695,"tags":{"building":"school"}}
+{"g":"hostel","id":"r16442296","name":"Ayesha Hostel","lat":33.645033,"lon":72.994472,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"residential"}}
+{"g":"hostel","id":"r16448907","name":"Rehmat","lat":33.64005,"lon":72.986571,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"r16448908","name":"Hajveri Hostel","lat":33.639186,"lon":72.986003,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"r16448909","name":"Zakariya Hostel","lat":33.639693,"lon":72.98565,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"r16449233","name":"Fatima II","lat":33.642903,"lon":72.986429,"tags":{"tourism":"hostel","building":"yes"}}
+{"g":"hostel","id":"r16449234","name":"Razi 1","lat":33.639595,"lon":72.986895,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"r16626701","name":"Girls Hostel","lat":33.620534,"lon":72.958657,"tags":{"tourism":"hostel","building":"yes"}}
