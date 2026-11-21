@@ -12,6 +12,7 @@ on:
         options:
           - osm-nust-export.py
           - osm-areas-export.py
+          - osm-geocode-areas.py
 
 permissions:
   contents: write

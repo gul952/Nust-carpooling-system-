@@ -1,4 +1,5 @@
 import { SERVICE_AREA, inServiceArea } from "@/lib/geo";
+import type { QuickPlace } from "@/lib/quick-places";
 
 /**
  * Finding a place by name, for the "pin on the map" step. Two sources, both free:
@@ -42,7 +43,15 @@ const KIND_LABEL: Record<string, string> = {
   NUST_GATE: "NUST gate",
   NUST_DEPARTMENT: "NUST school or department",
   NUST_LANDMARK: "NUST",
+  RAWALPINDI: "Rawalpindi area",
+  ISLAMABAD: "Islamabad area or housing society",
+  STATION: "Station",
+  HOSTEL: "Private hostel near NUST",
 };
+
+/** The popular places, shaped like our other listed places so one search covers them all. */
+export const quickAsListed = (quick: readonly QuickPlace[]): ListedPlace[] =>
+  quick.map((q) => ({ code: q.id, kind: q.group, name: q.name, lat: q.lat, lng: q.lng }));
 
 const norm = (s: string) =>
   s

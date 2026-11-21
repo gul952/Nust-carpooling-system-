@@ -1,3 +1,4 @@
+import { QUICK_PLACES } from "@/lib/quick-places";
 import { nearestPlace } from "@/lib/geo";
 import { describeSchedule, type Day, type Direction } from "@/lib/trips/schedule";
 import type { MatchRow } from "./adapter";
@@ -64,9 +65,23 @@ export const CARD_FIELDS = [
 
 type SectorPlace = { name: string; lat: number; lng: number };
 
+/** Broad areas that can name a pin outside Islamabad's sectors (a pin in Saddar is "Near Saddar", not "Near G-10"). */
+const AREA_REFERENCES: SectorPlace[] = QUICK_PLACES.filter(
+  (p) => p.group === "RAWALPINDI" || p.group === "ISLAMABAD",
+);
+
 const round5 = (m: number | null) => (m === null ? null : Math.round(m / 5) * 5);
 
-/** Home areas at sector level. A map pin or custom place becomes "Near <closest sector>". */
+/** What a map pin is called on a public card: "Near" the closest sector or popular area, never the exact spot. */
+export function describePin(
+  point: { lat: number; lng: number },
+  sectors: SectorPlace[],
+): string {
+  const near = nearestPlace(point, [...sectors, ...AREA_REFERENCES]);
+  return near ? `Near ${near.place.name}` : "Islamabad area";
+}
+
+/** Home areas at sector level. A map pin or custom place becomes "Near <closest sector or popular area>". */
 export function describeAreas(
   row: MatchRow,
   sectors: SectorPlace[],
@@ -80,8 +95,7 @@ export function describeAreas(
   const label = (l: (typeof homeRows)[number]): string | null => {
     if (l.kind === "SECTOR" && l.place) return l.place.name;
     if (l.lat !== null && l.lng !== null) {
-      const near = nearestPlace({ lat: l.lat, lng: l.lng }, sectors);
-      return near ? `Near ${near.place.name}` : "Islamabad area";
+      return describePin({ lat: l.lat, lng: l.lng }, sectors);
     }
     return null;
   };

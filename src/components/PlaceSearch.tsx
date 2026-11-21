@@ -2,9 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Input } from "@/components/ui";
+import { QUICK_GROUP_TITLE, QUICK_PLACES, type QuickGroup } from "@/lib/quick-places";
 import {
   MIN_QUERY_LENGTH,
   cleanQuery,
+  quickAsListed,
   searchListed,
   searchOnline,
   type FoundPlace,
@@ -38,7 +40,9 @@ export function PlaceSearch({
   const abort = useRef<AbortController | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const local = useMemo(() => searchListed(places, query), [places, query]);
+  // Sectors, NUST places and the popular places are searched together, instantly.
+  const everything = useMemo(() => [...places, ...quickAsListed(QUICK_PLACES)], [places]);
+  const local = useMemo(() => searchListed(everything, query), [everything, query]);
   const tooShort = cleanQuery(query) === null;
 
   useEffect(
@@ -117,6 +121,40 @@ export function PlaceSearch({
           {busy ? "Searching…" : "Search"}
         </Button>
       </div>
+
+      <details className="border-border rounded-md border px-3 py-2 text-sm">
+        <summary className="cursor-pointer font-medium">
+          Popular places (Rawalpindi, stations, hostels near NUST)
+        </summary>
+        <div className="mt-3 flex flex-col gap-4">
+          {(Object.keys(QUICK_GROUP_TITLE) as QuickGroup[]).map((g) => (
+            <fieldset key={g}>
+              <legend className="mb-1.5 font-medium">{QUICK_GROUP_TITLE[g]}</legend>
+              <div className="flex flex-wrap gap-2">
+                {QUICK_PLACES.filter((q) => q.group === g).map((q) => (
+                  <button
+                    key={q.id}
+                    type="button"
+                    className="border-border bg-surface hover:bg-background rounded-full border px-3 py-1.5"
+                    onClick={() =>
+                      choose({
+                        id: q.id,
+                        name: q.name,
+                        detail: QUICK_GROUP_TITLE[g],
+                        lat: q.lat,
+                        lng: q.lng,
+                        source: "LIST",
+                      })
+                    }
+                  >
+                    {q.name}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+        </div>
+      </details>
 
       <div aria-live="polite" className="flex flex-col gap-2">
         {local.length > 0 && (
