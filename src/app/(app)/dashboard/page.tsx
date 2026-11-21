@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { DashboardSide } from "@/components/DashboardSide";
 import { ModePicker } from "@/components/ModePicker";
+import { MotionChoice } from "@/components/stage/MotionChoice";
+import { Alert, CheckIcon, Chip, PageHeader } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDashboardSummary } from "@/lib/dashboard/summary";
 import { getDb } from "@/lib/db";
@@ -16,7 +18,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 // while the static shell renders immediately.
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+    <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-7 sm:px-8">
       <Suspense fallback={<Skeleton />}>
         <DashboardContent />
       </Suspense>
@@ -27,7 +29,7 @@ export default function DashboardPage() {
 function Skeleton() {
   return (
     <div aria-busy="true" aria-label="Loading your dashboard" className="animate-pulse">
-      <div className="bg-border h-7 w-56 rounded" />
+      <div className="bg-border h-8 w-56 rounded" />
       <div className="bg-border/60 mt-8 h-48 rounded-md" />
     </div>
   );
@@ -40,9 +42,21 @@ async function DashboardContent() {
 
   if (!student.mode) {
     return (
-      <section className="mx-auto max-w-lg">
-        <h1 className="text-2xl font-bold tracking-tight">Welcome, {first}</h1>
-        <p className="text-success mt-1 text-sm">NUST email verified ✓</p>
+      <section className="mx-auto max-w-2xl">
+        <PageHeader
+          title={`Welcome, ${first}`}
+          lead={
+            <span className="text-success inline-flex items-center gap-1.5 font-medium">
+              <CheckIcon /> NUST email verified. Two quick choices to finish setting up.
+            </span>
+          }
+        />
+        <h2 className="mt-8 text-xl font-semibold">Map animation</h2>
+        <p className="text-muted mt-1 mb-3 text-sm">
+          The campus map behind the pages is animated. Keep it on, or turn it off if you
+          prefer a still page.
+        </p>
+        <MotionChoice />
         <h2 className="mt-8 text-xl font-semibold">What are you looking for?</h2>
         <p className="text-muted mt-1 mb-4 text-sm">
           You can change this any time from your profile.
@@ -60,53 +74,63 @@ async function DashboardContent() {
 
   return (
     <>
-      <h1 className="text-2xl font-bold tracking-tight">Welcome, {first}</h1>
-      <p className="text-success mt-1 text-sm">NUST email verified ✓</p>
+      <PageHeader
+        title={`Welcome, ${first}`}
+        lead={
+          <span className="text-success inline-flex items-center gap-1.5 font-medium">
+            <CheckIcon /> NUST email verified
+          </span>
+        }
+      />
 
-      <section className="border-border bg-surface mt-8 rounded-md border p-5">
-        <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
-      </section>
+      <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <section className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5">
+          <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
+        </section>
 
-      <section className="border-border bg-surface mt-4 flex items-center justify-between gap-4 rounded-md border p-5">
-        <div>
-          <p className="text-muted text-sm">You are</p>
-          <p className="font-semibold">{MODE_LABEL[student.mode as Mode]}</p>
-        </div>
-        <Link
-          href="/profile#looking-for"
-          className="text-brand text-sm font-medium underline"
-        >
-          Change
-        </Link>
-      </section>
+        <section className="border-border bg-surface border-t-brand flex items-center justify-between gap-4 rounded-md border border-t-4 p-5">
+          <div>
+            <p className="text-muted text-sm">You are</p>
+            <p className="text-brand font-serif text-xl font-semibold">
+              {MODE_LABEL[student.mode as Mode]}
+            </p>
+          </div>
+          <Link
+            href="/profile#looking-for"
+            className="text-brand text-sm font-semibold underline underline-offset-2"
+          >
+            Change
+          </Link>
+        </section>
+      </div>
 
       {student.role === "ADMIN" && (
         <p className="mt-4 text-sm">
-          <Link href="/admin" className="text-brand font-medium underline">
+          <Chip tone="info">Admin</Chip>{" "}
+          <Link href="/admin" className="text-brand font-semibold underline">
             Open the admin area
           </Link>
         </p>
       )}
-      {student.accountStatus !== "ACTIVE" && (
-        <p role="status" className="border-accent mt-4 rounded-md border p-4 text-sm">
-          Your carpool availability is off, so you are hidden from matching and see no
-          suggestions. Turn it on above whenever you are ready.
-        </p>
-      )}
-      {summary.totals.needsReply > 0 && (
-        <p
-          role="status"
-          className="border-accent bg-surface mt-4 rounded-md border p-4 text-sm"
-        >
-          <span className="font-semibold">
-            {summary.totals.needsReply} request
-            {summary.totals.needsReply === 1 ? "" : "s"} waiting for your reply.
-          </span>{" "}
-          <Link href="/requests" className="text-brand underline">
-            Open Requests
-          </Link>
-        </p>
-      )}
+      <div className="mt-4 flex flex-col gap-3 empty:hidden">
+        {student.accountStatus !== "ACTIVE" && (
+          <Alert tone="warning">
+            Your carpool availability is off, so you are hidden from matching and see no
+            suggestions. Turn it on above whenever you are ready.
+          </Alert>
+        )}
+        {summary.totals.needsReply > 0 && (
+          <Alert tone="info">
+            <span className="font-semibold">
+              {summary.totals.needsReply} request
+              {summary.totals.needsReply === 1 ? "" : "s"} waiting for your reply.
+            </span>{" "}
+            <Link href="/requests" className="text-brand font-semibold underline">
+              Open Requests
+            </Link>
+          </Alert>
+        )}
+      </div>
 
       {summary.sides.map((side) => (
         <DashboardSide key={side.side} summary={side} either={summary.sides.length > 1} />

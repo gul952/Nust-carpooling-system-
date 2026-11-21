@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { TripStatusButton } from "@/components/TripStatusButton";
+import { CheckIcon, Chip, EmptyState, PageHeader, buttonClass } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import {
@@ -19,17 +20,19 @@ import { DeleteTripButton } from "./DeleteTripButton";
 
 export const metadata: Metadata = { title: "My trips" };
 
-const linkBtn =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-sm font-semibold text-brand-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const textLink =
-  "text-sm font-medium text-brand underline focus-visible:outline-2 focus-visible:outline-brand";
+  "text-brand text-sm font-semibold underline underline-offset-2 hover:text-night";
 
 export default function TripsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+    <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-7 sm:px-8">
       <Suspense
         fallback={
-          <div aria-busy="true" className="bg-border/60 h-64 animate-pulse rounded-md" />
+          <div
+            aria-busy="true"
+            aria-label="Loading your trips"
+            className="bg-border/60 h-64 animate-pulse rounded-md"
+          />
         }
       >
         <TripsContent />
@@ -61,20 +64,28 @@ async function TripsContent() {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">My trips</h1>
-        <Link href="/trips/new" className={linkBtn}>
-          Create a trip
-        </Link>
-      </div>
+      <PageHeader
+        title="My trips"
+        lead="A trip tells us when and where you travel to or from NUST. Matches are built from your active trips."
+        action={
+          <Link href="/trips/new" className={buttonClass("primary")}>
+            Create a trip
+          </Link>
+        }
+      />
 
       {trips.length === 0 ? (
-        <div className="border-border mt-8 rounded-md border border-dashed p-8 text-center">
-          <p className="font-medium">You haven&apos;t created a trip yet.</p>
-          <p className="text-muted mt-1 text-sm">
-            A trip tells us when and where you travel to or from NUST. Matches are built
-            from your active trips.
-          </p>
+        <div className="mt-8">
+          <EmptyState
+            title="You haven't created a trip yet."
+            action={
+              <Link href="/trips/new" className={buttonClass("primary")}>
+                Create your first trip
+              </Link>
+            }
+          >
+            It only takes three short steps: schedule, locations, then vehicle and fare.
+          </EmptyState>
         </div>
       ) : (
         <ul className="mt-6 flex flex-col gap-4">
@@ -92,12 +103,21 @@ async function TripsContent() {
                     ? "Active · Full"
                     : "Active"
                   : "Paused";
+            const tone =
+              t.status === "DRAFT"
+                ? "warning"
+                : t.status === "ACTIVE"
+                  ? "success"
+                  : "neutral";
 
             return (
-              <li key={t.id} className="border-border bg-surface rounded-md border p-5">
+              <li
+                key={t.id}
+                className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
+              >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <h2 className="font-semibold">
+                    <h2 className="text-xl font-semibold">
                       {t.tripType === "ONE_TIME" ? t.eventName : "Regular commute"}
                     </h2>
                     <p className="text-muted text-sm">
@@ -106,17 +126,7 @@ async function TripsContent() {
                       {t.eventDate && ` · ${formatDate(t.eventDate)}`}
                     </p>
                   </div>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                      t.status === "DRAFT"
-                        ? "border-accent text-foreground"
-                        : t.status === "ACTIVE"
-                          ? "border-success text-success"
-                          : "border-border text-muted"
-                    }`}
-                  >
-                    {badge}
-                  </span>
+                  <Chip tone={tone}>{badge}</Chip>
                 </div>
 
                 <ul className="mt-3 flex flex-col gap-1 text-sm">
@@ -146,7 +156,7 @@ async function TripsContent() {
                 )}
 
                 {t.status === "DRAFT" && (
-                  <div className="border-border mt-3 rounded-md border p-3 text-sm">
+                  <div className="border-border bg-warning-tint mt-3 rounded-md border p-3 text-sm">
                     <p className="font-medium">
                       {missing.length === 0
                         ? "Ready to activate"
@@ -158,7 +168,9 @@ async function TripsContent() {
                         return (
                           <li key={step}>
                             {done ? (
-                              <span className="text-success">✓ {STEP_LABEL[step]}</span>
+                              <span className="text-success inline-flex items-center gap-1 font-medium">
+                                <CheckIcon /> {STEP_LABEL[step]}
+                              </span>
                             ) : (
                               <Link href={stepHref(t.id, step)} className={textLink}>
                                 ○ {STEP_LABEL[step]}
@@ -174,12 +186,15 @@ async function TripsContent() {
                   </div>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                <div className="border-border mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 border-t pt-4">
                   {(t.status !== "DRAFT" || missing.length === 0) && (
                     <TripStatusButton tripId={t.id} status={t.status} />
                   )}
                   {t.status === "DRAFT" && missing.length > 0 && (
-                    <Link href={stepHref(t.id, missing[0])} className={linkBtn}>
+                    <Link
+                      href={stepHref(t.id, missing[0])}
+                      className={buttonClass("primary")}
+                    >
                       Continue setup
                     </Link>
                   )}

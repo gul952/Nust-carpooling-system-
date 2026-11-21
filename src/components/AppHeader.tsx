@@ -1,36 +1,32 @@
-import Link from "next/link";
-import { APP_NAME } from "@/config/app";
+import { Suspense } from "react";
+import { Brand } from "@/components/Brand";
+import { HeaderRoute } from "@/components/HeaderRoute";
 import { LogoutButton } from "@/components/LogoutButton";
+import { MotionToggle } from "@/components/stage/MotionToggle";
+import { TabBar } from "@/components/TabBar";
 
-const link =
-  "rounded-md px-3 py-2 text-sm font-medium hover:bg-background focus-visible:outline-2 focus-visible:outline-brand";
-
+/**
+ * Signed-in header: logo, the six-stop route (on larger screens), the Motion switch and Log out.
+ * On phones the route is replaced by a tab bar at the bottom of the screen.
+ */
 export function AppHeader() {
   return (
-    <header className="border-border bg-surface border-b">
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-6 py-2">
-        <Link href="/dashboard" className="text-brand font-bold tracking-tight">
-          {APP_NAME}
-        </Link>
-        <nav aria-label="Main" className="flex items-center gap-1">
-          <Link href="/dashboard" className={link}>
-            Dashboard
-          </Link>
-          <Link href="/matches" className={link}>
-            Matches
-          </Link>
-          <Link href="/requests" className={link}>
-            Requests
-          </Link>
-          <Link href="/trips" className={link}>
-            My trips
-          </Link>
-          <Link href="/profile" className={link}>
-            Profile
-          </Link>
+    <>
+      <header className="site-header">
+        <Brand href="/dashboard" />
+        <div className="hidden min-w-0 flex-1 md:block">
+          <Suspense fallback={<div className="route" />}>
+            <HeaderRoute />
+          </Suspense>
+        </div>
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <MotionToggle />
           <LogoutButton />
-        </nav>
-      </div>
-    </header>
+        </div>
+      </header>
+      <Suspense fallback={null}>
+        <TabBar />
+      </Suspense>
+    </>
   );
 }

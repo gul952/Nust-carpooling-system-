@@ -1,3 +1,4 @@
+import { CheckIcon, Chip } from "@/components/ui";
 import type { AnonymousCard } from "@/lib/matching/cards";
 import { DIRECTION_LABEL } from "@/lib/trips/schedule";
 
@@ -7,12 +8,12 @@ const PREF = {
   MOTORBIKE: "a motorbike",
   EITHER: "either a car or a motorbike",
 } as const;
-const STRENGTH_STYLE = {
-  STRONG: "border-success text-success",
-  GOOD: "border-brand text-brand",
-  FAIR: "border-accent text-foreground",
-  WEAK: "border-border text-muted",
-  NONE: "border-border text-muted",
+const STRENGTH = {
+  STRONG: { label: "Strong match", style: "text-success" },
+  GOOD: { label: "Good match", style: "text-brand" },
+  FAIR: { label: "Fair match", style: "text-accent-text" },
+  WEAK: { label: "Weak match", style: "text-muted" },
+  NONE: { label: "Not compatible", style: "text-muted" },
 } as const;
 
 /**
@@ -27,26 +28,37 @@ export function MatchCard({
   footer?: React.ReactNode;
 }) {
   const providing = card.role === "OFFER";
+  const strength = STRENGTH[card.strength];
   return (
     <article
       aria-label={`Potential match, ${card.score} percent compatible`}
-      className="border-border bg-surface rounded-md border p-5"
+      className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
     >
-      <header className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-semibold">NUST student</h3>
-          <p className="text-muted text-sm">
-            {card.department.code} · Batch {card.batch} · {DEGREE[card.degreeLevel]}
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-xl font-semibold">NUST student</h3>
+            <Chip tone="info">Anonymous</Chip>
+          </div>
+          <p className="text-muted mt-0.5 text-sm">
+            {card.department.name} · Batch {card.batch} · {DEGREE[card.degreeLevel]}
           </p>
         </div>
-        <p
-          className={`rounded-full border px-3 py-1 text-sm font-semibold ${STRENGTH_STYLE[card.strength]}`}
-        >
-          {card.score}% compatible
+        <p className="sm:border-border flex shrink-0 items-baseline gap-2 sm:min-w-28 sm:flex-col sm:items-center sm:gap-0 sm:border-l sm:border-dashed sm:pl-6">
+          <span className="text-brand font-serif text-4xl leading-none font-bold">
+            {card.score}
+            <span className="text-xl">%</span>
+          </span>
+          <span
+            className={`text-xs font-semibold tracking-wide uppercase sm:mt-1 ${strength.style}`}
+          >
+            {strength.label}
+            <span className="sr-only">, {card.score} percent compatible</span>
+          </span>
         </p>
       </header>
 
-      <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
+      <dl className="mt-4 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[7rem_1fr]">
         <dt className="text-muted">Trip</dt>
         <dd>
           {providing ? "Offering a ride" : "Looking for a ride"} ·{" "}
@@ -77,7 +89,7 @@ export function MatchCard({
       </dl>
 
       {card.summary.length > 0 && (
-        <ul className="mt-4 flex flex-col gap-0.5 text-sm font-medium">
+        <ul className="bg-background mt-4 flex flex-col gap-0.5 rounded-sm px-3 py-2 text-sm font-medium">
           {card.summary.map((l) => (
             <li key={l}>{l}</li>
           ))}
@@ -87,9 +99,16 @@ export function MatchCard({
       <ul className="mt-3 flex flex-col gap-1 text-sm">
         {card.explanation.map((l) => (
           <li key={l.text} className="flex gap-2">
-            <span aria-hidden className={l.ok ? "text-success" : "text-danger"}>
-              {l.ok ? "✓" : "!"}
-            </span>
+            {l.ok ? (
+              <CheckIcon className="text-success mt-1" />
+            ) : (
+              <span
+                aria-hidden
+                className="text-danger mt-px w-3.5 shrink-0 text-center font-bold"
+              >
+                !
+              </span>
+            )}
             <span className="sr-only">{l.ok ? "Good: " : "Note: "}</span>
             <span className={l.ok ? "" : "text-muted"}>{l.text}</span>
           </li>
@@ -97,7 +116,9 @@ export function MatchCard({
       </ul>
 
       {footer && (
-        <footer className="mt-4 flex flex-wrap items-center gap-3">{footer}</footer>
+        <footer className="border-border mt-4 flex flex-wrap items-center gap-3 border-t pt-4">
+          {footer}
+        </footer>
       )}
     </article>
   );

@@ -25,7 +25,7 @@ export function DeleteTripButton({ tripId }: { tripId: string }) {
   return (
     <span className="flex items-center gap-2 text-sm">
       Delete this trip?
-      <Button variant="secondary" onClick={remove} disabled={busy}>
+      <Button variant="danger" onClick={remove} disabled={busy}>
         {busy ? "Deleting…" : "Yes, delete"}
       </Button>
       <Button variant="ghost" onClick={() => setConfirming(false)} disabled={busy}>

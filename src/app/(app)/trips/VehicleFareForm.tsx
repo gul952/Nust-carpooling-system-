@@ -109,11 +109,14 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
         e.preventDefault();
         void save(false);
       }}
-      className="flex flex-col gap-10"
+      className="flex flex-col gap-6"
       noValidate
     >
-      <section aria-labelledby="vehicle" className="flex flex-col gap-4">
-        <h2 id="vehicle" className="text-lg font-semibold">
+      <section
+        aria-labelledby="vehicle"
+        className="border-border border-t-brand bg-surface flex flex-col gap-4 rounded-md border border-t-4 p-5"
+      >
+        <h2 id="vehicle" className="text-xl font-semibold">
           {copy.vehicleTitle}
         </h2>
 
@@ -158,7 +161,7 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
                       −
                     </Button>
                     <output
-                      className="min-w-8 text-center text-xl font-semibold"
+                      className="text-brand min-w-10 text-center font-serif text-3xl font-bold"
                       aria-live="polite"
                     >
                       {seats}
@@ -197,9 +200,12 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
         )}
       </section>
 
-      <section aria-labelledby="fare" className="flex flex-col gap-4">
+      <section
+        aria-labelledby="fare"
+        className="border-border border-t-brand bg-surface flex flex-col gap-4 rounded-md border border-t-4 p-5"
+      >
         <div>
-          <h2 id="fare" className="text-lg font-semibold">
+          <h2 id="fare" className="text-xl font-semibold">
             {copy.fareTitle}
           </h2>
           <p className="text-muted text-sm">{copy.fareHelp}</p>
@@ -246,7 +252,7 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
             <span className="text-muted">Enter both amounts to see your range.</span>
           )}
         </p>
-        <p className="border-border bg-surface text-muted rounded-md border px-3 py-2 text-xs">
+        <p className="border-border bg-tint text-brand rounded-md border px-3 py-2 text-xs">
           {FARE_PRIVACY_NOTE}
         </p>
       </section>

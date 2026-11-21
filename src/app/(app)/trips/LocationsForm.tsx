@@ -163,10 +163,13 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
       : copy.withRadiusLabel(radiusLabel(numericRadius ?? 2000));
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-10" noValidate>
-      <section aria-labelledby="home" className="flex flex-col gap-6">
+    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
+      <section
+        aria-labelledby="home"
+        className="border-border border-t-brand bg-surface flex flex-col gap-6 rounded-md border border-t-4 p-5"
+      >
         <div>
-          <h2 id="home" className="text-lg font-semibold">
+          <h2 id="home" className="text-xl font-semibold">
             {copy.title}
           </h2>
           <p className="text-muted text-sm">{copy.help}</p>
@@ -270,7 +273,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
                     type="button"
                     onClick={() => patch({ regions: s.regions.filter((x) => x !== c) })}
                     aria-label={`Remove ${byCode.get(c)?.name ?? c}`}
-                    className="border-brand bg-brand/5 hover:bg-brand/10 rounded-full border px-3 py-1 text-sm"
+                    className="border-brand bg-tint text-brand hover:bg-tint/60 min-h-9 rounded-full border px-3 py-1 text-sm font-medium"
                   >
                     {byCode.get(c)?.name ?? c} ✕
                   </button>
@@ -296,7 +299,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
                         patch({ regions: [...s.regions, p.code] });
                       setQ("");
                     }}
-                    className="border-border bg-surface hover:bg-background rounded-full border px-3 py-1 text-sm"
+                    className="border-field bg-surface hover:bg-tint min-h-9 rounded-full border px-3 py-1 text-sm"
                   >
                     + {p.name}
                   </button>
@@ -338,9 +341,12 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         )}
       </section>
 
-      <section aria-labelledby="campus" className="flex flex-col gap-4">
+      <section
+        aria-labelledby="campus"
+        className="border-border border-t-brand bg-surface flex flex-col gap-4 rounded-md border border-t-4 p-5"
+      >
         <div>
-          <h2 id="campus" className="text-lg font-semibold">
+          <h2 id="campus" className="text-xl font-semibold">
             {campusText.title}
           </h2>
           <p className="text-muted text-sm">{campusText.help}</p>
@@ -390,7 +396,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
                           className={`has-[:focus-visible]:outline-brand cursor-pointer rounded-full border px-3 py-1.5 text-sm has-[:focus-visible]:outline-2 ${
                             on
                               ? "border-brand bg-brand text-brand-foreground"
-                              : "border-border bg-surface hover:bg-background"
+                              : "border-field bg-surface hover:bg-tint"
                           }`}
                         >
                           <input
