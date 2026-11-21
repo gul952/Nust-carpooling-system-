@@ -1,0 +1,23 @@
+{"g":"hostel","id":"w782031685","name":"Islamabad Model College for Girls","lat":33.679201,"lon":72.988227,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w782031691","name":"Islamabad Model College for Boys","lat":33.676004,"lon":72.985952,"tags":{"amenity":"school","operator":"Federal Government"}}
+{"g":"hostel","id":"w868317312","name":"Eman's Girls Hostel","lat":33.676194,"lon":72.996854,"tags":{}}
+{"g":"hostel","id":"w978724677","name":"Islamabad Model School for Boys","lat":33.614415,"lon":72.969662,"tags":{"amenity":"school","operator":"Ministry of Education","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w981703456","name":"Islamabad Model School for Girls I-14/3","lat":33.619876,"lon":72.969729,"tags":{"amenity":"school","operator":"Federal Government","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w981705455","name":"Islamabad Model College for Girls I-14/3","lat":33.619995,"lon":72.968366,"tags":{"amenity":"college","operator":"Federal Government","addr:city":"اسلام آباد"}}
+{"g":"hostel","id":"w984308946","name":"Islamabad Model School for Boys","lat":33.61444,"lon":72.969589,"tags":{"addr:city":"اسلام آباد","building":"school"}}
+{"g":"hostel","id":"w1152594118","name":"Khadija Hostel","lat":33.644549,"lon":72.994841,"tags":{"addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"w1213687805","name":"Boys salon","lat":33.639714,"lon":72.987876,"tags":{"addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"w1219640702","name":"Way to Mess And Hostels","lat":33.619543,"lon":72.957649,"tags":{"highway":"cycleway"}}
+{"g":"hostel","id":"w1308562366","name":"Islamabad Model School and College for Girls G-11/1","lat":33.66326,"lon":72.993816,"tags":{"building":"college"}}
+{"g":"hostel","id":"w1308564501","name":"OPF Girls College","lat":33.685688,"lon":72.983773,"tags":{"amenity":"college","operator":"Federal Government"}}
+{"g":"hostel","id":"w1308567166","name":"Islamabad Model College for Girls G-10/2","lat":33.679039,"lon":73.012278,"tags":{"building":"school"}}
+{"g":"hostel","id":"w1308567961","name":"Islamabad Model College for Boys G-10/4","lat":33.676094,"lon":73.021961,"tags":{"building":"college"}}
+{"g":"hostel","id":"w1561057074","name":"Islamabad Model College for Girls IMCG G-13","lat":33.646277,"lon":72.963394,"tags":{"addr:city":"islamabad","building":"school"}}
+{"g":"hostel","id":"r10827582","name":"Islamabad Model School For Girls G-10/1","lat":33.672563,"lon":73.013695,"tags":{"building":"school"}}
+{"g":"hostel","id":"r16442296","name":"Ayesha Hostel","lat":33.645033,"lon":72.994472,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"residential"}}
+{"g":"hostel","id":"r16448907","name":"Rehmat","lat":33.64005,"lon":72.986571,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"r16448908","name":"Hajveri Hostel","lat":33.639186,"lon":72.986003,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"r16448909","name":"Zakariya Hostel","lat":33.639693,"lon":72.98565,"tags":{"tourism":"hostel","addr:city":"islamabad","building":"yes"}}
+{"g":"hostel","id":"r16449233","name":"Fatima II","lat":33.642903,"lon":72.986429,"tags":{"tourism":"hostel","building":"yes"}}
+{"g":"hostel","id":"r16449234","name":"Razi 1","lat":33.639595,"lon":72.986895,"tags":{"tourism":"hostel"}}
+{"g":"hostel","id":"r16626701","name":"Girls Hostel","lat":33.620534,"lon":72.958657,"tags":{"tourism":"hostel","building":"yes"}}
