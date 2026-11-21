@@ -33,7 +33,9 @@ ISLAMABAD = ["Bahria Town", "DHA", "Gulberg Greens", "Gulberg", "Park Road", "Ch
              "Islamabad Expressway", "Saidpur", "Shahdara", "Bhara Kahu Bazar", "Lehtrar Road", "Thalian", "Mumtaz City",
              "Kuri", "Rawal Lake", "Sector B", "Tramri", "Sohan", "Lohi Bher", "Shah Allah Ditta", "Ali Pur"]
 NAMES = sorted(set(RAWALPINDI + ISLAMABAD))
-RX = "^(" + "|".join(n.replace(" ", "[ -]") for n in NAMES) + ")( Phase [0-9IVX]+| Sector [A-Z]| Block [A-Z])?$"
+# The name may carry extras ("Satellite Town, Rawalpindi", "Bahria Town Phase 4"), so match it as whole
+# words anywhere in OpenStreetMap's name and pick the best candidate when curating.
+RX = "(^|[^A-Za-z])(" + "|".join(n.replace(" ", "[ -]") for n in NAMES) + ")([^A-Za-z]|$)"
 
 
 def overpass(query):
@@ -77,11 +79,13 @@ def emit(group, elements):
 
 
 print("=== A. localities ===")
-emit("area", overpass(f"""[out:json][timeout:120];
-(nwr["place"~"^(suburb|neighbourhood|quarter|town|city|village|locality|hamlet)$"]["name"~"{RX}",i]({AREA});
- nwr["landuse"="residential"]["name"~"{RX}",i]({AREA});
- nwr["boundary"="administrative"]["name"~"{RX}",i]({AREA}););
-out center tags;""")["elements"])
+area_rows = []
+for kind_filter in ('["place"~"^(suburb|neighbourhood|quarter|town|city|village|locality|hamlet)$"]',
+                    '["landuse"="residential"]', '["boundary"="administrative"]'):
+    area_rows += overpass(f"""[out:json][timeout:90];
+nwr{kind_filter}["name"~"{RX}",i]({AREA});
+out center tags;""")["elements"]
+emit("area", area_rows)
 
 print("=== B. metrobus stations ===")
 emit("metro", overpass(f"""[out:json][timeout:120];
