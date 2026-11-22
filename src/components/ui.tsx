@@ -306,3 +306,60 @@ export function Steps({ labels, current }: { labels: string[]; current: number }
     </ol>
   );
 }
+
+function Chevron({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      className={`shrink-0 transition-transform ${className}`}
+    >
+      <path
+        d="M4 6l4 4 4-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * A section the reader can open and close (a native <details>, so it works with the keyboard and
+ * screen readers and needs no script). Used to keep the detail one click away instead of always on screen.
+ */
+export function Disclosure({
+  summary,
+  hint,
+  children,
+  defaultOpen = false,
+  className = "",
+  id,
+}: {
+  summary: ReactNode;
+  /** A short line next to the title, shown even when closed. */
+  hint?: ReactNode;
+  children: ReactNode;
+  defaultOpen?: boolean;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <details id={id} open={defaultOpen} className={`group ${className}`}>
+      <summary
+        className={`text-brand hover:bg-tint/60 focus-visible:outline-brand flex min-h-11 list-none items-center justify-between gap-3 rounded-md px-1 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden`}
+      >
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-3">
+          <span>{summary}</span>
+          {hint && <span className="text-muted text-sm font-normal">{hint}</span>}
+        </span>
+        <Chevron className="group-open:rotate-180" />
+      </summary>
+      <div className="pt-2">{children}</div>
+    </details>
+  );
+}

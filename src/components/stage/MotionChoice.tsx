@@ -1,5 +1,6 @@
 "use client";
 
+import { saveMotion } from "./motion-save";
 import { setStage, useStage } from "./state";
 
 const OPTIONS = [
@@ -15,7 +16,7 @@ const OPTIONS = [
   },
 ];
 
-/** Shown during first-time setup. Applies at once and is remembered on this device. */
+/** Shown during first-time setup and in the profile. Applies at once and is saved on the account. */
 export function MotionChoice() {
   const { motion } = useStage();
   return (
@@ -36,7 +37,10 @@ export function MotionChoice() {
               name="motion"
               value={o.value}
               checked={motion === o.value}
-              onChange={() => setStage({ motion: o.value })}
+              onChange={() => {
+                setStage({ motion: o.value });
+                saveMotion(o.value);
+              }}
               className="sr-only"
             />
             <span className="font-semibold">{o.title}</span>
@@ -45,7 +49,8 @@ export function MotionChoice() {
         ))}
       </div>
       <p className="text-muted text-xs">
-        You can change this any time with the Motion button at the top of the page.
+        Saved to your account, so it is the same on every device. You can change it any
+        time with the Motion button at the top of the page.
       </p>
     </fieldset>
   );

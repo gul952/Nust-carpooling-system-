@@ -11,16 +11,16 @@ Postgres on Neon (free plan, Singapore). Schema: `prisma/schema.prisma`. Migrati
 
 ## Models
 
-| Model                      | Purpose                                                                                                               |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Department, Place          | Seeded reference data (departments; sectors, NUST gates, NUST departments with approximate coordinates)               |
-| Student                    | Verified identity, gender, degree level, role, account status, Offer/Find/Either `mode`                               |
-| EmailVerification, Session | Email verification codes and revocable sessions                                                                       |
-| Trip                       | One side of a match (`role` OFFER or FIND), regular or one-time, direction, status, private fare range, vehicle/seats |
-| ScheduleSlot               | Per-day going/leaving minutes and flexibility (one-time trips use one row with `day = NULL`)                          |
-| TripLocation               | Pickup and drop-off areas: NUST general/gate/department, sector, map point, custom; optional radius                   |
-| Match                      | Provider/seeker pair with score, explanation, source, status and per-side acceptance timestamps                       |
-| AdminAction                | Audit trail of admin actions                                                                                          |
+| Model                      | Purpose                                                                                                                                            |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Department, Place          | Seeded reference data (departments; sectors, NUST gates, NUST departments with approximate coordinates)                                            |
+| Student                    | Verified identity, gender, degree level, role, account status, Offer/Find/Either `mode`, saved map-animation choice `motionOn` (null until chosen) |
+| EmailVerification, Session | Email verification codes and revocable sessions                                                                                                    |
+| Trip                       | One side of a match (`role` OFFER or FIND), regular or one-time, direction, status, private fare range, vehicle/seats                              |
+| ScheduleSlot               | Per-day going/leaving minutes and flexibility (one-time trips use one row with `day = NULL`)                                                       |
+| TripLocation               | Pickup and drop-off areas: NUST general/gate/department, sector, map point, custom; optional radius                                                |
+| Match                      | Provider/seeker pair with score, explanation, source, status and per-side acceptance timestamps                                                    |
+| AdminAction                | Audit trail of admin actions                                                                                                                       |
 
 ## Enforced in the database (CHECK constraints)
 

@@ -4,6 +4,7 @@ import { toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, describeAreas, type AnonymousCard } from "./cards";
 import { matchTrips, type PairMatch } from "./pair";
 import { matchInclude } from "./service";
+import { loadSectors } from "./sectors";
 import {
   OPEN_STATUSES,
   StatusError,
@@ -12,6 +13,7 @@ import {
   canReveal,
   confirm,
   decline,
+  hasAccepted,
   sideOf,
   type MatchState,
   type Side,
@@ -53,6 +55,18 @@ export type MatchItem = {
   score: number;
   createdAt: string;
   actions: { accept: boolean; decline: boolean; cancel: boolean; confirm: boolean };
+  /**
+   * The request is open and this student has not answered it yet. This is what "Incoming" means.
+   * It stays true when the ride has filled up meanwhile (accepting is then switched off, see
+   * `unavailable`), so such a request is still shown as waiting for a reply, with the reason.
+   */
+  awaitingYou: boolean;
+  /**
+   * Set on a request that is still open but can no longer be accepted: its ride is full now
+   * (FULL), or a trip was paused, edited or finished, or a profile changed (CHANGED). Declining
+   * and withdrawing still work; accepting is switched off until the pair matches again.
+   */
+  unavailable: "FULL" | "CHANGED" | null;
   other:
     | { revealed: false; card: AnonymousCard }
     | { revealed: true; profile: RevealedProfile };
@@ -89,10 +103,7 @@ export async function listMyMatches(
     include: matchInclude,
   });
   const tripById = new Map(trips.map((t) => [t.id, t as unknown as MatchRow]));
-  const sectors = await db.place.findMany({
-    where: { kind: "SECTOR" },
-    select: { name: true, lat: true, lng: true },
-  });
+  const sectors = await loadSectors(db);
 
   // Contact details are loaded ONLY for students whose match is mutually accepted or confirmed.
   const revealIds = new Set<string>();
@@ -118,6 +129,7 @@ export async function listMyMatches(
     const otherId = side === "PROVIDER" ? m.seekerStudentId : m.providerStudentId;
 
     let other: MatchItem["other"];
+    let unavailable: MatchItem["unavailable"] = null;
     if (canReveal(m as MatchState, studentId) && personById.has(otherId)) {
       const p = personById.get(otherId)!;
       other = {
@@ -151,13 +163,14 @@ export async function listMyMatches(
       };
     } else {
       // Still anonymous: the same whitelisted card as in the feed.
-      const a = toMatchTrip(mine);
-      const b = toMatchTrip(theirs);
+      const a = toMatchTrip(mine, now);
+      const b = toMatchTrip(theirs, now);
       let result: PairMatch | null = null;
       if (a && b) {
         const r = side === "PROVIDER" ? matchTrips(a, b) : matchTrips(b, a);
         if (r.match) result = r;
-      }
+        else unavailable = r.reason === "FULL" ? "FULL" : "CHANGED";
+      } else unavailable = "CHANGED";
       const fallback: PairMatch = {
         match: true,
         score: m.score,
@@ -182,8 +195,14 @@ export async function listMyMatches(
       myTripId: mine.id,
       score: m.score,
       createdAt: m.createdAt.toISOString(),
+      unavailable: OPEN_STATUSES.includes(m.status) ? unavailable : null,
+      awaitingYou:
+        OPEN_STATUSES.includes(m.status) && !hasAccepted(m as MatchState, side),
       actions: {
-        accept: OPEN_STATUSES.includes(m.status) && can(() => accept(m, studentId, now)),
+        accept:
+          OPEN_STATUSES.includes(m.status) &&
+          unavailable === null &&
+          can(() => accept(m, studentId, now)),
         decline: can(() => decline(m, studentId, now)),
         cancel: can(() => cancel(m, studentId, now).patch),
         confirm:

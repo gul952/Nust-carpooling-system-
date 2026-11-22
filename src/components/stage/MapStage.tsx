@@ -12,31 +12,37 @@ import {
   stopDistance,
   stopForPath,
 } from "./route";
-import { getStage, setStage, useStage } from "./state";
+import { setStage, useStage } from "./state";
 
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
 /**
  * The campus map behind every page. It stays mounted while students move between pages, so the
- * big map file loads once. Changing page drives the car to the new stop (unless Motion is off, when
- * it simply jumps there). "View map" on a page hides the page so the map can be seen on its own.
+ * big map file loads once. While a page is showing the map is only a blurred backdrop; changing
+ * page clears the blur, drives the car to the new stop, and then the page grows back over it.
+ * "View map" on a page hides the page so the map can be seen on its own. With Motion off there is
+ * no map at all: nothing is drawn and the big map file is never requested.
  */
 export function MapStage() {
   const pathname = usePathname();
   const router = useRouter();
   const stage = useStage();
   const active = stopForPath(pathname);
+  const motionOn = stage.motion === "on";
 
   const root = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const car = useRef<SVGGElement>(null);
-  const overlay = useRef<SVGSVGElement>(null);
   const here = useRef<{ stop: number | null; d: number }>({ stop: null, d: 0 });
   const frame = useRef(0);
   const skip = useRef(false);
 
   // Size the world for this screen and keep a point of the map in the middle of the screen.
   useEffect(() => {
+    if (!motionOn) {
+      here.current.stop = null; // when the map comes back it starts from the current page
+      return;
+    }
     const el = root.current;
     const w = world.current;
     const c = car.current;
@@ -92,31 +98,22 @@ export function MapStage() {
       cur.d = target;
       place(target, 1);
       reveal();
-      if (getStage().motion === "on") {
-        const p = pointAt(target);
-        const t0 = performance.now();
-        const step = (now: number) => {
-          const t = Math.min(1, (now - t0) / 1600);
-          const e = ease(t);
-          camera(MAP_W / 2 + (p.x - MAP_W / 2) * e, MAP_H / 2 + (p.y - MAP_H / 2) * e);
-          if (t < 1) frame.current = requestAnimationFrame(step);
-        };
-        camera(MAP_W / 2, MAP_H / 2);
-        frame.current = requestAnimationFrame(step);
-      }
+      const p = pointAt(target);
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 1600);
+        const e = ease(t);
+        camera(MAP_W / 2 + (p.x - MAP_W / 2) * e, MAP_H / 2 + (p.y - MAP_H / 2) * e);
+        if (t < 1) frame.current = requestAnimationFrame(step);
+      };
+      camera(MAP_W / 2, MAP_H / 2);
+      frame.current = requestAnimationFrame(step);
       return cleanup;
     }
 
     if (Math.abs(cur.d - target) < 1) {
       cur.stop = stop;
       place(cur.d, 1);
-      return cleanup;
-    }
-
-    if (getStage().motion === "off") {
-      cur.stop = stop;
-      cur.d = target;
-      place(target, 1);
       return cleanup;
     }
 
@@ -144,15 +141,7 @@ export function MapStage() {
       cleanup();
       setStage({ travel: false });
     };
-  }, [pathname]);
-
-  // Pause the little ambient cars when Motion is off.
-  useEffect(() => {
-    const svg = overlay.current;
-    if (!svg) return;
-    if (stage.motion === "off") svg.pauseAnimations();
-    else svg.unpauseAnimations();
-  }, [stage.motion]);
+  }, [pathname, motionOn]);
 
   // Escape brings the page back from the map-only view.
   useEffect(() => {
@@ -168,6 +157,8 @@ export function MapStage() {
     setStage({ peek: false });
     router.push(href);
   };
+
+  if (!motionOn) return null;
 
   return (
     <>
@@ -186,8 +177,9 @@ export function MapStage() {
             draggable={false}
             width={MAP_W}
             height={MAP_H}
+            loading="lazy"
           />
-          <svg ref={overlay} viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
+          <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
             <path
               d={ROUTE_PATH}
               fill="none"

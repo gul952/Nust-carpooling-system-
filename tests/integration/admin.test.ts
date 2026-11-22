@@ -14,7 +14,7 @@ import {
   tripsForPicker,
   type AdminActor,
 } from "@/lib/admin/service";
-import { cancelMatch, requestMatch, respondToMatch } from "@/lib/matching/requests";
+import { requestMatch, respondToMatch } from "@/lib/matching/requests";
 import { listMyMatches } from "@/lib/matching/reveal";
 import type { MatchEvent } from "@/lib/notify";
 import { locationsInputSchema } from "@/lib/trips/locations";

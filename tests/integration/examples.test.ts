@@ -12,12 +12,7 @@ import {
 import { registerSchema } from "@/lib/auth/validation";
 import { suggestedPairs } from "@/lib/admin/service";
 import { setMode } from "@/lib/profile/service";
-import {
-  cancelMatch,
-  confirmMatch,
-  requestMatch,
-  respondToMatch,
-} from "@/lib/matching/requests";
+import { requestMatch, respondToMatch } from "@/lib/matching/requests";
 import { listMyMatches } from "@/lib/matching/reveal";
 import type { MatchEvent } from "@/lib/notify";
 import { locationsInputSchema } from "@/lib/trips/locations";
@@ -34,31 +29,6 @@ import { createTestDb, type TestDb } from "../helpers/test-db";
 const tripSchema = makeTripInputSchema(() => new Date("2026-10-10T08:00:00Z"));
 let tdb: TestDb;
 type Actor = { id: string; mode: "EITHER" };
-
-const SECRET_NAME = "Zubaida Hashmi";
-const SEEKER_NAME = "Maryam Qureshi";
-const SECRET_PIN = { lat: 33.65421, lng: 72.95873 };
-const SECRET_LABEL = "Behind Sitara Market lane 77";
-
-async function student(
-  email: string,
-  over: Record<string, unknown> = {},
-): Promise<Actor> {
-  const s = await tdb.prisma.student.create({
-    data: {
-      email,
-      name: "Test Person",
-      departmentCode: "SEECS",
-      batch: 2024,
-      degreeLevel: "BACHELORS",
-      gender: "FEMALE",
-      emailVerifiedAt: new Date(),
-      mode: "EITHER",
-      ...over,
-    },
-  });
-  return { id: s.id, mode: "EITHER" };
-}
 
 type TripSpec = {
   role: "OFFER" | "FIND";
@@ -248,7 +218,7 @@ describe("plan section 59: the regular commute, from sign-up to a confirmed carp
       campus: { anywhere: false, places: ["DEPT_SEECS"] },
     });
     // Sara finds: G-13/2, wants NUST, 8:15 and 4:10, car, fare Rs 350 to 450.
-    const saraTrip = await trip(sara, {
+    await trip(sara, {
       role: "FIND",
       direction: "BOTH",
       days: WEEK,
@@ -428,10 +398,10 @@ describe("plan section 60: the concert, a one-time trip next to a regular commut
 
     // The same anonymous, request, mutual acceptance, full profile process applies.
     await requestMatch(tdb.prisma, me, event, fTrip, undefined, NOW);
-    const [m] = await listMyMatches(tdb.prisma, friend.id);
+    const [m] = await listMyMatches(tdb.prisma, friend.id, NOW);
     expect(m.other.revealed).toBe(false);
-    await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT");
-    const [done] = await listMyMatches(tdb.prisma, me.id);
+    await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT", undefined, NOW);
+    const [done] = await listMyMatches(tdb.prisma, me.id, NOW);
     expect(done.other.revealed && done.other.profile.name).toBe("Sara Malik");
     expect(done.other.revealed && done.other.profile.trip.event).toEqual({
       name: "NUST Concert",
@@ -546,8 +516,8 @@ describe("a finished event stops matching", () => {
   it("keeps an already confirmed carpool for the finished event visible", async () => {
     const { me, mine, friend, theirs } = await pairForConcert();
     await requestMatch(tdb.prisma, me, mine, theirs, undefined, NOW);
-    const [m] = await listMyMatches(tdb.prisma, friend.id);
-    await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT");
+    const [m] = await listMyMatches(tdb.prisma, friend.id, NOW);
+    await respondToMatch(tdb.prisma, friend, m.id, "ACCEPT", undefined, NOW);
     const [after] = await listMyMatches(tdb.prisma, me.id, nextMorning);
     expect(after.status).toBe("CONFIRMED");
     expect(after.other.revealed).toBe(true);

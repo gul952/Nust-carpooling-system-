@@ -32,22 +32,54 @@ const item = (
   mySide: "PROVIDER" | "SEEKER",
   status: string,
   accept = false,
+  /** Open and not answered by this student. Defaults to "can accept", the usual case. */
+  awaitingYou = accept,
 ): MatchItem =>
   ({
     id,
     mySide,
     status,
+    awaitingYou,
     actions: { accept, decline: accept, cancel: true, confirm: false },
   }) as unknown as MatchItem;
 
 describe("which sides a student sees", () => {
-  it("follows the choice, and adds a side that already has trips", () => {
-    expect(visibleSides("OFFER", [])).toEqual(["PROVIDER"]);
-    expect(visibleSides("FIND", [])).toEqual(["SEEKER"]);
-    expect(visibleSides("EITHER", [])).toEqual(["PROVIDER", "SEEKER"]);
-    expect(visibleSides(null, [])).toEqual([]);
-    // Someone who switched from Either to Offer keeps seeing the seeker trips they made.
-    expect(visibleSides("OFFER", [{ role: "FIND" }])).toEqual(["PROVIDER", "SEEKER"]);
+  it("follows the choice exactly", () => {
+    expect(visibleSides("OFFER")).toEqual(["PROVIDER"]);
+    expect(visibleSides("FIND")).toEqual(["SEEKER"]);
+    expect(visibleSides("EITHER")).toEqual(["PROVIDER", "SEEKER"]);
+    expect(visibleSides(null)).toEqual([]);
+  });
+
+  it("hides a side the student switched off, even when it still has trips and requests", () => {
+    const trips = [trip("p1", "OFFER"), trip("s1", "FIND")];
+    const items = [item("m1", "SEEKER", "CONFIRMED")];
+    const out = summarize("OFFER", trips, [feed("s1", [card("y", 80)])], items);
+    expect(out.sides.map((s) => s.side)).toEqual(["PROVIDER"]);
+    expect(out.sides[0].trips.map((t) => t.id)).toEqual(["p1"]);
+    // The hidden side is kept, not deleted: the dashboard says so instead of silently dropping it.
+    expect(out.hiddenTrips).toBe(1);
+    expect(out.totals.confirmed).toBe(0);
+  });
+
+  it("shows both sides again, with their old trips, after switching back to Either", () => {
+    const trips = [trip("p1", "OFFER"), trip("s1", "FIND")];
+    const out = summarize("EITHER", trips, [], []);
+    expect(out.sides.map((s) => s.trips.map((t) => t.id))).toEqual([["p1"], ["s1"]]);
+    expect(out.hiddenTrips).toBe(0);
+  });
+});
+
+describe("requests that can no longer be accepted", () => {
+  it("still count as waiting for the student's reply, not as sent by them", () => {
+    // Their ride filled up meanwhile: Accept is off, but it is still the student's turn to answer.
+    const stale = item("m1", "SEEKER", "REQUEST_SENT", false, true);
+    // A request the student sent themselves: it waits for the other student.
+    const sent = item("m2", "SEEKER", "REQUEST_SENT", false, false);
+    const out = summarize("FIND", [trip("s1", "FIND")], [], [stale, sent]);
+    expect(out.sides[0].needsReply).toBe(1);
+    expect(out.sides[0].waiting).toBe(1);
+    expect(out.totals.needsReply).toBe(1);
   });
 });
 

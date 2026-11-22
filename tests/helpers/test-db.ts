@@ -17,6 +17,8 @@ export function migrationSqlFiles(): string[] {
 
 export type TestDb = {
   prisma: PrismaClient;
+  /** Runs plain SQL text, possibly with several statements (used for the test-account seed file). */
+  exec(sql: string): Promise<void>;
   /** Remove all rows from mutable tables (keeps seeded reference data). */
   reset(): Promise<void>;
   close(): Promise<void>;
@@ -51,6 +53,9 @@ export async function createTestDb(): Promise<TestDb> {
 
   return {
     prisma,
+    async exec(sql: string) {
+      await pg.exec(sql);
+    },
     async reset() {
       await pg.exec(`TRUNCATE "Student" CASCADE`);
       await pg.exec(`TRUNCATE "RateLimitBucket"`);

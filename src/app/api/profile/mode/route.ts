@@ -7,6 +7,6 @@ import { modeSchema } from "@/lib/profile/validation";
 export const POST = apiRoute(async (request) => {
   const student = await requireCurrentStudent();
   const { mode } = await parseBody(request, modeSchema);
-  await setMode(getDb(), student.id, mode);
-  return jsonOk({ mode });
+  const result = await setMode(getDb(), student.id, mode);
+  return jsonOk(result);
 });

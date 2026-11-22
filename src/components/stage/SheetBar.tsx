@@ -7,7 +7,7 @@ import { setStage } from "./state";
 export function SheetBar() {
   const stop = stopForPath(usePathname());
   return (
-    <div className="sheet-bar">
+    <section className="sheet-bar" aria-label="Map">
       <span className="sheet-tag">
         {stop === null
           ? "NUST Carpool"
@@ -20,6 +20,6 @@ export function SheetBar() {
       >
         View map
       </button>
-    </div>
+    </section>
   );
 }

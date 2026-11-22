@@ -18,6 +18,12 @@ If both students press Request at the same time, the second press counts as acce
 
 Seats are taken only at confirmation. If the provider has no seat left at the moment of the second accept, **the accept is refused** (`FULL`, 409) and nothing changes: the request stays open, no profile is revealed, and the student can decline or withdraw. When two requests for the last seat are accepted at the same moment, exactly one is confirmed (a conditional update decides it inside the database).
 
+### When a request can no longer be accepted
+
+A request can stay open after the pair stops working: the ride filled up, a trip was paused, edited or finished, or a profile changed. Accepting therefore **re-checks the pair against the trips as they are right now** (the same engine, fresh rows) and the seeker's other confirmed carpools, in the same transaction; a stored request is never trusted on its own. If the pair no longer works the accept is refused (`FULL` or `MATCH_CHANGED`, 409) and nothing changes.
+
+The request is not hidden. It stays under **Incoming** for the student it was sent to, marked "This ride is full now, so it can't be accepted." (or that the trips or profiles changed), with **Decline** and no Accept; the sender sees the same notice under **Sent** with **Withdraw**. In code this is `MatchItem.unavailable` (`FULL`, `CHANGED` or null) and `MatchItem.awaitingYou` (open and not yet accepted by me), which the Incoming tab and the dashboard counters use.
+
 ## Status rules (`status.ts`)
 
 | Status              | Meaning                                                                                                                |
@@ -30,7 +36,7 @@ Seats are taken only at confirmation. If the provider has no seat left at the mo
 | `DECLINED`          | The recipient said no. Final: hidden from both feeds, cannot be requested again                                        |
 | `CANCELLED`         | Withdrawn or ended. Final                                                                                              |
 
-Only the recipient declines; only the requester withdraws. A student who is not part of a match gets the same 404 whether the match exists or not. The database independently refuses `MUTUALLY_ACCEPTED` or `CONFIRMED` without both acceptance times.
+Only the recipient declines; **either student can withdraw** an open request or cancel a confirmed carpool (the Cancel match / Withdraw request button is on both sides). A student who is not part of a match gets the same 404 whether the match exists or not. The database independently refuses `MUTUALLY_ACCEPTED` or `CONFIRMED` without both acceptance times.
 
 ## What is revealed
 
@@ -39,7 +45,15 @@ Before both accept: the anonymous card from Part 9 and nothing else. After: name
 
 ## Emails (Gmail allows about 500 a day)
 
-Only match events: request received, **confirmed** (to both), and cancelled (only when a confirmed match ends). Nothing for decline or withdrawal. The wording never names the other student. A failed or unconfigured mailer is logged and never breaks the action (unlike the verification mailer, which must succeed).
+Only match events: request received, **confirmed** (to **both** students at the second accept), and cancelled (only when an accepted or confirmed match ends). Nothing for declining or withdrawing an open request. A pairing the administrator sends has two open sides, so the **first** acceptance emails the other student that someone said yes, and the second emails both. The wording never names the other student. Emails are sent **after** the response is on its way (`after()`, `src/lib/notify-after.ts`), so a slow mail server never makes a click wait. A failed or unconfigured mailer is logged and never breaks the action (unlike the verification mailer, which must succeed).
+
+## Switching sides
+
+A student can change what they are looking for (Offer, Find, Either) at any time. Trips on a side the new choice closes are **kept but switched off**: they match nobody and are hidden. What happens to the requests on that side is decided in one transaction (`setMode`, `src/lib/profile/service.ts`):
+
+- **Open requests** on the closed side, sent or received and not yet confirmed, are **withdrawn**, so nobody is left waiting on a student who can no longer take part. A withdrawn pair is closed for good like any cancelled pair: it is not suggested again and cannot be requested again, even if the student switches back. No email is sent for it.
+- **Confirmed carpools stay.** They are agreements between two people; they remain under Requests until one of them cancels. The trip behind a confirmed carpool cannot be deleted (`HAS_CARPOOL`, 409) until the carpool is cancelled.
+- Before saving, the profile page shows what will happen ("1 request still waiting on that side will be withdrawn...") and the button reads "Save and withdraw 1 request". Nothing is withdrawn by choosing a radio button, only by saving.
 
 ## Tests
 

@@ -3,18 +3,21 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { ModePicker } from "@/components/ModePicker";
+import { HashOpen } from "@/components/HashOpen";
 import { MotionChoice } from "@/components/stage/MotionChoice";
-import { PageHeader } from "@/components/ui";
+import { Disclosure, PageHeader } from "@/components/ui";
 import { DEPARTMENTS } from "@/config/departments";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
-import type { Mode } from "@/lib/profile/labels";
+import { getDb } from "@/lib/db";
+import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
+import { getModeImpact } from "@/lib/profile/service";
 import { DetailsForm } from "./DetailsForm";
 
 export const metadata: Metadata = { title: "Profile" };
 
 export default function ProfilePage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-7 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-6 sm:px-8">
       <PageHeader title="Your profile" />
       <Suspense
         fallback={
@@ -34,86 +37,107 @@ export default function ProfilePage() {
 async function ProfileContent() {
   const student = await getCurrentStudent();
   if (!student) redirect("/login");
+  const mode = (student.mode as Mode | null) ?? null;
+  const impact = await getModeImpact(getDb(), student.id);
 
   return (
-    <div className="mt-6 flex flex-col gap-6">
-      <section
-        aria-labelledby="identity"
-        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
-      >
-        <h2 id="identity" className="text-xl font-semibold">
-          Identity
-        </h2>
-        <dl className="divide-border mt-3 divide-y text-sm">
-          <Row label="NUST email" value={`${student.email}`} note="Verified" />
-          <Row label="Gender" value={student.gender === "MALE" ? "Male" : "Female"} />
-        </dl>
-        <p className="text-muted mt-3 text-xs">
-          Your email and gender can&apos;t be edited here. Gender decides who you can be
-          matched with. If either is wrong, contact the administrator.
-        </p>
-      </section>
+    <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
+      <HashOpen />
 
-      <section
-        aria-labelledby="details"
-        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
-      >
-        <h2 id="details" className="text-xl font-semibold">
-          Your details
-        </h2>
-        <p className="text-muted mt-1 mb-4 text-sm">
-          Shown on your anonymous card: department, batch and degree.
-        </p>
-        <DetailsForm
-          departments={DEPARTMENTS}
-          email={student.email}
-          initial={{
-            name: student.name,
-            departmentCode: student.departmentCode,
-            batch: String(student.batch),
-            degreeLevel: student.degreeLevel,
-          }}
-        />
-      </section>
+      <div className="flex flex-col gap-4">
+        <section
+          aria-labelledby="identity"
+          className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-4 sm:p-5"
+        >
+          <h2 id="identity" className="sr-only">
+            Identity
+          </h2>
+          <dl className="divide-border divide-y text-sm">
+            <Row label="Name" value={student.name} />
+            <Row label="NUST email" value={`${student.email}`} note="Verified" />
+            <Row label="Gender" value={student.gender === "MALE" ? "Male" : "Female"} />
+          </dl>
+          <p className="text-muted mt-3 text-xs">
+            Your email and gender can&apos;t be edited here. Gender decides who you can be
+            matched with. If either is wrong, contact the administrator.
+          </p>
+        </section>
 
-      <section
-        aria-labelledby="availability"
-        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
-      >
-        <h2 id="availability" className="sr-only">
-          Availability
-        </h2>
-        <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
-      </section>
+        <section
+          aria-labelledby="availability"
+          className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-4 sm:p-5"
+        >
+          <h2 id="availability" className="sr-only">
+            Availability
+          </h2>
+          <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
+        </section>
+      </div>
 
-      <section
-        id="looking-for"
-        aria-labelledby="looking"
-        className="border-border bg-surface border-t-brand scroll-mt-24 rounded-md border border-t-4 p-5"
-      >
-        <h2 id="looking" className="text-xl font-semibold">
-          What are you looking for?
-        </h2>
-        <p className="text-muted mt-1 mb-4 text-sm">
-          This decides which kinds of trips and matches you see. Your existing trips are
-          kept.
-        </p>
-        <ModePicker current={(student.mode as Mode | null) ?? null} />
-      </section>
+      <div className="flex flex-col gap-4">
+        <Section
+          id="looking-for"
+          title="What are you looking for?"
+          hint={mode ? MODE_LABEL[mode] : "Not chosen yet"}
+        >
+          <p className="text-muted mb-3 text-sm">
+            This decides which kinds of trips and matches you see. Your existing trips are
+            kept.
+          </p>
+          <ModePicker current={mode} impact={impact} />
+        </Section>
 
-      <section
-        aria-labelledby="motion"
-        className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5"
+        <Section id="details" title="Your details" hint="Department, batch and degree">
+          <p className="text-muted mb-3 text-sm">
+            Shown on your anonymous card: department, batch and degree.
+          </p>
+          <DetailsForm
+            departments={DEPARTMENTS}
+            email={student.email}
+            initial={{
+              name: student.name,
+              departmentCode: student.departmentCode,
+              batch: String(student.batch),
+              degreeLevel: student.degreeLevel,
+            }}
+          />
+        </Section>
+
+        <Section id="motion" title="Map animation" hint="The car driving between stops">
+          <p className="text-muted mb-3 text-sm">
+            The car driving between stops on the campus map. This is saved to your
+            account, so it follows you to your other devices. Off shows a plain website
+            with no map.
+          </p>
+          <MotionChoice />
+        </Section>
+      </div>
+    </div>
+  );
+}
+
+/** A profile section that opens and closes, so the page is short until you need a part of it. */
+function Section({
+  id,
+  title,
+  hint,
+  children,
+}: {
+  id: string;
+  title: string;
+  hint?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="border-border bg-surface border-t-brand rounded-md border border-t-4 px-4 py-1 sm:px-5">
+      <Disclosure
+        id={id}
+        summary={<span className="text-xl">{title}</span>}
+        hint={hint}
+        className="scroll-mt-24 open:pb-3"
       >
-        <h2 id="motion" className="text-xl font-semibold">
-          Map animation
-        </h2>
-        <p className="text-muted mt-1 mb-4 text-sm">
-          The car driving between stops on the campus map. This is saved on this device
-          and browser.
-        </p>
-        <MotionChoice />
-      </section>
+        {children}
+      </Disclosure>
     </div>
   );
 }
@@ -122,9 +146,9 @@ function Row({ label, value, note }: { label: string; value: string; note?: stri
   return (
     <div className="flex justify-between gap-4 py-2.5">
       <dt className="text-muted">{label}</dt>
-      <dd className="text-right font-medium">
+      <dd className="text-right font-medium break-all">
         {value}
-        {note && <span className="text-success ml-2 text-xs font-normal">{note}</span>}
+        {note && <span className="text-success block text-xs font-normal">{note}</span>}
       </dd>
     </div>
   );

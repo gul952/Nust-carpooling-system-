@@ -43,7 +43,12 @@ export function getStage(): StageState {
 
 export function setStage(patch: Partial<StageState>) {
   start();
-  state = { ...state, ...patch };
+  // With motion off there is no map to look at or drive on, so those states end at once.
+  state = {
+    ...state,
+    ...patch,
+    ...(patch.motion === "off" ? { peek: false, travel: false } : {}),
+  };
   const html = document.documentElement;
   if (patch.motion) {
     html.dataset.motion = patch.motion;
@@ -53,14 +58,10 @@ export function setStage(patch: Partial<StageState>) {
       // Private mode: the choice just lasts for this visit.
     }
   }
-  if (patch.peek !== undefined) {
-    if (state.peek) html.dataset.peek = "1";
-    else delete html.dataset.peek;
-  }
-  if (patch.travel !== undefined) {
-    if (state.travel) html.dataset.travel = "1";
-    else delete html.dataset.travel;
-  }
+  if (state.peek) html.dataset.peek = "1";
+  else delete html.dataset.peek;
+  if (state.travel) html.dataset.travel = "1";
+  else delete html.dataset.travel;
   listeners.forEach((l) => l());
 }
 

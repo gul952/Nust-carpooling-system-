@@ -5,8 +5,10 @@ import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { DashboardSide } from "@/components/DashboardSide";
 import { ModePicker } from "@/components/ModePicker";
+import { RefreshButton } from "@/components/RefreshButton";
 import { MotionChoice } from "@/components/stage/MotionChoice";
-import { Alert, CheckIcon, Chip, PageHeader } from "@/components/ui";
+import { Tabs } from "@/components/Tabs";
+import { Alert, CheckIcon, PageHeader } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDashboardSummary } from "@/lib/dashboard/summary";
 import { getDb } from "@/lib/db";
@@ -18,7 +20,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 // while the static shell renders immediately.
 export default function DashboardPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-7 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-6 sm:px-8">
       <Suspense fallback={<Skeleton />}>
         <DashboardContent />
       </Suspense>
@@ -71,6 +73,7 @@ async function DashboardContent() {
     mode: student.mode as "OFFER" | "FIND" | "EITHER",
     accountStatus: student.accountStatus,
   });
+  const either = summary.sides.length > 1;
 
   return (
     <>
@@ -81,37 +84,37 @@ async function DashboardContent() {
             <CheckIcon /> NUST email verified
           </span>
         }
+        action={<RefreshButton updatedAt={new Date().toISOString()} />}
       />
 
-      <div className="mt-6 grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-5">
-          <AvailabilityToggle initialActive={student.accountStatus === "ACTIVE"} />
-        </section>
-
-        <section className="border-border bg-surface border-t-brand flex items-center justify-between gap-4 rounded-md border border-t-4 p-5">
-          <div>
-            <p className="text-muted text-sm">You are</p>
-            <p className="text-brand font-serif text-xl font-semibold">
-              {MODE_LABEL[student.mode as Mode]}
-            </p>
-          </div>
+      {/* One quiet strip for the two settings people change, instead of two big cards. */}
+      <section
+        aria-label="Your settings"
+        className="border-border bg-background/60 mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-md border px-4 py-3"
+      >
+        <AvailabilityToggle compact initialActive={student.accountStatus === "ACTIVE"} />
+        <p className="flex flex-wrap items-baseline gap-x-2 text-sm">
+          <span className="text-muted">You are</span>
+          <span className="text-brand font-serif text-lg font-semibold">
+            {MODE_LABEL[student.mode as Mode]}
+          </span>
           <Link
             href="/profile#looking-for"
-            className="text-brand text-sm font-semibold underline underline-offset-2"
+            className="text-brand font-semibold underline underline-offset-2"
           >
             Change
           </Link>
-        </section>
-      </div>
-
-      {student.role === "ADMIN" && (
-        <p className="mt-4 text-sm">
-          <Chip tone="info">Admin</Chip>{" "}
-          <Link href="/admin" className="text-brand font-semibold underline">
-            Open the admin area
-          </Link>
         </p>
-      )}
+        {student.role === "ADMIN" && (
+          <Link
+            href="/admin"
+            className="text-muted hover:text-brand ml-auto text-xs font-semibold underline underline-offset-2"
+          >
+            Admin area
+          </Link>
+        )}
+      </section>
+
       <div className="mt-4 flex flex-col gap-3 empty:hidden">
         {student.accountStatus !== "ACTIVE" && (
           <Alert tone="warning">
@@ -130,11 +133,39 @@ async function DashboardContent() {
             </Link>
           </Alert>
         )}
+        {summary.hiddenTrips > 0 && (
+          <p className="text-muted text-sm">
+            {summary.hiddenTrips} trip{summary.hiddenTrips === 1 ? "" : "s"} on the side
+            you switched off {summary.hiddenTrips === 1 ? "is" : "are"} kept but hidden.
+            Choose &ldquo;Either&rdquo; in your{" "}
+            <Link
+              href="/profile#looking-for"
+              className="text-brand font-semibold underline"
+            >
+              profile
+            </Link>{" "}
+            to see {summary.hiddenTrips === 1 ? "it" : "them"} again.
+          </p>
+        )}
       </div>
 
-      {summary.sides.map((side) => (
-        <DashboardSide key={side.side} summary={side} either={summary.sides.length > 1} />
-      ))}
+      <div className="mt-6">
+        {either ? (
+          <Tabs
+            label="Your dashboard"
+            tabs={summary.sides.map((side) => ({
+              id: side.side,
+              label: side.side === "PROVIDER" ? "As a ride provider" : "As a ride seeker",
+              badge: side.needsReply > 0 ? `${side.needsReply} to answer` : undefined,
+              content: <DashboardSide summary={side} heading={false} />,
+            }))}
+          />
+        ) : (
+          summary.sides.map((side) => (
+            <DashboardSide key={side.side} summary={side} heading />
+          ))
+        )}
+      </div>
     </>
   );
 }
