@@ -5,13 +5,9 @@ import { PageHeader, Steps } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { locationsStateFromRows } from "@/lib/trips/locations-form";
+import { getPlaces } from "@/lib/trips/places-cache";
 import { DIRECTION_LABEL } from "@/lib/trips/schedule";
-import {
-  TripError,
-  getOwnedTrip,
-  getTripLocations,
-  listPlaces,
-} from "@/lib/trips/service";
+import { TripError, getOwnedTrip, getTripLocations } from "@/lib/trips/service";
 import { LocationsForm } from "../../LocationsForm";
 
 export const metadata: Metadata = { title: "Trip locations" };
@@ -52,7 +48,7 @@ async function Content({
   const trip = await getOwnedTrip(db, student.id, id).catch(notMine);
   const [rows, places] = await Promise.all([
     getTripLocations(db, student.id, id).catch(notMine),
-    listPlaces(db),
+    getPlaces(),
   ]);
 
   return (

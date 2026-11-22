@@ -108,3 +108,15 @@ This is why the plan's Monday-and-Wednesday example now scores 81% rather than 7
 ## 10. Finished events stop matching
 
 A one-time trip is live **all through its event day** and over from midnight after it, **Pakistan time** (UTC+5, no daylight saving). From then on: the trip matches nobody and nobody matches it (feeds, requests and the administrator's suggestions all go through `toMatchTrip`, which returns nothing for a finished event); its own feed reports the state `ENDED`; the dashboard tags it "Event passed". A carpool that was already confirmed stays visible. Regular commutes never end. Tests pass an explicit "now", so they never depend on the real date.
+
+## 11. A closed side matches nobody
+
+A student's Offer / Find / Either choice decides which of their trips take part. `toMatchTrip` (the one door every feed, request and administrator suggestion goes through) returns nothing for a trip on a side the choice closes, so that trip matches nobody and nobody matches it, exactly like a paused trip, and its own feed is empty (`NOT_ACTIVE`). The trip and its data are kept. The rule lives in `src/lib/profile/mode.ts` (`modeAllows`, `closedRoles`).
+
+## 12. Speed without stale answers
+
+Only reference data is cached; no match result and nothing about a student ever is.
+
+- The sector list that names areas on cards (`sectors.ts`) is kept for 10 minutes per server instance. It changes only when the database is re-seeded, and it used to cost a query per trip on every page.
+- The list of places the trip pickers offer (`src/lib/trips/places-cache.ts`) is kept for an hour with Next's `"use cache"` and the tag `places`.
+- The reads of one feed (candidates, requests already made, sectors) and of one dashboard (trips, matches, feeds) run side by side. Reads inside a transaction stay one after the other, because a connection answers one query at a time.

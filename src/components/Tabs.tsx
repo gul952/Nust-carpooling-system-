@@ -6,6 +6,8 @@ export type TabItem = {
   id: string;
   label: string;
   count?: number;
+  /** A short highlighted note next to the label, e.g. "2 to answer". */
+  badge?: string;
   content: ReactNode;
 };
 
@@ -64,6 +66,11 @@ export function Tabs({
               }`}
             >
               {t.label}
+              {t.badge && (
+                <span className="bg-accent/25 text-accent-text ml-2 rounded-full px-2 py-0.5 text-xs">
+                  {t.badge}
+                </span>
+              )}
               {t.count !== undefined && (
                 <span
                   className={`ml-2 rounded-full px-2 py-0.5 text-xs ${on ? "bg-tint text-brand" : "bg-background text-muted"}`}

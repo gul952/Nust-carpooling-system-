@@ -4,8 +4,16 @@ import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { MatchActions } from "@/components/MatchActions";
 import { MatchCard } from "@/components/MatchCard";
+import { RefreshButton } from "@/components/RefreshButton";
 import { Tabs } from "@/components/Tabs";
-import { Alert, CheckIcon, Chip, PageHeader, buttonClass } from "@/components/ui";
+import {
+  Alert,
+  CheckIcon,
+  Chip,
+  Disclosure,
+  PageHeader,
+  buttonClass,
+} from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { listMyMatches, type MatchItem } from "@/lib/matching/reveal";
@@ -15,7 +23,7 @@ export const metadata: Metadata = { title: "Requests" };
 
 export default function RequestsPage() {
   return (
-    <main className="mx-auto w-full max-w-4xl flex-1 px-5 py-7 sm:px-8">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-6 sm:px-8">
       <Suspense fallback={<Skeleton />}>
         <RequestsContent />
       </Suspense>
@@ -59,7 +67,7 @@ function Pane({
   return (
     <>
       {hint && <p className="text-muted mb-4 text-sm">{hint}</p>}
-      <ul className="flex flex-col gap-4">
+      <ul className="grid items-start gap-4 lg:grid-cols-2">
         {items.map((item) => (
           <li key={item.id}>
             <Item item={item} />
@@ -70,12 +78,39 @@ function Pane({
   );
 }
 
+/** Why Accept is switched off on a request that is still open. Declining and withdrawing keep working. */
+function Unavailable({
+  why,
+  incoming,
+}: {
+  why: "FULL" | "CHANGED";
+  /** Someone else sent it (so it can be declined); otherwise the student sent it (so it can be withdrawn). */
+  incoming: boolean;
+}) {
+  return (
+    <Alert tone="warning">
+      {why === "FULL"
+        ? "This ride is full now, so it can't be accepted."
+        : "One of the two trips or profiles changed, so this pair no longer matches and it can't be accepted."}{" "}
+      {incoming
+        ? "You can decline it to clear it."
+        : "You can withdraw your request to clear it."}
+    </Alert>
+  );
+}
+
 function Item({ item }: { item: MatchItem }) {
   const open = ["REQUEST_SENT", "PENDING", "SYSTEM_SUGGESTED"].includes(item.status);
   if (!item.other.revealed) {
     return (
       <MatchCard
+        as="h2"
         card={item.other.card}
+        notice={
+          item.unavailable && (
+            <Unavailable why={item.unavailable} incoming={item.awaitingYou} />
+          )
+        }
         footer={
           <MatchActions
             matchId={item.id}
@@ -89,17 +124,17 @@ function Item({ item }: { item: MatchItem }) {
   const p = item.other.profile;
   const confirmed = item.status === "CONFIRMED";
   return (
-    <article className="border-border bg-surface border-t-success rounded-md border border-t-4 p-5">
+    <article className="border-border bg-surface border-t-success rounded-md border border-t-4 p-4 sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4">
           <div
             aria-hidden
-            className="bg-brand border-accent grid size-14 shrink-0 place-items-center rounded-full border-[3px] font-serif text-xl font-bold text-white"
+            className="bg-brand border-accent grid size-12 shrink-0 place-items-center rounded-full border-[3px] font-serif text-lg font-bold text-white sm:size-14 sm:text-xl"
           >
             {initials(p.name)}
           </div>
-          <div>
-            <h3 className="text-2xl font-semibold">{p.name}</h3>
+          <div className="min-w-0">
+            <h2 className="text-xl font-semibold sm:text-2xl">{p.name}</h2>
             <p className="text-muted text-sm">
               {p.department} · Batch {p.batch} · {DEGREE[p.degreeLevel]}
             </p>
@@ -114,7 +149,7 @@ function Item({ item }: { item: MatchItem }) {
           </div>
         </div>
         <p className="text-center">
-          <span className="text-brand font-serif text-4xl leading-none font-bold">
+          <span className="text-brand font-serif text-3xl leading-none font-bold sm:text-4xl">
             {item.score}
             <span className="text-xl">%</span>
           </span>
@@ -124,44 +159,54 @@ function Item({ item }: { item: MatchItem }) {
         </p>
       </header>
 
-      <dl className="mt-5 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
-        <dt className="text-muted">Trip</dt>
-        <dd>
-          {p.trip.role === "OFFER" ? "Offering a ride" : "Looking for a ride"} ·{" "}
-          {p.trip.event
-            ? `${p.trip.event.name} (${p.trip.event.date})`
-            : "Regular commute"}{" "}
-          · {DIRECTION_LABEL[p.trip.direction]}
-        </dd>
-        <dt className="text-muted">Times</dt>
-        <dd>
-          <ul className="flex flex-col gap-0.5">
-            {p.trip.schedule.map((l) => (
-              <li key={l}>{l}</li>
-            ))}
-          </ul>
-        </dd>
-        <dt className="text-muted">Area</dt>
-        <dd>
-          {p.trip.areas.home} → {p.trip.areas.campus}
-        </dd>
-        <dt className="text-muted">Vehicle</dt>
-        <dd>
-          {p.trip.role === "OFFER"
-            ? `${p.trip.vehicle.type === "MOTORBIKE" ? "Motorbike" : "Car"} · ${p.trip.vehicle.seatsAvailable} seat${p.trip.vehicle.seatsAvailable === 1 ? "" : "s"} free`
-            : "Looking for a ride"}
-        </dd>
-        <dt className="text-muted">University email</dt>
-        <dd className="font-semibold break-all">{p.email}</dd>
-      </dl>
+      <p className="mt-3 text-sm">
+        <span className="text-muted">University email: </span>
+        <a
+          className="text-brand font-semibold break-all underline"
+          href={`mailto:${p.email}?subject=NUST%20Carpool`}
+        >
+          {p.email}
+        </a>
+      </p>
 
-      <div className="mt-4">
+      <Disclosure summary="Trip details" className="mt-1">
+        <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
+          <dt className="text-muted">Trip</dt>
+          <dd>
+            {p.trip.role === "OFFER" ? "Offering a ride" : "Looking for a ride"} ·{" "}
+            {p.trip.event
+              ? `${p.trip.event.name} (${p.trip.event.date})`
+              : "Regular commute"}{" "}
+            · {DIRECTION_LABEL[p.trip.direction]}
+          </dd>
+          <dt className="text-muted">Times</dt>
+          <dd>
+            <ul className="flex flex-col gap-0.5">
+              {p.trip.schedule.map((l) => (
+                <li key={l}>{l}</li>
+              ))}
+            </ul>
+          </dd>
+          <dt className="text-muted">Area</dt>
+          <dd>
+            {p.trip.areas.home} → {p.trip.areas.campus}
+          </dd>
+          <dt className="text-muted">Vehicle</dt>
+          <dd>
+            {p.trip.role === "OFFER"
+              ? `${p.trip.vehicle.type === "MOTORBIKE" ? "Motorbike" : "Car"} · ${p.trip.vehicle.seatsAvailable} seat${p.trip.vehicle.seatsAvailable === 1 ? "" : "s"} free`
+              : "Looking for a ride"}
+          </dd>
+        </dl>
+      </Disclosure>
+
+      <div className="mt-3">
         <Alert tone="info">
           Shown only because you both accepted. Agree the exact pickup point, timing and
           fare by email.
         </Alert>
       </div>
-      <div className="mt-4 flex flex-wrap items-start gap-3">
+      <div className="mt-3 flex flex-wrap items-start gap-3">
         <a
           className={buttonClass("primary")}
           href={`mailto:${p.email}?subject=NUST%20Carpool`}
@@ -178,11 +223,14 @@ async function RequestsContent() {
   const student = await getCurrentStudent();
   if (!student) redirect("/login");
   const items = await listMyMatches(getDb(), student.id);
+  const updatedAt = new Date().toISOString();
   const isOpen = (i: MatchItem) =>
     ["REQUEST_SENT", "PENDING", "SYSTEM_SUGGESTED"].includes(i.status);
 
-  const incoming = items.filter((i) => isOpen(i) && i.actions.accept);
-  const outgoing = items.filter((i) => isOpen(i) && !i.actions.accept);
+  // "Incoming" is every open request this student has not answered, including one that can no
+  // longer be accepted (its ride filled up): it is still theirs to decline, with the reason shown.
+  const incoming = items.filter((i) => i.awaitingYou);
+  const outgoing = items.filter((i) => isOpen(i) && !i.awaitingYou);
   const matched = items.filter((i) => i.status === "MUTUALLY_ACCEPTED");
   const confirmed = items.filter((i) => i.status === "CONFIRMED");
   const done = matched.length + confirmed.length;
@@ -202,6 +250,7 @@ async function RequestsContent() {
       <PageHeader
         title="Requests"
         lead="The more you commit, the more is shown: a name and email appear only after you both accept."
+        action={<RefreshButton updatedAt={updatedAt} />}
       />
       <div className="mt-6">
         <Tabs

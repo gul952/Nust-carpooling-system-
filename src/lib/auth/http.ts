@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { AuthError } from "@/lib/auth/service";
 
@@ -78,6 +79,9 @@ function errorResponse(err: unknown): Response {
     return res;
   }
   if (err instanceof AuthHttpError) return jsonError(err.status, err.code, err.message);
+  // Next.js uses thrown errors for its own control flow (for example "this page reads the session, so
+  // it cannot be built ahead of time"). Those must reach Next.js, not be logged and answered as a 500.
+  unstable_rethrow(err);
   console.error("unhandled API error", err);
   return jsonError(500, "SERVER_ERROR", "Something went wrong. Please try again.");
 }

@@ -168,6 +168,9 @@ model Student {
   role            Role               @default(STUDENT)
   accountStatus   AccountStatus      @default(ACTIVE)
   mode            ParticipationMode?
+  /// The student's own choice for the map animation: true = on, false = off, NULL = never chosen
+  /// (the device decides). Saved here so the choice follows them to every browser and phone.
+  motionOn        Boolean?
   emailVerifiedAt DateTime?
   passwordHash    String?
   removedAt       DateTime?

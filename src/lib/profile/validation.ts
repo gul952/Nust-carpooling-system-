@@ -22,4 +22,7 @@ export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 
 export const modeSchema = z.object({ mode: z.enum(PARTICIPATION_MODES) });
 
+/** The map animation choice, saved to the account so it follows the student to every device. */
+export const motionSchema = z.object({ motion: z.enum(["on", "off"]) });
+
 export const availabilitySchema = z.object({ status: z.enum(["ACTIVE", "INACTIVE"]) });

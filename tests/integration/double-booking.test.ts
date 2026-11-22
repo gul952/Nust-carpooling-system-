@@ -1,13 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { PLACES } from "../../prisma/seed-data";
-import { findMatchFeed } from "@/lib/matching/service";
-import {
-  cancelMatch,
-  confirmMatch,
-  requestMatch,
-  respondToMatch,
-} from "@/lib/matching/requests";
-import { listMyMatches } from "@/lib/matching/reveal";
+import { cancelMatch, requestMatch, respondToMatch } from "@/lib/matching/requests";
 import { buildMatchEmail, type MatchEvent } from "@/lib/notify";
 import { sendAdminRequest } from "@/lib/admin/service";
 import { locationsInputSchema } from "@/lib/trips/locations";
@@ -24,11 +17,6 @@ import { createTestDb, type TestDb } from "../helpers/test-db";
 const tripSchema = makeTripInputSchema(() => new Date("2026-10-10T08:00:00Z"));
 let tdb: TestDb;
 type Actor = { id: string; mode: "EITHER" };
-
-const SECRET_NAME = "Zubaida Hashmi";
-const SEEKER_NAME = "Maryam Qureshi";
-const SECRET_PIN = { lat: 33.65421, lng: 72.95873 };
-const SECRET_LABEL = "Behind Sitara Market lane 77";
 
 async function student(
   email: string,

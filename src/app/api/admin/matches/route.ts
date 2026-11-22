@@ -4,7 +4,7 @@ import { apiRoute, jsonOk, parseBody } from "@/lib/auth/http";
 import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { enforce } from "@/lib/auth/rate-guard";
-import { createNotifier } from "@/lib/notify";
+import { createDeferredNotifier } from "@/lib/notify-after";
 import { RULES } from "@/lib/rate-limit";
 
 const schema = z.object({
@@ -23,7 +23,7 @@ export const POST = apiRoute(async (request) => {
       admin,
       providerTripId,
       seekerTripId,
-      createNotifier(),
+      createDeferredNotifier(),
     ),
   );
 });

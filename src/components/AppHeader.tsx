@@ -20,7 +20,7 @@ export function AppHeader() {
           </Suspense>
         </div>
         <div className="ml-auto flex items-center gap-2 md:ml-0">
-          <MotionToggle />
+          <MotionToggle save />
           <LogoutButton />
         </div>
       </header>

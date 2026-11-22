@@ -22,6 +22,7 @@ npm run dev                  # http://localhost:3000
 | ------------------- | ------------------------------- |
 | `npm run dev`       | Start the dev server            |
 | `npm test`          | Run unit tests                  |
+| `npm run e2e`       | Run the browser tests           |
 | `npm run typecheck` | TypeScript check                |
 | `npm run lint`      | ESLint                          |
 | `npm run format`    | Prettier                        |

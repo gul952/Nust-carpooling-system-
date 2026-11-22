@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { NUST_CENTER } from "@/config/app";
-import { distanceKm, SERVICE_AREA, type LatLng } from "@/lib/geo";
+import { distanceKm, type LatLng } from "@/lib/geo";
 import { PLACES } from "../../../prisma/seed-data";
 import { checkEligibility, fareOverlap } from "./eligibility";
 import {
@@ -40,10 +40,6 @@ const RADII = [0, 200, 500, 1000, 2000, 3000, 5000, 10000, null] as const;
 const sectors = PLACES.filter((p) => p.kind === "SECTOR");
 const campus = PLACES.filter((p) => p.kind !== "SECTOR");
 
-const randomPoint = (): LatLng => ({
-  lat: SERVICE_AREA.minLat + R() * (SERVICE_AREA.maxLat - SERVICE_AREA.minLat),
-  lng: SERVICE_AREA.minLng + R() * (SERVICE_AREA.maxLng - SERVICE_AREA.minLng),
-});
 const nearNust = (): LatLng => ({
   lat: 33.6445 + (R() - 0.5) * 0.12,
   lng: 72.9925 + (R() - 0.5) * 0.12,
