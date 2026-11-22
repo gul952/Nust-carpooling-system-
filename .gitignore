@@ -45,3 +45,6 @@ next-env.d.ts
 
 # generated Prisma client (created by postinstall)
 /src/generated
+
+/test-results/
+/playwright-report/
