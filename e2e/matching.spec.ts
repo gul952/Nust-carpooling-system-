@@ -11,15 +11,18 @@ test.beforeEach(resetAccounts);
 const cards = (page: Page) => content(page).locator("article:visible");
 
 test.describe("what each account sees on Matches", () => {
-  test("Bushra (rider1) sees three strong matches, all anonymous", async ({
+  test("Bushra (rider1) sees three suggested matches (two strong, one good), all anonymous", async ({
     browser,
     baseURL,
   }) => {
     const { context, page } = await signedIn(browser, baseURL!, "rider1");
     await page.goto("/matches");
     await expect(cards(page)).toHaveCount(3);
+    // Gul and Aisha cover both of her trips (strong). Iqra only drives in the morning, so hers is
+    // a good match rather than a strong one.
+    await expect(content(page).getByText(/^Strong match,/)).toHaveCount(2);
+    await expect(content(page).getByText(/^Good match,/)).toHaveCount(1);
     for (const card of await cards(page).all()) {
-      await expect(card.getByText(/^Strong match,/)).toBeVisible();
       await expect(card.getByText("NUST student")).toBeVisible();
     }
     // Nobody is named before both accept.

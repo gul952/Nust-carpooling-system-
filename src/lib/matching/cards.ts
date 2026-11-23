@@ -4,6 +4,7 @@ import { describeSchedule, type Day, type Direction } from "@/lib/trips/schedule
 import type { MatchRow } from "./adapter";
 import type { PairMatch, Strength } from "./pair";
 import type { ExplainLine } from "./score";
+import { TUNING } from "./tuning";
 
 /**
  * The ANONYMOUS card: the only thing about another student that a match feed ever contains before
@@ -36,6 +37,8 @@ export type AnonymousCard = {
   score: number;
   strength: Strength;
   compatibleDays: Day[];
+  /** The pair covers less than half of what the seeker wants: shown, but never under "Suggested". */
+  partial: boolean;
   summary: string[];
   explanation: ExplainLine[];
   /** Where a request between the two stands, if one exists (Part 10). */
@@ -58,6 +61,7 @@ export const CARD_FIELDS = [
   "score",
   "strength",
   "compatibleDays",
+  "partial",
   "summary",
   "explanation",
   "status",
@@ -148,6 +152,7 @@ export function buildCard(
     score: result.score,
     strength: overallStrength(result.score),
     compatibleDays: result.compatibleDays,
+    partial: result.coverage < TUNING.suggestedMinCoverage,
     summary: result.summary,
     explanation: result.explanation,
     status,
@@ -166,7 +171,10 @@ export function splitFeed(
   suggestedMax = 5,
   otherMax = 30,
 ) {
-  const suggested = cards.filter((c) => c.score >= suggestedMin).slice(0, suggestedMax);
+  // A partial match (covering under half of what the seeker wants) is listed, but never suggested.
+  const suggested = cards
+    .filter((c) => c.score >= suggestedMin && !c.partial)
+    .slice(0, suggestedMax);
   const ids = new Set(suggested.map((c) => c.tripId));
   return {
     suggested,

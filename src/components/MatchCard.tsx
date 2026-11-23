@@ -89,6 +89,13 @@ export function MatchCard({
           </ul>
         </dd>
 
+        {card.partial && (
+          <>
+            <dt className="text-muted">Covers</dt>
+            <dd className="text-warning font-medium">Only part of the trips you need</dd>
+          </>
+        )}
+
         <dt className="text-muted">Area</dt>
         <dd>
           {card.areas.home} → {card.areas.campus}

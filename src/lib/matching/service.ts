@@ -3,8 +3,10 @@ import { modeAllows } from "@/lib/profile/mode";
 import { TripError } from "@/lib/trips/service";
 import { eventHasPassed, toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, splitFeed, type AnonymousCard } from "./cards";
+import { expireStaleRequests } from "./expiry";
 import { matchAgainst } from "./pair";
 import { loadSectors } from "./sectors";
+import { TUNING } from "./tuning";
 
 /** What a trip row needs for matching: its student's public facts, schedule and places. */
 export const matchInclude = {
@@ -79,6 +81,9 @@ export async function findMatchFeed(
   const subject = toMatchTrip(subjectRow as MatchRow, now);
   if (!subject) return empty("INCOMPLETE");
 
+  // Requests nobody answered within the limit are dropped first, so those pairs show as free again.
+  await expireStaleRequests(db, studentId, now);
+
   const opposite = subjectRow.role === "OFFER" ? "FIND" : "OFFER";
   // Three independent reads: the candidates, the requests already made with this trip, and the
   // (cached) sector names. They run together, so the page waits for the slowest, not for the sum.
@@ -100,8 +105,8 @@ export async function findMatchFeed(
           OR: [{ mode: null }, { mode: { in: ["EITHER", opposite] } }],
         },
         ...(opposite === "OFFER" ? { seatsAvailable: { gt: 0 } } : {}),
-        fareMin: { lte: subject.fareMax },
-        fareMax: { gte: subject.fareMin },
+        fareMin: { lte: subject.fareMax + TUNING.fareToleranceRs },
+        fareMax: { gte: subject.fareMin - TUNING.fareToleranceRs },
       },
       include: matchInclude,
       take: MAX_CANDIDATES,

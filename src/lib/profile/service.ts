@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AuthHttpError } from "@/lib/auth/http";
+import { expireStaleRequests } from "@/lib/matching/expiry";
 import { OPEN_STATUSES, REVEAL_STATUSES } from "@/lib/matching/status";
 import type { Mode } from "./labels";
 import { closedRoles, type TripRole } from "./mode";
@@ -80,7 +81,9 @@ export type ModeImpact = Record<
 export async function getModeImpact(
   db: PrismaClient,
   studentId: string,
+  now: Date = new Date(),
 ): Promise<ModeImpact> {
+  await expireStaleRequests(db, studentId, now);
   const [trips, matches] = await Promise.all([
     db.trip.findMany({ where: { studentId }, select: { role: true } }),
     db.match.findMany({

@@ -85,6 +85,14 @@ export default function Home() {
                   </li>
                 ))}
               </ol>
+              <p className="mt-3 text-sm">
+                <Link
+                  href="/how-it-works"
+                  className="text-brand font-semibold underline underline-offset-2"
+                >
+                  See the full step-by-step guide with pictures
+                </Link>
+              </p>
             </div>
           </section>
 

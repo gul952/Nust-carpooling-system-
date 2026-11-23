@@ -24,6 +24,7 @@ import {
 import { modeAllows } from "@/lib/profile/mode";
 import { describeLocations } from "@/lib/trips/locations";
 import { DIRECTION_LABEL, describeSchedule } from "@/lib/trips/schedule";
+import { tripNumbers } from "@/lib/trips/label";
 import { listTrips } from "@/lib/trips/service";
 import { formatFareRange } from "@/lib/trips/vehicle-fare";
 import { DeleteTripButton } from "./DeleteTripButton";
@@ -68,7 +69,7 @@ const VEHICLE_LABEL = {
 
 type Trip = Awaited<ReturnType<typeof listTrips>>[number];
 
-function TripCard({ t }: { t: Trip }) {
+function TripCard({ t, n }: { t: Trip; n: number | undefined }) {
   const lines = describeSchedule(t.schedule);
   const where = describeLocations(t.direction, t.locations);
   const missing = tripMissingSteps(t);
@@ -88,6 +89,7 @@ function TripCard({ t }: { t: Trip }) {
     <li className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
+          {n && <p className="text-muted text-xs font-semibold uppercase">Trip {n}</p>}
           <h2 className="text-lg font-semibold">
             {t.tripType === "ONE_TIME" ? t.eventName : "Regular commute"}
           </h2>
@@ -186,11 +188,11 @@ function TripCard({ t }: { t: Trip }) {
   );
 }
 
-function TripList({ trips }: { trips: Trip[] }) {
+function TripList({ trips, numbers }: { trips: Trip[]; numbers: Map<string, number> }) {
   return (
     <ul className="grid items-start gap-4 lg:grid-cols-2">
       {trips.map((t) => (
-        <TripCard key={t.id} t={t} />
+        <TripCard key={t.id} t={t} n={numbers.get(t.id)} />
       ))}
     </ul>
   );
@@ -201,6 +203,7 @@ async function TripsContent() {
   if (!student) redirect("/login");
   if (!student.mode) redirect("/dashboard");
   const all = await listTrips(getDb(), student.id);
+  const numbers = tripNumbers(all);
   // Trips on a side the profile switched off are kept, but not listed or matched.
   const trips = all.filter((t) => modeAllows(student.mode, t.role));
   const hidden = all.length - trips.length;
@@ -256,20 +259,20 @@ async function TripsContent() {
                 id: "OFFER",
                 label: "Rides I offer",
                 count: offers.length,
-                content: <TripList trips={offers} />,
+                content: <TripList trips={offers} numbers={numbers} />,
               },
               {
                 id: "FIND",
                 label: "Rides I need",
                 count: finds.length,
-                content: <TripList trips={finds} />,
+                content: <TripList trips={finds} numbers={numbers} />,
               },
             ]}
           />
         </div>
       ) : (
         <div className="mt-6">
-          <TripList trips={trips} />
+          <TripList trips={trips} numbers={numbers} />
         </div>
       )}
     </>

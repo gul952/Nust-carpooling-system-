@@ -171,6 +171,14 @@ model Student {
   /// The student's own choice for the map animation: true = on, false = off, NULL = never chosen
   /// (the device decides). Saved here so the choice follows them to every browser and phone.
   motionOn        Boolean?
+  /// What matters most, best first: some order of location, time, destination, vehicle, fare. Empty =
+  /// never chosen, which scores with the site's default weights.
+  matchPriorities String[]           @default([])
+  /// When the student last left the Matches page, to mark matches that appeared since as "New".
+  matchesSeenAt   DateTime?
+  /// Opt-in: an email when a strong new match appears (at most one a day).
+  notifyNewMatches Boolean           @default(false)
+  matchEmailAt    DateTime?
   emailVerifiedAt DateTime?
   passwordHash    String?
   removedAt       DateTime?

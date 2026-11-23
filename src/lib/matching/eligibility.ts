@@ -1,3 +1,4 @@
+import { TUNING } from "./tuning";
 import type { Leg, MatchTrip } from "./types";
 
 export type IneligibleReason =
@@ -37,6 +38,14 @@ export function fareOverlap(
   return min <= max ? { min, max } : null;
 }
 
+/** Rupees between two fare ranges: 0 when they overlap or touch. */
+export function fareGap(
+  a: Pick<MatchTrip, "fareMin" | "fareMax">,
+  b: Pick<MatchTrip, "fareMin" | "fareMax">,
+): number {
+  return Math.max(0, Math.max(a.fareMin, b.fareMin) - Math.min(a.fareMax, b.fareMax));
+}
+
 /**
  * The hard rules. A pair that fails any of these is never suggested, whatever else matches.
  * Gender is a prerequisite here and is deliberately NOT part of the score.
@@ -52,7 +61,8 @@ export function checkEligibility(provider: MatchTrip, seeker: MatchTrip): Eligib
     return no("TRIP_INACTIVE");
   if (provider.gender !== seeker.gender) return no("GENDER");
   if (provider.seatsAvailable === null || provider.seatsAvailable <= 0) return no("FULL");
-  if (!fareOverlap(provider, seeker)) return no("FARE_NO_OVERLAP");
+  // Ranges that just miss each other (within the tolerance) are kept: the fare is agreed privately.
+  if (fareGap(provider, seeker) > TUNING.fareToleranceRs) return no("FARE_NO_OVERLAP");
   if (provider.tripType !== seeker.tripType) return no("TRIP_TYPE");
   if (provider.tripType === "ONE_TIME" && provider.eventDate !== seeker.eventDate)
     return no("EVENT_DATE");

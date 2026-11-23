@@ -231,6 +231,12 @@ Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limi
 - **Tests:** the matching logic is now also checked as a whole against a real database (`tests/integration/scenarios-matching.test.ts`), against 15 fake students you can log in as (`docs/TESTING.md`, `docs/test-accounts/`), and in a real browser (`e2e/`, decision 143). 698 unit and integration tests and 31 browser tests pass.
 - **Needs doing outside the code:** apply the migration `20261121120000_student_motion_preference` to the database (DB · Deploy), and update Next.js to 16.4.6 (`npm audit` lists seven moderate advisories for 16.0.0 to 16.4.4; none appears to apply to how this site is built and hosted, but the patch bump is one line).
 
+## Owner feedback, round 3 (branch `redesign`)
+
+Done: Popular places block removed; "Choose a sector" and "Custom place" (one box: place name or coordinates, current location, draggable pin); typed places snap to the closest listed place; the NUST list shows only on request; trip numbers in the trip pickers; a public `/how-it-works` page with 12 annotated screenshots; matching: lower coverage floor with a partial label, fare near-miss (Rs 50), 7-day request expiry and a cap of 5 open requests per trip; rank-based weights in the scoring engine.
+
+Not done yet (needs the Prisma client regenerated for the new columns, which the build sandbox could not do): the screen where a student ranks what matters most (first-time setup and profile), the "New" badge on matches, and the optional email for a strong new match. The migration `20261122120000_match_priorities_and_alerts` and the four `Student` fields are already in this bundle, so these can be added next without another schema change.
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, after the owner has checked the redesigned `redesign` branch on a Vercel preview and merged it.

@@ -6,17 +6,17 @@ Pure TypeScript in `src/lib/matching/`: no database, no network, no clock. It wo
 
 A pair that fails any of these is never suggested, whatever else matches. Order matters only for the reported reason.
 
-| Reason                     | Rule                                                           |
-| -------------------------- | -------------------------------------------------------------- |
-| `WRONG_ROLES`              | one side must be offering, the other finding                   |
-| `SAME_STUDENT`             | never match a student with themselves                          |
-| `ACCOUNT_INACTIVE`         | both accounts active                                           |
-| `TRIP_INACTIVE`            | both trips ACTIVE (drafts and paused trips are never matched)  |
-| `GENDER`                   | **same gender only. A prerequisite, never part of the score**  |
-| `FULL`                     | provider has a seat available                                  |
-| `FARE_NO_OVERLAP`          | the two private fare ranges overlap (touching counts)          |
-| `TRIP_TYPE` / `EVENT_DATE` | regular with regular, one-time with one-time on the same date  |
-| `NO_COMMON_DIRECTION`      | share going to NUST and/or leaving NUST ("Both" covers either) |
+| Reason                     | Rule                                                            |
+| -------------------------- | --------------------------------------------------------------- |
+| `WRONG_ROLES`              | one side must be offering, the other finding                    |
+| `SAME_STUDENT`             | never match a student with themselves                           |
+| `ACCOUNT_INACTIVE`         | both accounts active                                            |
+| `TRIP_INACTIVE`            | both trips ACTIVE (drafts and paused trips are never matched)   |
+| `GENDER`                   | **same gender only. A prerequisite, never part of the score**   |
+| `FULL`                     | provider has a seat available                                   |
+| `FARE_NO_OVERLAP`          | the two private fare ranges overlap, or are at most Rs 50 apart |
+| `TRIP_TYPE` / `EVENT_DATE` | regular with regular, one-time with one-time on the same date   |
+| `NO_COMMON_DIRECTION`      | share going to NUST and/or leaving NUST ("Both" covers either)  |
 
 Everything else (distance, time, destination, vehicle) is flexible and handled by scoring.
 
@@ -36,7 +36,7 @@ Weights live in `src/config/app.ts`; shaping numbers in `src/lib/matching/tuning
 | Time                    | 30     | Per leg: feasible if the difference is within the larger flexibility. 1 when exact; falls by 0.2 across the window; minus 0.1 when only one side's flexibility covers it. A feasible leg never scores below 0.7.                       |
 | Destination (NUST side) | 20     | Provider goes anywhere: 1. Seeker accepts anywhere, provider named places: 0.9. Same named place: 1. Different places: falls with distance (floor 0.3).                                                                                |
 | Vehicle                 | 10     | Seeker's preference is soft: matching or "either" = 1, otherwise 0.4. Never excludes.                                                                                                                                                  |
-| Fare                    | 5      | Overlap as a share of the narrower range (1 when one range is inside the other).                                                                                                                                                       |
+| Fare                    | 5      | Overlap as a share of the narrower range (1 when one range is inside the other). Ranges that miss each other by up to Rs 50 score a small fixed amount and read "Fare ranges are close but do not overlap".                            |
 
 `weightedScore` = sum of factor x weight, rounded: a whole number from 0 to 100.
 
@@ -66,7 +66,7 @@ A motorbike preference gives 85%; 25 minutes later makes the leg infeasible; a m
 1. **Hard rules** (section 1), then the home areas must be able to meet (`LOCATION_TOO_FAR` otherwise).
 2. **Slot by slot.** Every (day, direction) the seeker wants is compared with what the provider offers on that day, using each student's own times and flexibility. A pair works if at least one slot works, so it can be a **Monday and Wednesday** match or a **morning-only** match. No working slot gives `NO_COMPATIBLE_TIME`.
 3. **Time factor** = the average time score over the slots that work.
-4. **Coverage** = working slots divided by **all** the trips the seeker wants (including directions the provider does not offer). The whole score is multiplied by `0.7 + 0.3 x coverage` (floor in `tuning.ts`). A pair serving half of what you need ranks clearly below one serving all of it but still counts, and a driver covering both directions outranks one covering a single direction.
+4. **Coverage** = working slots divided by **all** the trips the seeker wants (including directions the provider does not offer). The whole score is multiplied by `0.6 + 0.4 x coverage` (floor in `tuning.ts`). A pair serving half of what you need ranks clearly below one serving all of it but still counts. **Partial matches:** when coverage is under half (`suggestedMinCoverage`), the card says "Only part of the trips you need" and is never put under "Suggested for you", however high its score, and a driver covering both directions outranks one covering a single direction.
 5. **Events.** The date must be equal (hard rule). The same event (names equal after tidying, or all words of the shorter name inside the longer one, at least two words) adds **5 points**, capped at 100. A different name on the same date never rejects; it just earns no bonus.
 6. **Per direction.** Each direction gets its own score and label (strong 85+, good 70+, fair 50+, weak below): "Going to NUST: Monday & Wednesday (strong match)", "Leaving NUST: not compatible". A direction's label is about that direction alone, so it can be strong while the whole pair is only good.
 7. **Ranking** (`compareMatches`, `matchAgainst`, `findAllMatches`): score, then the number of working trips, then the smaller gap. Deterministic, and independent of the order days were saved in.
@@ -101,7 +101,7 @@ This is why the plan's Monday-and-Wednesday example now scores 81% rather than 7
 - `adapter.ts` turns a trip row (with its student, schedule and places) into the engine's trip.
 - `service.ts`, `findMatchFeed(db, studentId, tripId)`: the trip must belong to the student (otherwise 404). Candidates are narrowed **in SQL first** (active account and trip, the other side, the same gender, seats, overlapping fares, same trip type and event date), then scored by the engine and ranked. Relationships already `DECLINED` or `CANCELLED` are hidden; any other relationship status is passed through to the card.
 - `cards.ts`, `buildCard`: an anonymous card is built **field by field from a whitelist** (`CARD_FIELDS`), never by copying a row: department, batch, degree level, trip type and direction, event, schedule summary, general areas (sector or place names, never a pin or a custom place name), vehicle, seats, score, strength, compatible days, summary and approved explanation lines.
-- **Feeds:** "Suggested for you" is the best matches scoring 70 or more (at most 5); "Other relevant students" are the remaining matches (at most 30).
+- **Feeds:** "Suggested for you" is the best matches scoring 70 or more that are not partial (at most 5); "Other relevant students" are the remaining matches (at most 30).
 - **API and pages:** `GET /api/matches?tripId=` (signed in, own trip only) and `/matches`. The request button is disabled until Part 10.
 - **Privacy tests:** integration tests scan feeds for names, emails, coordinates, fares and custom place names, and a live HTTP scan of the API JSON and the rendered page was run.
 
@@ -120,3 +120,12 @@ Only reference data is cached; no match result and nothing about a student ever 
 - The sector list that names areas on cards (`sectors.ts`) is kept for 10 minutes per server instance. It changes only when the database is re-seeded, and it used to cost a query per trip on every page.
 - The list of places the trip pickers offer (`src/lib/trips/places-cache.ts`) is kept for an hour with Next's `"use cache"` and the tag `places`.
 - The reads of one feed (candidates, requests already made, sectors) and of one dashboard (trips, matches, feeds) run side by side. Reads inside a transaction stay one after the other, because a connection answers one query at a time.
+
+## 13. Later improvements (owner-approved)
+
+- **Lower coverage floor and a partial label** (section 7, step 4): a pair that serves only some of what you need is still shown, labelled, and kept out of "Suggested".
+- **Fare near-miss:** ranges that miss by at most `fareToleranceRs` (Rs 50) are still eligible (the SQL narrowing is widened by the same amount) and say so. Overlapping or touching ranges are unchanged.
+- **Typed places snap to the list** (`src/lib/place-match.ts`, `PlacePicker.tsx`): "Other sectors" and campus places are chosen from the known list. Typing shows the closest listed places (ignoring case, spaces and punctuation, so "G-13/1" finds G-13/1; a small typo is tolerated unless the text contains digits, so "g13" never offers G-10); Enter takes the first. The full list is shown only when the student asks to browse it. A custom place accepts a place name or "lat, lng" (either order); coordinates outside the service area are refused with a message.
+- **Trip numbers:** trips are numbered oldest first ("Trip 2 · Regular commute · Mon, Wed to NUST 8:00 AM"), so two similar trips can be told apart on Matches and My trips.
+- **Request expiry and a cap** (`expiry.ts`, see `REQUESTS.md`): unanswered requests expire after 7 days; at most 5 open requests per trip.
+- **What matters most (weights from a ranking)** (`priorities.ts`): each student can rank the five factors. Rank 1 to 5 maps to 35 / 30 / 20 / 10 / 5, which are the default weights, so the default order (location, time, destination, vehicle, fare) reproduces the original scores exactly. A pair uses the **average of the two students' weights**, so both see the same percentage. This is rank-based weighting, a standard way of turning "most important first" into weights; with five factors the common rank-sum rule gives almost the same ladder (about 33 / 27 / 20 / 13 / 7). **Status:** the scoring engine and the adapter support it and are tested. The screen where a student sets the ranking, and the database columns it needs, are not switched on yet: see `PROGRESS.md`.

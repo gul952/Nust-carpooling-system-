@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@/generated/prisma/client";
+import { expireStaleRequests } from "./expiry";
 import { describeSchedule } from "@/lib/trips/schedule";
 import { toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, describeAreas, type AnonymousCard } from "./cards";
@@ -88,6 +89,8 @@ export async function listMyMatches(
   studentId: string,
   now: Date = new Date(),
 ): Promise<MatchItem[]> {
+  // Unanswered requests older than the limit disappear, so they never show as waiting.
+  await expireStaleRequests(db, studentId, now);
   const matches = await db.match.findMany({
     where: { OR: [{ providerStudentId: studentId }, { seekerStudentId: studentId }] },
     orderBy: { createdAt: "desc" },

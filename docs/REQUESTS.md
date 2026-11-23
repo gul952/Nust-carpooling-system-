@@ -24,6 +24,11 @@ A request can stay open after the pair stops working: the ride filled up, a trip
 
 The request is not hidden. It stays under **Incoming** for the student it was sent to, marked "This ride is full now, so it can't be accepted." (or that the trips or profiles changed), with **Decline** and no Accept; the sender sees the same notice under **Sent** with **Withdraw**. In code this is `MatchItem.unavailable` (`FULL`, `CHANGED` or null) and `MatchItem.awaitingYou` (open and not yet accepted by me), which the Incoming tab and the dashboard counters use.
 
+## Expiry and the open-request cap
+
+- **Expiry.** A request nobody answers for **7 days** is removed (`expireStaleRequests`, `src/lib/matching/expiry.ts`), which frees the pair so either student can try again later. It happens lazily whenever the student loads Matches, Requests or the dashboard, or acts on a request, so no scheduled job is needed. Confirmed carpools never expire.
+- **Cap.** One trip can have at most **5 open requests it sent** at a time. A sixth is refused (`TOO_MANY_REQUESTS`, 409) with a plain message; withdraw one or wait for an answer. Accepting is never capped.
+
 ## Status rules (`status.ts`)
 
 | Status              | Meaning                                                                                                                |
