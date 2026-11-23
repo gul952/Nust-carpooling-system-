@@ -9,7 +9,7 @@ export function PublicHeader() {
       <Brand href="/" />
       <nav aria-label="Main" className="ml-auto flex items-center gap-2">
         <Link
-          href="/#how-it-works"
+          href="/how-it-works"
           className="hidden rounded px-3 py-2 text-sm font-medium text-white hover:underline md:inline-block"
         >
           How it works

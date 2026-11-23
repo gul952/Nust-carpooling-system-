@@ -169,8 +169,7 @@ export const locationsInputSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["home"],
-        message:
-          "Choose where you start from: a sector, a spot on the map, or a custom place.",
+        message: "Choose where you start from: a sector or a custom place.",
       });
     }
     if (!v.campus.anywhere && v.campus.places.length === 0) {

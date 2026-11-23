@@ -13,7 +13,7 @@ import { getDb } from "@/lib/db";
 import type { AnonymousCard } from "@/lib/matching/cards";
 import { findMatchFeed } from "@/lib/matching/service";
 import { modeAllows } from "@/lib/profile/mode";
-import { DIRECTION_LABEL } from "@/lib/trips/schedule";
+import { tripLabel, tripNumbers } from "@/lib/trips/label";
 import { listTrips } from "@/lib/trips/service";
 
 export const metadata: Metadata = { title: "Matches" };
@@ -45,7 +45,9 @@ async function MatchesContent() {
 
   const db = getDb();
   // Only the sides the profile allows: a closed side keeps its trips but is not matched or shown.
-  const trips = (await listTrips(db, student.id)).filter(
+  const allTrips = await listTrips(db, student.id);
+  const numbers = tripNumbers(allTrips);
+  const trips = allTrips.filter(
     (t) => t.status === "ACTIVE" && modeAllows(student.mode, t.role),
   );
   const feeds = await Promise.all(trips.map((t) => findMatchFeed(db, student.id, t.id)));
@@ -85,7 +87,7 @@ async function MatchesContent() {
       label={role === "OFFER" ? "Matches for my ride:" : "Matches for my request:"}
       items={group.map(({ trip, feed }) => ({
         id: trip.id,
-        label: `${trip.tripType === "ONE_TIME" ? trip.eventName : "Regular commute"} · ${DIRECTION_LABEL[trip.direction]}${feed.total > 0 ? ` · ${feed.total} found` : ""}`,
+        label: `${tripLabel(trip, numbers.get(trip.id))}${feed.total > 0 ? ` · ${feed.total} found` : ""}`,
         content: <TripMatches trip={trip} feed={feed} role={role} />,
       }))}
     />

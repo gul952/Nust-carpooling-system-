@@ -1,6 +1,7 @@
 import { modeAllows } from "@/lib/profile/mode";
 import { locationRoles } from "@/lib/trips/locations";
 import type { Direction } from "@/lib/trips/schedule";
+import { isValidRanking, weightsFromRanking } from "./priorities";
 import type { CampusSide, HomeSpot, MatchTrip, Slot } from "./types";
 
 /**
@@ -27,6 +28,8 @@ export type MatchRow = {
     emailVerifiedAt: Date | null;
     /** What the student chose in their profile. A trip on a side it closes is never matched. */
     mode?: "OFFER" | "FIND" | "EITHER" | null;
+    /** What matters most to them, best first. Empty or missing = the site's default weights. */
+    matchPriorities?: string[];
     departmentCode: string;
     batch: number;
     degreeLevel: "BACHELORS" | "MASTERS";
@@ -134,5 +137,8 @@ export function toMatchTrip(row: MatchRow, now: Date = new Date()): MatchTrip | 
     seatsAvailable: row.seatsAvailable,
     fareMin: row.fareMin,
     fareMax: row.fareMax,
+    ...(isValidRanking(row.student.matchPriorities)
+      ? { weights: weightsFromRanking(row.student.matchPriorities) }
+      : {}),
   };
 }

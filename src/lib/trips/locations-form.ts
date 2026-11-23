@@ -55,15 +55,13 @@ export function stateToLocationsPayload(s: LocationsFormState): LocationsInput {
   let anchor: NonNullable<LocationsInput["home"]["anchor"]> | undefined;
   if (s.anchorKind === "SECTOR" && s.sectorCode)
     anchor = { kind: "SECTOR", placeCode: s.sectorCode };
-  else if (s.anchorKind === "MAP_POINT" && s.pin) {
-    anchor = {
-      kind: "MAP_POINT",
-      lat: s.pin.lat,
-      lng: s.pin.lng,
-      ...(s.label.trim() ? { label: s.label.trim() } : {}),
-    };
-  } else if (s.anchorKind === "CUSTOM" && s.pin) {
-    anchor = { kind: "CUSTOM", lat: s.pin.lat, lng: s.pin.lng, label: s.label.trim() };
+  else if (s.anchorKind !== "SECTOR" && s.pin) {
+    // One "custom place" choice: a pin that has a name (a searched place) is saved as a named custom
+    // place, a bare pin (map tap, coordinates, current location) as a plain map point.
+    const label = s.label.trim();
+    anchor = label
+      ? { kind: "CUSTOM", lat: s.pin.lat, lng: s.pin.lng, label }
+      : { kind: "MAP_POINT", lat: s.pin.lat, lng: s.pin.lng };
   }
   return {
     home: {

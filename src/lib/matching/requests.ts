@@ -2,6 +2,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import type { Notifier } from "@/lib/notify";
 import { TripError } from "@/lib/trips/service";
 import { toMatchTrip, type MatchRow } from "./adapter";
+import { MAX_OPEN_REQUESTS_PER_TRIP, expireStaleRequests } from "./expiry";
 import { matchTrips, type NoMatchReason, type PairMatch } from "./pair";
 import { bookedSlots, overlaps } from "./slots";
 import { matchInclude } from "./service";
@@ -192,6 +193,8 @@ export async function requestMatch(
   now: Date = new Date(),
 ): Promise<RequestOutcome> {
   return guarded(async () => {
+    // An old unanswered request between these two must not block asking again.
+    await expireStaleRequests(db, actor.id, now);
     const [mine, other] = await Promise.all([
       db.trip.findFirst({
         where: { id: myTripId, studentId: actor.id },
@@ -231,6 +234,19 @@ export async function requestMatch(
           });
         if (!existing) {
           await free();
+          const open = await tx.match.count({
+            where: {
+              status: "REQUEST_SENT",
+              requestedById: actor.id,
+              OR: [{ providerTripId: myTripId }, { seekerTripId: myTripId }],
+            },
+          });
+          if (open >= MAX_OPEN_REQUESTS_PER_TRIP)
+            throw new TripError(
+              409,
+              "TOO_MANY_REQUESTS",
+              `You already have ${MAX_OPEN_REQUESTS_PER_TRIP} requests waiting for an answer on this trip. Wait for a reply, or withdraw one first.`,
+            );
           const created = await tx.match.create({
             data: {
               ...key,
@@ -334,6 +350,7 @@ export async function respondToMatch(
   now: Date = new Date(),
 ): Promise<{ matchId: string; status: string }> {
   return guarded(async () => {
+    await expireStaleRequests(db, actor.id, now);
     const m = await ownMatch(db, actor, matchId);
     const patch =
       action === "ACCEPT" ? accept(m, actor.id, now) : decline(m, actor.id, now);

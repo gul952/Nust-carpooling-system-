@@ -3,9 +3,11 @@ import { DAY_LABEL, type Day } from "@/lib/trips/schedule";
 import {
   checkEligibility,
   commonLegs,
+  fareOverlap,
   legsOf,
   type IneligibleReason,
 } from "./eligibility";
+import { blendWeights } from "./priorities";
 import {
   destinationFactor,
   fareFactor,
@@ -213,6 +215,8 @@ export function matchTrips(provider: MatchTrip, seeker: MatchTrip): PairResult {
 
   const vehicle = vehicleFactor(provider.vehicleType, seeker.vehiclePreference);
   const fare = fareFactor(provider, seeker);
+  const fareClose = !fareOverlap(provider, seeker);
+  const weights = blendWeights(provider.weights, seeker.weights);
   const sameEvent = provider.tripType === "ONE_TIME" && isSameEvent(provider, seeker);
   const bonus = sameEvent ? TUNING.sameEventBonus : 0;
   const withBonus = (pct: number) => Math.min(100, pct + bonus);
@@ -238,10 +242,13 @@ export function matchTrips(provider: MatchTrip, seeker: MatchTrip): PairResult {
     const score = any
       ? withBonus(
           Math.round(
-            weightedScore({
-              ...base,
-              time: round(mean(c.compatible.map((x) => x.time.score))),
-            }) * coverageMultiplier(coverage),
+            weightedScore(
+              {
+                ...base,
+                time: round(mean(c.compatible.map((x) => x.time.score))),
+              },
+              weights,
+            ) * coverageMultiplier(coverage),
           ),
         )
       : 0;
@@ -263,7 +270,13 @@ export function matchTrips(provider: MatchTrip, seeker: MatchTrip): PairResult {
 
   // ── explanation ──
   const firstLeg = legResults.find((l) => l.compatible.length > 0)!.leg;
-  const place = explainPlace({ leg: firstLeg, location, destination, vehicle });
+  const place = explainPlace({
+    leg: firstLeg,
+    location,
+    destination,
+    vehicle,
+    fareClose,
+  });
   const placeCount = place[1]?.text.startsWith("Needs a detour") ? 2 : 1;
   const lines: ExplainLine[] = [];
   if (sameEvent) lines.push({ ok: true, text: `Same event: ${provider.eventName}` });
@@ -304,7 +317,9 @@ export function matchTrips(provider: MatchTrip, seeker: MatchTrip): PairResult {
 
   return {
     match: true,
-    score: withBonus(Math.round(weightedScore(factors) * coverageMultiplier(coverage))),
+    score: withBonus(
+      Math.round(weightedScore(factors, weights) * coverageMultiplier(coverage)),
+    ),
     coverage: round(coverage),
     factors,
     compatibleDays,

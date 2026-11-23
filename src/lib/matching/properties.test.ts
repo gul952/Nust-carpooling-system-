@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { NUST_CENTER } from "@/config/app";
 import { distanceKm, type LatLng } from "@/lib/geo";
 import { PLACES } from "../../../prisma/seed-data";
-import { checkEligibility, fareOverlap } from "./eligibility";
+import { checkEligibility, fareGap, fareOverlap } from "./eligibility";
+import { TUNING } from "./tuning";
 import {
   bestHomePair,
   destinationFactor,
@@ -346,13 +347,13 @@ describe("fare", () => {
       ).toBe(true);
     }
   });
-  it("no overlap is rejected as FARE_NO_OVERLAP; with every other rule satisfied it is the only reason", () => {
+  it("ranges further apart than the tolerance are rejected as FARE_NO_OVERLAP; nearer ones (or overlapping) are kept", () => {
     for (let i = 0; i < 500; i++) {
       const p = { ...randomTrip("OFFER"), seatsAvailable: 2, direction: "BOTH" as const };
       const s = { ...randomTrip("FIND"), gender: p.gender, direction: "BOTH" as const };
-      const overlap = fareOverlap(p, s);
       const r = checkEligibility(p, s);
-      expect(r.ok).toBe(overlap !== null);
+      expect(r.ok).toBe(fareGap(p, s) <= TUNING.fareToleranceRs);
+      if (fareOverlap(p, s)) expect(fareGap(p, s)).toBe(0);
       if (!r.ok) expect(r.reason).toBe("FARE_NO_OVERLAP");
     }
   });

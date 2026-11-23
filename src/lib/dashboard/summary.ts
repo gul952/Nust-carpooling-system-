@@ -7,6 +7,7 @@ import { modeAllows } from "@/lib/profile/mode";
 import { describeSchedule } from "@/lib/trips/schedule";
 
 type SlotLike = Parameters<typeof describeSchedule>[0][number];
+import { expireStaleRequests } from "@/lib/matching/expiry";
 import { listTrips } from "@/lib/trips/service";
 
 export type DashSide = "PROVIDER" | "SEEKER";
@@ -153,6 +154,7 @@ export async function getDashboardSummary(
     accountStatus: string;
   },
 ): Promise<DashboardSummary> {
+  await expireStaleRequests(db, student.id);
   const trips = await listTrips(db, student.id);
   // An inactive student is hidden from matching, so they see no suggestions either. Trips on a
   // side the profile switched off are not matched, so they are not looked up at all.

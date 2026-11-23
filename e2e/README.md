@@ -64,3 +64,13 @@ queries that arrive at the same moment. Neon (real Postgres) does not have that 
   hidden, so use `content(page)` (the visible `<main>`) and `article:visible` rather than a bare
   `article`.
 - Prefer roles and visible text (`getByRole("button", { name: "Accept" })`) over class names.
+
+## The how-it-works pictures
+
+`public/guide/*.png` are screenshots of the real site with numbered markers, made by `e2e/capture-guide.spec.ts`. It is skipped in normal runs. To refresh them after a screen changes:
+
+```bash
+GUIDE=1 npx playwright test e2e/capture-guide.spec.ts
+```
+
+It logs in as the test accounts, adds the markers, crops each picture and also rewrites `src/app/how-it-works/images.json` (the sizes). Update the notes in `src/app/how-it-works/guide-content.ts` if a marker moves.

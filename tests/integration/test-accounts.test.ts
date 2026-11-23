@@ -106,13 +106,13 @@ describe("what each account sees on Matches (docs/TESTING.md, the table of accou
       others: ["rider6:find FAIR"],
     },
     "driver3:offer": { suggested: ["rider5:find STRONG"], others: [] },
-    "either1:offer": { suggested: ["rider1:find STRONG"], others: ["rider6:find FAIR"] },
+    "either1:offer": { suggested: ["rider1:find GOOD"], others: ["rider6:find FAIR"] },
     "either1:find": {
       suggested: ["driver1:offer STRONG", "driver2:offer STRONG"],
       others: [],
     },
     "rider1:find": {
-      suggested: ["driver1:offer STRONG", "driver2:offer STRONG", "either1:offer STRONG"],
+      suggested: ["driver1:offer STRONG", "driver2:offer STRONG", "either1:offer GOOD"],
       others: [],
     },
     "rider2:find": { suggested: [], others: [] },
@@ -280,7 +280,7 @@ describe("the walkthroughs in the guide", () => {
     // The rider side no longer finds anyone, and the offering side still does.
     const seeking = await findMatchFeed(tdb.prisma, either.id, tid("either1", "find"));
     expect(seeking.total).toBe(0);
-    expect((await feedOf("either1", "offer")).suggested).toEqual(["rider1:find STRONG"]);
+    expect((await feedOf("either1", "offer")).suggested).toEqual(["rider1:find GOOD"]);
     // Going back to Either brings the rider side back, minus the driver whose request was withdrawn
     // (a withdrawn pair stays closed, as with any withdrawn request).
     await setMode(tdb.prisma, either.id, "EITHER");

@@ -438,7 +438,7 @@ describe("switching what you do in your profile", () => {
     );
     await respondToMatch(tdb.prisma, driver2, agreed, "ACCEPT", undefined, NOW);
 
-    expect(await getModeImpact(tdb.prisma, waitingPair.seeker.id)).toEqual({
+    expect(await getModeImpact(tdb.prisma, waitingPair.seeker.id, NOW)).toEqual({
       OFFER: { trips: 0, open: 0, agreed: 0 },
       FIND: { trips: 2, open: 1, agreed: 1 },
     });

@@ -113,10 +113,10 @@ describe("seats", () => {
 });
 
 describe("fares (private, must overlap)", () => {
-  it("rejects ranges that do not overlap", async () => {
+  it("rejects ranges that are further apart than the tolerance (Rs 50)", async () => {
     const { s, st } = await pair(
       { role: "OFFER", fare: [400, 500] },
-      { role: "FIND", fare: [501, 600] },
+      { role: "FIND", fare: [551, 600] },
     );
     expect(await idsOf(s, st)).toEqual([]);
   });

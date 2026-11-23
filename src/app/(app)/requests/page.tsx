@@ -287,7 +287,7 @@ async function RequestsContent() {
               count: outgoing.length,
               content: (
                 <Pane
-                  hint="Waiting for them to answer. You can withdraw a request at any time."
+                  hint="Waiting for them to answer. You can withdraw a request at any time. A request nobody answers for 7 days is removed."
                   items={outgoing}
                   empty={toMatches}
                 />
