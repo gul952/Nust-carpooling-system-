@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { MatchCard } from "@/components/MatchCard";
+import { MarkMatchesSeen } from "@/components/MarkMatchesSeen";
 import { RefreshButton } from "@/components/RefreshButton";
 import { RequestButton } from "@/components/RequestButton";
 import { Tabs } from "@/components/Tabs";
@@ -95,6 +96,7 @@ async function MatchesContent() {
 
   return (
     <>
+      <MarkMatchesSeen />
       <PageHeader
         title="Your matches"
         lead="Other students appear anonymously. Names and emails are revealed only after you both accept a match."

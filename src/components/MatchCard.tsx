@@ -50,6 +50,7 @@ export function MatchCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <Title className="text-lg font-semibold">NUST student</Title>
+            {card.isNew && <Chip tone="success">New</Chip>}
             <Chip tone="info">Anonymous</Chip>
             <Chip tone="neutral">
               {providing ? "Offering a ride" : "Looking for a ride"}

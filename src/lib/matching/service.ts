@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { modeAllows } from "@/lib/profile/mode";
+import { attachPriorities, getPrefs } from "@/lib/profile/prefs-db";
 import { TripError } from "@/lib/trips/service";
 import { eventHasPassed, toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, splitFeed, type AnonymousCard } from "./cards";
@@ -78,6 +79,7 @@ export async function findMatchFeed(
   if (!modeAllows(subjectRow.student.mode, subjectRow.role)) return empty("NOT_ACTIVE");
   if (subjectRow.tripType === "ONE_TIME" && eventHasPassed(subjectRow.eventDate, now))
     return empty("ENDED");
+  await attachPriorities(db, [subjectRow]);
   const subject = toMatchTrip(subjectRow as MatchRow, now);
   if (!subject) return empty("INCOMPLETE");
 
@@ -87,7 +89,7 @@ export async function findMatchFeed(
   const opposite = subjectRow.role === "OFFER" ? "FIND" : "OFFER";
   // Three independent reads: the candidates, the requests already made with this trip, and the
   // (cached) sector names. They run together, so the page waits for the slowest, not for the sum.
-  const [rows, existing, sectors] = await Promise.all([
+  const [rows, existing, sectors, prefs] = await Promise.all([
     db.trip.findMany({
       where: {
         status: "ACTIVE",
@@ -117,8 +119,10 @@ export async function findMatchFeed(
       select: { providerTripId: true, seekerTripId: true, status: true },
     }),
     loadSectors(db),
+    getPrefs(db, studentId),
   ]);
 
+  await attachPriorities(db, rows);
   const byId = new Map<string, MatchRow>();
   const candidates = [];
   for (const row of rows) {
@@ -140,7 +144,12 @@ export async function findMatchFeed(
   for (const { trip, result } of matchAgainst(subject, candidates)) {
     const status = statusFor.get(trip.id) ?? null;
     if (status && (HIDDEN_STATUSES as readonly string[]).includes(status)) continue;
-    cards.push(buildCard(byId.get(trip.id)!, result, sectors, status));
+    const row = byId.get(trip.id)!;
+    const card = buildCard(row, result, sectors, status);
+    // "New": nothing is new before the first visit, and a pair already in a request is not new.
+    const changed = (row as unknown as { updatedAt: Date }).updatedAt;
+    card.isNew = !!prefs.matchesSeenAt && !status && changed > prefs.matchesSeenAt;
+    cards.push(card);
   }
 
   const { suggested, others } = splitFeed(cards);

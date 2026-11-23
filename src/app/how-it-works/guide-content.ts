@@ -77,13 +77,14 @@ export const GUIDE_STEPS: GuideStep[] = [
   {
     id: "setup",
     title: "Finish setting up",
-    intro: "Two quick choices, both of which you can change later in your profile.",
+    intro: "Three quick choices, all of which you can change later in your profile.",
     shots: [
       {
         image: "setup",
-        alt: "The welcome page with the map animation choice and the three options for what you are looking for.",
+        alt: "The welcome page with the map animation choice, the five things you can put in order, and the options for what you are looking for.",
         notes: [
           "Keep the animated map behind the pages, or turn it off for a plain, fast site. The choice follows you to every device.",
+          "Put what matters to you in order, most important first: pickup area, timing, place at NUST, vehicle and fare. Your match percentages follow your order. Leave it alone if you are not sure.",
           "Offer a ride if you drive, Find a ride if you need one, or Either if you do both.",
         ],
       },
@@ -216,6 +217,14 @@ export const GUIDE_FAQ: { q: string; a: string }[] = [
   {
     q: "What does a partial match mean?",
     a: "The other trip fits some, but fewer than half, of the days and directions you asked for. It is listed, but never under Suggested.",
+  },
+  {
+    q: "What does the New badge mean, and can I get an email?",
+    a: "New marks a match that appeared or changed since you last looked at Matches. In your profile you can switch on an email for strong matches (85% or more). It is off unless you turn it on, at most one a day, and it never says who the match is.",
+  },
+  {
+    q: "Can I change what counts most in my match percentage?",
+    a: "Yes. In your profile, under What matters most, put pickup area, timing, place at NUST, vehicle and fare in your order. The percentage you both see uses both of your orders together.",
   },
   {
     q: "Why did a request disappear?",

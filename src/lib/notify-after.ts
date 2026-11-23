@@ -1,4 +1,6 @@
 import { after } from "next/server";
+import { getDb } from "@/lib/db";
+import { alertStrongMatches } from "@/lib/matching/alerts";
 import { createNotifier, type Notifier } from "./notify";
 
 /**
@@ -18,4 +20,18 @@ export function createDeferredNotifier(): Notifier {
       }
     });
   };
+}
+
+/**
+ * After a trip goes live or is changed: email the opted-in students it matches strongly. Runs after
+ * the response, never throws, and never makes the save wait.
+ */
+export function alertStrongMatchesAfter(ownerId: string, tripId: string): void {
+  after(async () => {
+    try {
+      await alertStrongMatches(getDb(), createNotifier(), ownerId, tripId);
+    } catch (e) {
+      console.error("strong-match alert failed", e instanceof Error ? e.message : e);
+    }
+  });
 }

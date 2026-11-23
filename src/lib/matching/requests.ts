@@ -5,6 +5,7 @@ import { toMatchTrip, type MatchRow } from "./adapter";
 import { MAX_OPEN_REQUESTS_PER_TRIP, expireStaleRequests } from "./expiry";
 import { matchTrips, type NoMatchReason, type PairMatch } from "./pair";
 import { bookedSlots, overlaps } from "./slots";
+import { attachPriorities } from "@/lib/profile/prefs-db";
 import { matchInclude } from "./service";
 import {
   StatusError,
@@ -40,7 +41,10 @@ async function takeSeat(tx: Tx, providerTripId: string) {
     );
 }
 
-type Client = Pick<PrismaClient, "match" | "trip">;
+type Client = Pick<
+  PrismaClient,
+  "match" | "trip" | "$queryRawUnsafe" | "$executeRawUnsafe"
+>;
 
 const dateOf = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
 
@@ -71,6 +75,7 @@ async function livePair(
     include: matchInclude,
   });
   if (!p || !s) return { ok: false, reason: "UNAVAILABLE" };
+  await attachPriorities(client, [p, s]);
   // A carpool that is already confirmed still holds its days even if a trip was paused afterwards,
   // so for booking purposes only the schedule and places matter, not whether the trips are live.
   const row = (r: typeof p): MatchRow =>
@@ -206,6 +211,7 @@ export async function requestMatch(
       }),
     ]);
     if (!mine || !other) throw NOT_AVAILABLE();
+    await attachPriorities(db, [mine, other]);
     const a = toMatchTrip(mine as MatchRow, now);
     const b = toMatchTrip(other as MatchRow, now);
     if (!a || !b) throw NOT_AVAILABLE();

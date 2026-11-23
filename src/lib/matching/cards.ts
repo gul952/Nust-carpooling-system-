@@ -39,6 +39,8 @@ export type AnonymousCard = {
   compatibleDays: Day[];
   /** The pair covers less than half of what the seeker wants: shown, but never under "Suggested". */
   partial: boolean;
+  /** The other trip appeared or changed since the student last looked at Matches. */
+  isNew: boolean;
   summary: string[];
   explanation: ExplainLine[];
   /** Where a request between the two stands, if one exists (Part 10). */
@@ -62,6 +64,7 @@ export const CARD_FIELDS = [
   "strength",
   "compatibleDays",
   "partial",
+  "isNew",
   "summary",
   "explanation",
   "status",
@@ -153,6 +156,7 @@ export function buildCard(
     strength: overallStrength(result.score),
     compatibleDays: result.compatibleDays,
     partial: result.coverage < TUNING.suggestedMinCoverage,
+    isNew: false,
     summary: result.summary,
     explanation: result.explanation,
     status,

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { DashboardSide } from "@/components/DashboardSide";
 import { ModePicker } from "@/components/ModePicker";
+import { RankingForm } from "@/components/RankingForm";
 import { RefreshButton } from "@/components/RefreshButton";
 import { MotionChoice } from "@/components/stage/MotionChoice";
 import { Tabs } from "@/components/Tabs";
@@ -12,7 +13,9 @@ import { Alert, CheckIcon, PageHeader } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDashboardSummary } from "@/lib/dashboard/summary";
 import { getDb } from "@/lib/db";
+import { isValidRanking } from "@/lib/matching/priorities";
 import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
+import { getPrefs } from "@/lib/profile/prefs-db";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
@@ -43,13 +46,14 @@ async function DashboardContent() {
   const first = student.name.split(" ")[0];
 
   if (!student.mode) {
+    const prefs = await getPrefs(getDb(), student.id);
     return (
       <section className="mx-auto max-w-2xl">
         <PageHeader
           title={`Welcome, ${first}`}
           lead={
             <span className="text-success inline-flex items-center gap-1.5 font-medium">
-              <CheckIcon /> NUST email verified. Two quick choices to finish setting up.
+              <CheckIcon /> NUST email verified. A few quick choices to finish setting up.
             </span>
           }
         />
@@ -59,6 +63,15 @@ async function DashboardContent() {
           prefer a still page.
         </p>
         <MotionChoice />
+        <h2 className="mt-8 text-xl font-semibold">What matters most to you?</h2>
+        <p className="text-muted mt-1 mb-3 text-sm">
+          Put these in order, most important first. Your match percentages follow your
+          order. Not sure? Leave it as it is; you can change it any time from your
+          profile.
+        </p>
+        <RankingForm
+          initial={isValidRanking(prefs.priorities) ? prefs.priorities : null}
+        />
         <h2 className="mt-8 text-xl font-semibold">What are you looking for?</h2>
         <p className="text-muted mt-1 mb-4 text-sm">
           You can change this any time from your profile.

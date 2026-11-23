@@ -231,6 +231,7 @@ test("first-time setup", async ({ browser, baseURL }) => {
   await expect(page.getByRole("heading", { name: "Map animation" })).toBeVisible();
   await snap(page, "setup", [
     { at: page.getByRole("group", { name: "Map animation" }) },
+    { at: page.getByRole("list", { name: "Your order, most important first" }) },
     { at: page.getByRole("group", { name: "What are you looking for?" }) },
   ]);
   await context.close();

@@ -1,6 +1,7 @@
 import { apiRoute, jsonOk, parseBody } from "@/lib/auth/http";
 import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
+import { alertStrongMatchesAfter } from "@/lib/notify-after";
 import { getOwnedTrip, setTripVehicleAndFare } from "@/lib/trips/service";
 import { makeVehicleFareSchema } from "@/lib/trips/vehicle-fare";
 
@@ -13,6 +14,7 @@ export const PUT = apiRoute(
     const trip = await getOwnedTrip(db, student.id, id);
     const input = await parseBody(request, makeVehicleFareSchema(trip.role));
     await setTripVehicleAndFare(db, student.id, id, input);
+    alertStrongMatchesAfter(student.id, id);
     return jsonOk();
   },
 );
