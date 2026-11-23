@@ -3,13 +3,17 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AvailabilityToggle } from "@/components/AvailabilityToggle";
 import { ModePicker } from "@/components/ModePicker";
+import { NotifyToggle } from "@/components/NotifyToggle";
+import { RankingForm } from "@/components/RankingForm";
 import { HashOpen } from "@/components/HashOpen";
 import { MotionChoice } from "@/components/stage/MotionChoice";
 import { Disclosure, PageHeader } from "@/components/ui";
 import { DEPARTMENTS } from "@/config/departments";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
+import { isValidRanking } from "@/lib/matching/priorities";
 import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
+import { getPrefs } from "@/lib/profile/prefs-db";
 import { getModeImpact } from "@/lib/profile/service";
 import { DetailsForm } from "./DetailsForm";
 
@@ -39,6 +43,7 @@ async function ProfileContent() {
   if (!student) redirect("/login");
   const mode = (student.mode as Mode | null) ?? null;
   const impact = await getModeImpact(getDb(), student.id);
+  const prefs = await getPrefs(getDb(), student.id);
 
   return (
     <div className="mt-5 grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6">
@@ -85,6 +90,28 @@ async function ProfileContent() {
             kept.
           </p>
           <ModePicker current={mode} impact={impact} />
+        </Section>
+
+        <Section
+          id="priorities"
+          title="What matters most"
+          hint="Puts your match percentages in your order"
+        >
+          <p className="text-muted mb-3 text-sm">
+            Put these in order, most important first. The percentage you see for a match
+            uses your order together with the other student&apos;s.
+          </p>
+          <RankingForm
+            initial={isValidRanking(prefs.priorities) ? prefs.priorities : null}
+          />
+        </Section>
+
+        <Section
+          id="alerts"
+          title="Email alerts"
+          hint="Strong new matches, off by default"
+        >
+          <NotifyToggle initial={prefs.notifyNewMatches} />
         </Section>
 
         <Section id="details" title="Your details" hint="Department, batch and degree">

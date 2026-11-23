@@ -4,6 +4,7 @@ import { describeSchedule } from "@/lib/trips/schedule";
 import { toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, describeAreas, type AnonymousCard } from "./cards";
 import { matchTrips, type PairMatch } from "./pair";
+import { attachPriorities } from "@/lib/profile/prefs-db";
 import { matchInclude } from "./service";
 import { loadSectors } from "./sectors";
 import {
@@ -105,6 +106,7 @@ export async function listMyMatches(
     where: { id: { in: tripIds } },
     include: matchInclude,
   });
+  await attachPriorities(db, trips);
   const tripById = new Map(trips.map((t) => [t.id, t as unknown as MatchRow]));
   const sectors = await loadSectors(db);
 

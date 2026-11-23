@@ -233,9 +233,9 @@ Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limi
 
 ## Owner feedback, round 3 (branch `redesign`)
 
-Done: Popular places block removed; "Choose a sector" and "Custom place" (one box: place name or coordinates, current location, draggable pin); typed places snap to the closest listed place; the NUST list shows only on request; trip numbers in the trip pickers; a public `/how-it-works` page with 12 annotated screenshots; matching: lower coverage floor with a partial label, fare near-miss (Rs 50), 7-day request expiry and a cap of 5 open requests per trip; rank-based weights in the scoring engine.
+Done: Popular places block removed; "Choose a sector" and "Custom place" (one box: place name or coordinates, current location, draggable pin); typed places snap to the closest listed place; the NUST list shows only on request; trip numbers in the trip pickers; a public `/how-it-works` page with 12 annotated screenshots; matching: lower coverage floor with a partial label, fare near-miss (Rs 50), 7-day request expiry and a cap of 5 open requests per trip; rank-based weights (scoring and the screens).
 
-Not done yet (needs the Prisma client regenerated for the new columns, which the build sandbox could not do): the screen where a student ranks what matters most (first-time setup and profile), the "New" badge on matches, and the optional email for a strong new match. The migration `20261122120000_match_priorities_and_alerts` and the four `Student` fields are already in this bundle, so these can be added next without another schema change.
+Also done, in the same round: the ranking screen (first setup and profile), the "New" badge, and the opt-in strong-match email (see `docs/MATCHING.md` section 13). They read and write the four new `Student` columns with plain SQL, so they did not need the Prisma client to be regenerated.
 
 ## What is left
 
