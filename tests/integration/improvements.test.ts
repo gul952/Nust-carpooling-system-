@@ -98,7 +98,9 @@ describe("fares that just miss", () => {
     );
     expect(cards.map((c) => c.tripId)).not.toContain(ot); // 80 apart is too far
     const text = JSON.stringify(close);
-    expect(text).not.toMatch(/530|600|400|500/); // the numbers stay private
+    // The numbers stay private. Match them only as standalone values: the card also holds random
+    // ids (cuid), which can contain "400" or "500" by chance and made this test fail now and then.
+    expect(text).not.toMatch(/(?<![A-Za-z0-9])(530|600|400|500)(?![A-Za-z0-9])/);
   });
 
   it("are rejected beyond Rs 50", async () => {
