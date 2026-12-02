@@ -21,7 +21,7 @@ type Props = {
   className?: string;
 };
 
-const BRAND = "#1e3a8a";
+const BRAND = "#0e3b5f";
 
 /**
  * Leaflet map on OpenStreetMap tiles (free, no API key). Leaflet touches `window`, so it is

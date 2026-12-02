@@ -222,6 +222,21 @@ Decisions 120 to 124. One new table (`RateLimitBucket`, migration `add_rate_limi
 - **Map search and more places** (decisions 132 to 135, `docs/LOCATIONS.md`): a search box above the map (our sectors and NUST places instantly, plus OpenStreetMap's search for anywhere in Islamabad and Rawalpindi), then drag the pin to the exact spot; **73 more NUST places** from OpenStreetMap (104 on the campus list); a filter for the long campus list. Google Maps is not used because it needs a card. 14 tests on the search logic and 7 on the new place data. **Not verified in a real browser or on a phone**: how the search box, the results list and the pin look and behave, and whether OpenStreetMap's public search answers from a student's browser (it is designed to; the sandbox cannot reach it). The new places must be seeded into Neon (DB · Deploy with seed on).
 - The design is left for later, as the owner said.
 
+## Redesign, owner feedback and audit (branch `redesign`)
+
+- **Look and flow:** the prototype's illustrated campus map sits behind every page (blurred behind a large white window). With animation on, the car drives between the six stops as the student moves around; with it off the site is a plain page that never downloads the map. The choice is made in first-time setup and saved on the account (decision 137). Phones get a full-width layout. The sign-in screens show only the form and the footer bar is gone.
+- **Less on screen, nothing removed:** one tab per side for Either students, a compact match card with the reasoning behind "Why this match", an Edit menu on each trip, a profile made of sections that open on demand, a trip chooser on Matches, and a Refresh control that shows when the figures were last updated.
+- **Switching Offer, Find or Either** hides the closed side everywhere and, after a clear warning, withdraws its open requests (decisions 136 and 138). Withdraw is available to both students (decision 142).
+- **Audit fixes:** accepting re-checks the pair against the trips as they are now (139); a request that can no longer be accepted stays visible instead of sitting under "waiting" (138); deleting a trip with a confirmed carpool is refused with the reason (`HAS_CARPOOL`); the "Delete trip" menu used to close before its confirmation appeared (found by the browser tests); the API error wrapper no longer swallows Next.js's own control-flow errors; emails go out after the response and the first acceptance of an admin pairing emails the other student (140); reads inside a transaction no longer overlap; reference data is cached for a short time (141).
+- **Tests:** the matching logic is now also checked as a whole against a real database (`tests/integration/scenarios-matching.test.ts`), against 15 fake students you can log in as (`docs/TESTING.md`, `docs/test-accounts/`), and in a real browser (`e2e/`, decision 143). 698 unit and integration tests and 31 browser tests pass.
+- **Needs doing outside the code:** apply the migration `20261121120000_student_motion_preference` to the database (DB · Deploy), and update Next.js to 16.4.6 (`npm audit` lists seven moderate advisories for 16.0.0 to 16.4.4; none appears to apply to how this site is built and hosted, but the patch bump is one line).
+
+## Owner feedback, round 3 (branch `redesign`)
+
+Done: Popular places block removed; "Choose a sector" and "Custom place" (one box: place name or coordinates, current location, draggable pin); typed places snap to the closest listed place; the NUST list shows only on request; trip numbers in the trip pickers; a public `/how-it-works` page with 12 annotated screenshots; matching: lower coverage floor with a partial label, fare near-miss (Rs 50), 7-day request expiry and a cap of 5 open requests per trip; rank-based weights (scoring and the screens).
+
+Also done, in the same round: the ranking screen (first setup and profile), the "New" badge, and the opt-in strong-match email (see `docs/MATCHING.md` section 13). They read and write the four new `Student` columns with plain SQL, so they did not need the Prisma client to be regenerated.
+
 ## What is left
 
-Everything in `docs/LAUNCH.md`, plus the owner's design, which is applied last.
+Everything in `docs/LAUNCH.md`, after the owner has checked the redesigned `redesign` branch on a Vercel preview and merged it.

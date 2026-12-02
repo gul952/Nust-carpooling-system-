@@ -53,7 +53,11 @@ export const TUNING = {
    * multiplied by floor + (1 - floor) x coverage, so a pair that serves half of what you need ranks
    * clearly below one that serves all of it, but still counts.
    */
-  coverageFloor: 0.7,
+  coverageFloor: 0.6,
+  /** A pair has to cover at least this share of what the seeker wants to be listed as "Suggested". */
+  suggestedMinCoverage: 0.5,
+  /** Fare ranges this many rupees apart still count as close enough to discuss (the score loses the fare points). */
+  fareToleranceRs: 50,
   /** Percentage points added when both students are going to the same event (capped at 100). */
   sameEventBonus: 5,
   /** Labels for a leg's score. */

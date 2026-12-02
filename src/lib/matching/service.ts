@@ -1,8 +1,13 @@
 import type { PrismaClient } from "@/generated/prisma/client";
+import { modeAllows } from "@/lib/profile/mode";
+import { attachPriorities, getPrefs } from "@/lib/profile/prefs-db";
 import { TripError } from "@/lib/trips/service";
 import { eventHasPassed, toMatchTrip, type MatchRow } from "./adapter";
 import { buildCard, splitFeed, type AnonymousCard } from "./cards";
+import { expireStaleRequests } from "./expiry";
 import { matchAgainst } from "./pair";
+import { loadSectors } from "./sectors";
+import { TUNING } from "./tuning";
 
 /** What a trip row needs for matching: its student's public facts, schedule and places. */
 export const matchInclude = {
@@ -11,6 +16,7 @@ export const matchInclude = {
       gender: true,
       accountStatus: true,
       emailVerifiedAt: true,
+      mode: true,
       departmentCode: true,
       batch: true,
       degreeLevel: true,
@@ -45,8 +51,9 @@ export type MatchFeed = {
  * The matches for one of the student's own trips, as anonymous cards.
  *
  * Candidates are narrowed in SQL first (active accounts and trips, the other side, the SAME GENDER,
- * seats, overlapping fares, same trip type and event date), then the engine scores each one. Nothing
- * from the other student's row reaches the result except through `buildCard`.
+ * a profile that still offers that side, seats, overlapping fares, same trip type and event date),
+ * then the engine scores each one. Nothing from the other student's row reaches the result except
+ * through `buildCard`.
  */
 export async function findMatchFeed(
   db: PrismaClient,
@@ -68,32 +75,54 @@ export async function findMatchFeed(
     total: 0,
   });
   if (subjectRow.status !== "ACTIVE") return empty("NOT_ACTIVE");
+  // A trip on a side the student's profile no longer offers is switched off, like a paused one.
+  if (!modeAllows(subjectRow.student.mode, subjectRow.role)) return empty("NOT_ACTIVE");
   if (subjectRow.tripType === "ONE_TIME" && eventHasPassed(subjectRow.eventDate, now))
     return empty("ENDED");
+  await attachPriorities(db, [subjectRow]);
   const subject = toMatchTrip(subjectRow as MatchRow, now);
   if (!subject) return empty("INCOMPLETE");
 
-  const opposite = subjectRow.role === "OFFER" ? "FIND" : "OFFER";
-  const rows = await db.trip.findMany({
-    where: {
-      status: "ACTIVE",
-      role: opposite,
-      studentId: { not: studentId },
-      tripType: subjectRow.tripType,
-      ...(subjectRow.tripType === "ONE_TIME" ? { eventDate: subjectRow.eventDate } : {}),
-      student: {
-        accountStatus: "ACTIVE",
-        emailVerifiedAt: { not: null },
-        gender: subjectRow.student.gender,
-      },
-      ...(opposite === "OFFER" ? { seatsAvailable: { gt: 0 } } : {}),
-      fareMin: { lte: subject.fareMax },
-      fareMax: { gte: subject.fareMin },
-    },
-    include: matchInclude,
-    take: MAX_CANDIDATES,
-  });
+  // Requests nobody answered within the limit are dropped first, so those pairs show as free again.
+  await expireStaleRequests(db, studentId, now);
 
+  const opposite = subjectRow.role === "OFFER" ? "FIND" : "OFFER";
+  // Three independent reads: the candidates, the requests already made with this trip, and the
+  // (cached) sector names. They run together, so the page waits for the slowest, not for the sum.
+  const [rows, existing, sectors, prefs] = await Promise.all([
+    db.trip.findMany({
+      where: {
+        status: "ACTIVE",
+        role: opposite,
+        studentId: { not: studentId },
+        tripType: subjectRow.tripType,
+        ...(subjectRow.tripType === "ONE_TIME"
+          ? { eventDate: subjectRow.eventDate }
+          : {}),
+        student: {
+          accountStatus: "ACTIVE",
+          emailVerifiedAt: { not: null },
+          gender: subjectRow.student.gender,
+          // Students who closed this side in their profile are not found on it.
+          OR: [{ mode: null }, { mode: { in: ["EITHER", opposite] } }],
+        },
+        ...(opposite === "OFFER" ? { seatsAvailable: { gt: 0 } } : {}),
+        fareMin: { lte: subject.fareMax + TUNING.fareToleranceRs },
+        fareMax: { gte: subject.fareMin - TUNING.fareToleranceRs },
+      },
+      include: matchInclude,
+      take: MAX_CANDIDATES,
+    }),
+    // Existing requests between this trip and each candidate (Part 10 creates them).
+    db.match.findMany({
+      where: { OR: [{ providerTripId: tripId }, { seekerTripId: tripId }] },
+      select: { providerTripId: true, seekerTripId: true, status: true },
+    }),
+    loadSectors(db),
+    getPrefs(db, studentId),
+  ]);
+
+  await attachPriorities(db, rows);
   const byId = new Map<string, MatchRow>();
   const candidates = [];
   for (const row of rows) {
@@ -104,11 +133,6 @@ export async function findMatchFeed(
     }
   }
 
-  // Existing requests between this trip and each candidate (Part 10 creates them).
-  const existing = await db.match.findMany({
-    where: { OR: [{ providerTripId: tripId }, { seekerTripId: tripId }] },
-    select: { providerTripId: true, seekerTripId: true, status: true },
-  });
   const statusFor = new Map<string, string>();
   for (const m of existing)
     statusFor.set(
@@ -116,16 +140,16 @@ export async function findMatchFeed(
       m.status,
     );
 
-  const sectors = await db.place.findMany({
-    where: { kind: "SECTOR" },
-    select: { name: true, lat: true, lng: true },
-  });
-
   const cards: AnonymousCard[] = [];
   for (const { trip, result } of matchAgainst(subject, candidates)) {
     const status = statusFor.get(trip.id) ?? null;
     if (status && (HIDDEN_STATUSES as readonly string[]).includes(status)) continue;
-    cards.push(buildCard(byId.get(trip.id)!, result, sectors, status));
+    const row = byId.get(trip.id)!;
+    const card = buildCard(row, result, sectors, status);
+    // "New": nothing is new before the first visit, and a pair already in a request is not new.
+    const changed = (row as unknown as { updatedAt: Date }).updatedAt;
+    card.isNew = !!prefs.matchesSeenAt && !status && changed > prefs.matchesSeenAt;
+    cards.push(card);
   }
 
   const { suggested, others } = splitFeed(cards);

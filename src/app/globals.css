@@ -1,35 +1,30 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. Brand: deep NUST blue with a warm amber accent.
- * Semantic colours flip in dark mode via the :root overrides below.
+ * Design tokens. A formal, calm look: NUST blue (Seal Blue), brass accents, warm paper, serif
+ * headings (Newsreader) and a sturdy sans (Libre Franklin). The names are unchanged from the
+ * first version (brand, accent, muted, border, surface ...) so every existing class keeps working.
  */
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #f5f2ea; /* paper */
+  --foreground: #1b2530; /* ink */
   --surface: #ffffff;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --brand: #1e3a8a;
+  --muted: #55616c;
+  --border: #d9d3c4; /* hairline rule */
+  --field: #8d97a1; /* form field borders (3:1 on white) */
+  --brand: #0e3b5f; /* seal blue */
   --brand-foreground: #ffffff;
-  --accent: #f59e0b;
-  --success: #15803d;
-  --danger: #b91c1c;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0b1220;
-    --foreground: #e5e7eb;
-    --surface: #111a2e;
-    --muted: #94a3b8;
-    --border: #1f2a44;
-    --brand: #3b82f6;
-    --brand-foreground: #ffffff;
-    --accent: #fbbf24;
-    --success: #22c55e;
-    --danger: #f87171;
-  }
+  --night: #0a2a44;
+  --harbour: #2c6c93;
+  --tint: #dce8ef;
+  --accent: #d9a93a; /* brass */
+  --accent-text: #7a5812; /* brass, readable as text on white or paper */
+  --success: #2e6b4b;
+  --danger: #a23a2c;
+  --success-tint: #e3efe8;
+  --warning-tint: #f3e8cb;
+  --danger-tint: #f6e4e1;
+  --header-h: 58px;
 }
 
 @theme inline {
@@ -38,18 +33,450 @@
   --color-surface: var(--surface);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-field: var(--field);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-night: var(--night);
+  --color-harbour: var(--harbour);
+  --color-tint: var(--tint);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
   --color-success: var(--success);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-card: 0.75rem;
+  --color-success-tint: var(--success-tint);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger-tint: var(--danger-tint);
+  --font-sans: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-face), Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Square-ish corners: 4 px by default. */
+  --radius-md: 0.25rem;
+  --radius-lg: 0.3125rem;
+  --radius-xl: 0.375rem;
+  --radius-card: 0.25rem;
 }
 
-body {
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: #dfe6cf; /* shows only while the map loads */
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--brand);
+    line-height: 1.15;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--harbour);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Motion on / off ----------
+ * The inline script in the root layout sets data-motion="on" | "off" on <html> before the page
+ * paints. "off" stops every animation and transition, and the car on the map jumps instead of driving. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- The map behind every page ---------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #bfd6a4;
+  --z: 1.1;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 160px rgba(10, 42, 68, 0.3);
+}
+/* While a page is showing, the map is only a soft, blurred backdrop. It clears when the car drives
+   or when "View map" is pressed, so the journey can be watched. */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(14, 59, 95, 0.22);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+html[data-peek="1"] .stage::before,
+html[data-travel="1"] .stage::before {
+  opacity: 0;
+}
+.stage-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(2520px * var(--z));
+  height: calc(1920px * var(--z));
+  will-change: transform;
+}
+.stage-world {
+  transition: opacity 0.5s;
+}
+.stage:not([data-ready="1"]) .stage-world {
+  opacity: 0;
+}
+.stage-world > img,
+.stage-world > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.stage-world > svg {
+  overflow: visible;
+}
+.stage-marker {
+  cursor: pointer;
+}
+.stage-marker:focus-visible {
+  outline: none;
+}
+.stage-marker:focus-visible .stage-marker-dot {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+.stage-pulse {
+  animation: stage-pulse 1.8s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes stage-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Floating buttons that appear while the map is showing on its own. */
+.stage-fab {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 25;
+  display: none;
+  transform: translateX(-50%);
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--night);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 6px 24px rgba(10, 42, 68, 0.4);
+}
+html[data-peek="1"] .stage-fab-peek,
+html[data-travel="1"] .stage-fab-skip {
+  display: inline-flex;
+}
+html[data-peek="1"] .stage-fab-skip {
+  display: none;
+}
+@media (max-width: 767px) {
+  .stage-fab {
+    bottom: 5.25rem;
+  }
+}
+
+/* ---------- The page window that sits over the map ---------- */
+/* A large window that covers nearly the whole screen; only a thin edge of the blurred map shows
+   around it. On a phone it is the whole screen. */
+.sheet {
+  --gutter: clamp(0.5rem, 2.2vw, 2.25rem);
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 100rem;
+  margin: calc(var(--header-h) + var(--gutter)) auto var(--gutter);
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(10, 42, 68, 0.45);
+  transform-origin: 50% 35%;
+  visibility: visible;
+  /* Coming back after the car has driven: the window grows back over the map. */
+  transition:
+    opacity 0.35s ease 0.08s,
+    transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) 0.05s,
+    visibility 0s;
+}
+/* A small window for forms (log in, register): a card floating over the blurred map. */
+.sheet-compact {
+  flex: 0 0 auto;
+  max-width: 34rem;
+  margin-top: calc(var(--header-h) + max(1rem, 5vh));
+}
+.sheet-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
   background: var(--background);
-  color: var(--foreground);
+}
+.sheet-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+html[data-peek="1"] .sheet,
+html[data-travel="1"] .sheet {
+  opacity: 0;
+  transform: scale(0.86);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.45s cubic-bezier(0.5, 0, 0.9, 0.4),
+    visibility 0s linear 0.45s;
+}
+
+@media (max-width: 767px) {
+  .sheet {
+    width: 100%;
+    margin: var(--header-h) 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .sheet-compact {
+    margin-top: var(--header-h);
+  }
+  .sheet-bar {
+    padding: 0.375rem 1rem;
+  }
+  .sheet.with-tabs {
+    padding-bottom: 4.25rem;
+  }
+}
+
+/* With animations off there is no map at all: every page is an ordinary, full-width web page. */
+html[data-motion="off"] .stage,
+html[data-motion="off"] .stage-fab,
+html[data-motion="off"] .sheet-bar {
+  display: none;
+}
+html[data-motion="off"] body {
+  background: var(--background);
+}
+html[data-motion="off"] .sheet,
+html[data-motion="off"] .sheet-compact {
+  width: 100%;
+  max-width: none;
+  margin: var(--header-h) 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html[data-motion="off"] .sheet-compact {
+  flex: 1 0 auto;
+}
+
+/* The admin area is a working screen: wide, plain, no map. */
+body:has(.admin-root) .stage,
+body:has(.admin-root) .stage-fab {
+  display: none;
+}
+body:has(.admin-root) {
+  background: var(--background);
+}
+.sheet:has(.admin-root) {
+  width: 100%;
+  max-width: none;
+  margin: var(--header-h) 0 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sheet:has(.admin-root) .sheet-bar {
+  display: none;
+}
+
+/* ---------- Headers ---------- */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: var(--header-h);
+  padding: 0 1rem;
+  background: var(--brand);
+  border-bottom: 4px solid var(--accent);
+  color: #fff;
+}
+.site-header :focus-visible {
+  outline-color: var(--accent);
+}
+.route {
+  display: flex;
+  flex: 1;
+  max-width: 48rem;
+  margin-inline: auto;
+  align-items: center;
+}
+.route-stop {
+  display: flex;
+  min-width: 4rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 4px;
+  color: #9fb6c8;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 3px;
+}
+.route-stop i {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border: 2px solid #6d8aa3;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+}
+.route-stop[data-visited="1"] i {
+  border-color: var(--accent);
+}
+.route-stop[aria-current="page"] {
+  color: #fff;
+}
+.route-stop[aria-current="page"] i {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--night);
+  box-shadow: 0 0 0 4px rgba(217, 169, 58, 0.3);
+}
+.route-stop:hover {
+  color: #fff;
+}
+.route-line {
+  height: 3px;
+  min-width: 0.5rem;
+  flex: 1;
+  background: #3d6685;
+}
+.route-line[data-visited="1"] {
+  background: var(--accent);
+}
+.header-btn {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  border: 1px solid #6d8aa3;
+  border-radius: 3px;
+  background: transparent;
+  padding: 0 0.75rem;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.header-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Bottom tab bar on phones (thumb-friendly navigation). */
+.tabbar {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: none;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 4px solid var(--accent);
+  background: var(--brand);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+@media (max-width: 767px) {
+  .tabbar {
+    display: grid;
+  }
+}
+.tabbar a {
+  display: flex;
+  min-height: 3.5rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #9fb6c8;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tabbar a[aria-current="page"] {
+  color: #fff;
+  box-shadow: inset 0 3px 0 var(--accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+.tabbar :focus-visible {
+  outline-color: var(--accent);
+  outline-offset: -3px;
+}
+
+/* ---------- Small shared pieces ---------- */
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* Leaflet map: sit it inside the design. */
+.leaflet-container {
   font-family: var(--font-sans);
 }

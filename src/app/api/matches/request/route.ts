@@ -4,7 +4,7 @@ import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { requestMatch } from "@/lib/matching/requests";
 import { enforce } from "@/lib/auth/rate-guard";
-import { createNotifier } from "@/lib/notify";
+import { createDeferredNotifier } from "@/lib/notify-after";
 import { RULES } from "@/lib/rate-limit";
 
 const schema = z.object({
@@ -22,7 +22,7 @@ export const POST = apiRoute(async (request) => {
     student,
     tripId,
     otherTripId,
-    createNotifier(),
+    createDeferredNotifier(),
   );
   return jsonOk(result);
 });

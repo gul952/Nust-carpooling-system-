@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { buttonClass } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
 
 type Action = "ACCEPT" | "DECLINE" | "CONFIRM" | "CANCEL";
@@ -14,10 +15,9 @@ const LABEL: Record<Action, string> = {
 };
 const CANCEL_LABEL = { open: "Withdraw request", matched: "Cancel match" } as const;
 
-const primary =
-  "bg-brand text-brand-foreground inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-semibold disabled:opacity-50";
-const secondary =
-  "border-border inline-flex min-h-11 items-center justify-center rounded-md border px-4 text-sm font-medium disabled:opacity-50";
+const primary = buttonClass("primary");
+const secondary = buttonClass("secondary");
+const danger = buttonClass("danger");
 
 /** Buttons for one request. The server decides what is allowed; these only show what it said is possible. */
 export function MatchActions({
@@ -78,7 +78,7 @@ export function MatchActions({
         {actions.decline && (
           <button
             type="button"
-            className={secondary}
+            className={danger}
             disabled={!!busy}
             onClick={() => run("DECLINE")}
           >

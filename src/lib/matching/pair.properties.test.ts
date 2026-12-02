@@ -201,7 +201,7 @@ describe("pair matching properties", () => {
     }
   });
 
-  it("coverage only ever lowers a score, by at most 30 percent, and full coverage lowers nothing", () => {
+  it("coverage only ever lowers a score, by at most 40 percent, and full coverage lowers nothing", () => {
     for (let i = 0; i < N; i++) {
       const { provider, seeker } = pair({ gender: "FEMALE" });
       const m = matchTrips(provider, seeker);
@@ -210,7 +210,7 @@ describe("pair matching properties", () => {
       expect(m.coverage).toBeLessThanOrEqual(1);
       const unscaled = weightedScore(m.factors);
       expect(m.score).toBeLessThanOrEqual(unscaled);
-      expect(m.score).toBeGreaterThanOrEqual(Math.floor(unscaled * 0.7));
+      expect(m.score).toBeGreaterThanOrEqual(Math.floor(unscaled * 0.6));
       if (m.coverage === 1) expect(m.score).toBe(unscaled);
     }
   });

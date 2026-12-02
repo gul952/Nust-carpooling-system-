@@ -2,7 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { ActionMenu, menuItem } from "@/components/ActionMenu";
+import { Tabs } from "@/components/Tabs";
 import { TripStatusButton } from "@/components/TripStatusButton";
+import {
+  CheckIcon,
+  Chip,
+  Disclosure,
+  EmptyState,
+  PageHeader,
+  buttonClass,
+} from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import {
@@ -11,25 +21,29 @@ import {
   tripMissingSteps,
   type TripStep,
 } from "@/lib/trips/completeness";
+import { modeAllows } from "@/lib/profile/mode";
 import { describeLocations } from "@/lib/trips/locations";
 import { DIRECTION_LABEL, describeSchedule } from "@/lib/trips/schedule";
+import { tripNumbers } from "@/lib/trips/label";
 import { listTrips } from "@/lib/trips/service";
 import { formatFareRange } from "@/lib/trips/vehicle-fare";
 import { DeleteTripButton } from "./DeleteTripButton";
 
 export const metadata: Metadata = { title: "My trips" };
 
-const linkBtn =
-  "inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-4 text-sm font-semibold text-brand-foreground hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 const textLink =
-  "text-sm font-medium text-brand underline focus-visible:outline-2 focus-visible:outline-brand";
+  "text-brand text-sm font-semibold underline underline-offset-2 hover:text-night";
 
 export default function TripsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-10">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-6 sm:px-8">
       <Suspense
         fallback={
-          <div aria-busy="true" className="bg-border/60 h-64 animate-pulse rounded-md" />
+          <div
+            aria-busy="true"
+            aria-label="Loading your trips"
+            className="bg-border/60 h-64 animate-pulse rounded-md"
+          />
         }
       >
         <TripsContent />
@@ -53,151 +67,213 @@ const VEHICLE_LABEL = {
   EITHER: "Either vehicle",
 } as const;
 
+type Trip = Awaited<ReturnType<typeof listTrips>>[number];
+
+function TripCard({ t, n }: { t: Trip; n: number | undefined }) {
+  const lines = describeSchedule(t.schedule);
+  const where = describeLocations(t.direction, t.locations);
+  const missing = tripMissingSteps(t);
+  const full = t.role === "OFFER" && t.status === "ACTIVE" && t.seatsAvailable === 0;
+  const badge =
+    t.status === "DRAFT"
+      ? "Draft"
+      : t.status === "ACTIVE"
+        ? full
+          ? "Active · Full"
+          : "Active"
+        : "Paused";
+  const tone =
+    t.status === "DRAFT" ? "warning" : t.status === "ACTIVE" ? "success" : "neutral";
+
+  return (
+    <li className="border-border bg-surface border-t-brand rounded-md border border-t-4 p-4 sm:p-5">
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          {n && <p className="text-muted text-xs font-semibold uppercase">Trip {n}</p>}
+          <h2 className="text-lg font-semibold">
+            {t.tripType === "ONE_TIME" ? t.eventName : "Regular commute"}
+          </h2>
+          <p className="text-muted text-sm">
+            {t.role === "OFFER" ? "Offering a ride" : "Looking for a ride"} ·{" "}
+            {DIRECTION_LABEL[t.direction]}
+            {t.eventDate && ` · ${formatDate(t.eventDate)}`}
+          </p>
+        </div>
+        <Chip tone={tone}>{badge}</Chip>
+      </div>
+
+      {lines[0] && <p className="mt-2 text-sm">{lines[0]}</p>}
+
+      {t.status === "DRAFT" && (
+        <div className="border-border bg-warning-tint mt-3 rounded-md border p-3 text-sm">
+          <p className="font-medium">
+            {missing.length === 0 ? "Ready to activate" : "Finish setting up this trip"}
+          </p>
+          <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+            {STEPS.map((step) => {
+              const done = !missing.includes(step);
+              return (
+                <li key={step}>
+                  {done ? (
+                    <span className="text-success inline-flex items-center gap-1 font-medium">
+                      <CheckIcon /> {STEP_LABEL[step]}
+                    </span>
+                  ) : (
+                    <Link href={stepHref(t.id, step)} className={textLink}>
+                      ○ {STEP_LABEL[step]}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <p className="text-muted mt-1 text-xs">
+            A trip is only matched with other students once it is activated.
+          </p>
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-start gap-3">
+        {(t.status !== "DRAFT" || missing.length === 0) && (
+          <TripStatusButton tripId={t.id} status={t.status} />
+        )}
+        {t.status === "DRAFT" && missing.length > 0 && (
+          <Link href={stepHref(t.id, missing[0])} className={buttonClass("primary")}>
+            Continue setup
+          </Link>
+        )}
+        <ActionMenu label="Edit trip">
+          <Link href={`/trips/${t.id}/edit`} className={menuItem}>
+            Schedule
+          </Link>
+          <Link href={`/trips/${t.id}/locations`} className={menuItem}>
+            Locations
+          </Link>
+          <Link href={`/trips/${t.id}/vehicle`} className={menuItem}>
+            Vehicle and fare
+          </Link>
+          <div className="border-border my-1 border-t" />
+          <DeleteTripButton tripId={t.id} />
+        </ActionMenu>
+      </div>
+
+      <Disclosure summary="Trip details" className="border-border mt-3 border-t pt-1">
+        <ul className="flex flex-col gap-1 text-sm">
+          {lines.map((l) => (
+            <li key={l}>{l}</li>
+          ))}
+        </ul>
+        {where && (
+          <p className="mt-2 text-sm">
+            <span className="text-muted">Area: </span>
+            {where.home}
+            <span className="text-muted"> · NUST: </span>
+            {where.campus}
+          </p>
+        )}
+        {t.fareMin !== null && t.fareMax !== null && (
+          <p className="mt-2 text-sm">
+            <span className="text-muted">
+              {t.role === "OFFER"
+                ? `${t.vehicleType === "MOTORBIKE" ? "Motorbike" : "Car"} · ${t.seatsAvailable} of ${t.totalSeats} seat${t.totalSeats === 1 ? "" : "s"} free`
+                : `Prefers: ${t.vehiclePreference ? VEHICLE_LABEL[t.vehiclePreference] : "—"}`}
+              {" · "}
+            </span>
+            Fare {formatFareRange(t.fareMin, t.fareMax)}
+            <span className="text-muted"> (only you can see this)</span>
+          </p>
+        )}
+      </Disclosure>
+    </li>
+  );
+}
+
+function TripList({ trips, numbers }: { trips: Trip[]; numbers: Map<string, number> }) {
+  return (
+    <ul className="grid items-start gap-4 lg:grid-cols-2">
+      {trips.map((t) => (
+        <TripCard key={t.id} t={t} n={numbers.get(t.id)} />
+      ))}
+    </ul>
+  );
+}
+
 async function TripsContent() {
   const student = await getCurrentStudent();
   if (!student) redirect("/login");
   if (!student.mode) redirect("/dashboard");
-  const trips = await listTrips(getDb(), student.id);
+  const all = await listTrips(getDb(), student.id);
+  const numbers = tripNumbers(all);
+  // Trips on a side the profile switched off are kept, but not listed or matched.
+  const trips = all.filter((t) => modeAllows(student.mode, t.role));
+  const hidden = all.length - trips.length;
+  const offers = trips.filter((t) => t.role === "OFFER");
+  const finds = trips.filter((t) => t.role === "FIND");
 
   return (
     <>
-      <div className="flex items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold tracking-tight">My trips</h1>
-        <Link href="/trips/new" className={linkBtn}>
-          Create a trip
-        </Link>
-      </div>
+      <PageHeader
+        title="My trips"
+        lead="A trip tells us when and where you travel to or from NUST. Matches are built from your active trips."
+        action={
+          <Link href="/trips/new" className={buttonClass("primary")}>
+            Create a trip
+          </Link>
+        }
+      />
+
+      {hidden > 0 && (
+        <p className="text-muted mt-3 text-sm">
+          {hidden} trip{hidden === 1 ? "" : "s"} on the side you switched off{" "}
+          {hidden === 1 ? "is" : "are"} kept but hidden. Choose &ldquo;Either&rdquo; in
+          your{" "}
+          <Link
+            href="/profile#looking-for"
+            className="text-brand font-semibold underline"
+          >
+            profile
+          </Link>{" "}
+          to see {hidden === 1 ? "it" : "them"} again.
+        </p>
+      )}
 
       {trips.length === 0 ? (
-        <div className="border-border mt-8 rounded-md border border-dashed p-8 text-center">
-          <p className="font-medium">You haven&apos;t created a trip yet.</p>
-          <p className="text-muted mt-1 text-sm">
-            A trip tells us when and where you travel to or from NUST. Matches are built
-            from your active trips.
-          </p>
+        <div className="mt-8">
+          <EmptyState
+            title="You haven't created a trip yet."
+            action={
+              <Link href="/trips/new" className={buttonClass("primary")}>
+                Create your first trip
+              </Link>
+            }
+          >
+            It only takes three short steps: schedule, locations, then vehicle and fare.
+          </EmptyState>
+        </div>
+      ) : offers.length > 0 && finds.length > 0 ? (
+        <div className="mt-6">
+          <Tabs
+            label="My trips by side"
+            tabs={[
+              {
+                id: "OFFER",
+                label: "Rides I offer",
+                count: offers.length,
+                content: <TripList trips={offers} numbers={numbers} />,
+              },
+              {
+                id: "FIND",
+                label: "Rides I need",
+                count: finds.length,
+                content: <TripList trips={finds} numbers={numbers} />,
+              },
+            ]}
+          />
         </div>
       ) : (
-        <ul className="mt-6 flex flex-col gap-4">
-          {trips.map((t) => {
-            const lines = describeSchedule(t.schedule);
-            const where = describeLocations(t.direction, t.locations);
-            const missing = tripMissingSteps(t);
-            const full =
-              t.role === "OFFER" && t.status === "ACTIVE" && t.seatsAvailable === 0;
-            const badge =
-              t.status === "DRAFT"
-                ? "Draft"
-                : t.status === "ACTIVE"
-                  ? full
-                    ? "Active · Full"
-                    : "Active"
-                  : "Paused";
-
-            return (
-              <li key={t.id} className="border-border bg-surface rounded-md border p-5">
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h2 className="font-semibold">
-                      {t.tripType === "ONE_TIME" ? t.eventName : "Regular commute"}
-                    </h2>
-                    <p className="text-muted text-sm">
-                      {t.role === "OFFER" ? "Offering a ride" : "Looking for a ride"} ·{" "}
-                      {DIRECTION_LABEL[t.direction]}
-                      {t.eventDate && ` · ${formatDate(t.eventDate)}`}
-                    </p>
-                  </div>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                      t.status === "DRAFT"
-                        ? "border-accent text-foreground"
-                        : t.status === "ACTIVE"
-                          ? "border-success text-success"
-                          : "border-border text-muted"
-                    }`}
-                  >
-                    {badge}
-                  </span>
-                </div>
-
-                <ul className="mt-3 flex flex-col gap-1 text-sm">
-                  {lines.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-                {where && (
-                  <p className="mt-2 text-sm">
-                    <span className="text-muted">Area: </span>
-                    {where.home}
-                    <span className="text-muted"> · NUST: </span>
-                    {where.campus}
-                  </p>
-                )}
-                {t.fareMin !== null && t.fareMax !== null && (
-                  <p className="mt-2 text-sm">
-                    <span className="text-muted">
-                      {t.role === "OFFER"
-                        ? `${t.vehicleType === "MOTORBIKE" ? "Motorbike" : "Car"} · ${t.seatsAvailable} of ${t.totalSeats} seat${t.totalSeats === 1 ? "" : "s"} free`
-                        : `Prefers: ${t.vehiclePreference ? VEHICLE_LABEL[t.vehiclePreference] : "—"}`}
-                      {" · "}
-                    </span>
-                    Fare {formatFareRange(t.fareMin, t.fareMax)}
-                    <span className="text-muted"> (only you can see this)</span>
-                  </p>
-                )}
-
-                {t.status === "DRAFT" && (
-                  <div className="border-border mt-3 rounded-md border p-3 text-sm">
-                    <p className="font-medium">
-                      {missing.length === 0
-                        ? "Ready to activate"
-                        : "Finish setting up this trip"}
-                    </p>
-                    <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-                      {STEPS.map((step) => {
-                        const done = !missing.includes(step);
-                        return (
-                          <li key={step}>
-                            {done ? (
-                              <span className="text-success">✓ {STEP_LABEL[step]}</span>
-                            ) : (
-                              <Link href={stepHref(t.id, step)} className={textLink}>
-                                ○ {STEP_LABEL[step]}
-                              </Link>
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
-                    <p className="text-muted mt-1 text-xs">
-                      A trip is only matched with other students once it is activated.
-                    </p>
-                  </div>
-                )}
-
-                <div className="mt-4 flex flex-wrap items-center gap-3">
-                  {(t.status !== "DRAFT" || missing.length === 0) && (
-                    <TripStatusButton tripId={t.id} status={t.status} />
-                  )}
-                  {t.status === "DRAFT" && missing.length > 0 && (
-                    <Link href={stepHref(t.id, missing[0])} className={linkBtn}>
-                      Continue setup
-                    </Link>
-                  )}
-                  <Link href={`/trips/${t.id}/edit`} className={textLink}>
-                    Schedule
-                  </Link>
-                  <Link href={`/trips/${t.id}/locations`} className={textLink}>
-                    Locations
-                  </Link>
-                  <Link href={`/trips/${t.id}/vehicle`} className={textLink}>
-                    Vehicle and fare
-                  </Link>
-                  <DeleteTripButton tripId={t.id} />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="mt-6">
+          <TripList trips={trips} numbers={numbers} />
+        </div>
       )}
     </>
   );

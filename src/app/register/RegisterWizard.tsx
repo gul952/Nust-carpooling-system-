@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
+import { Alert, Button, Choice, Field, Input, Select, Steps } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
 import {
   compareEmailWithDetails,
@@ -14,6 +14,7 @@ import { scanIdCard } from "@/lib/ocr-client";
 
 type Dept = { code: string; name: string };
 type Step = "scan" | "confirm" | "account";
+const STEP_LABELS = ["Scan ID", "Your details", "Account", "Verify email"];
 
 export function RegisterWizard({ departments }: { departments: Dept[] }) {
   const router = useRouter();
@@ -147,10 +148,11 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
   if (step === "scan") {
     return (
       <div className="flex flex-col gap-4">
+        <Steps labels={STEP_LABELS} current={1} />
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="border-border bg-surface hover:border-brand focus-visible:outline-brand flex min-h-40 flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed px-4 py-6 text-center transition focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="border-field bg-background/50 hover:border-brand hover:bg-tint focus-visible:outline-brand flex min-h-40 flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed px-4 py-6 text-center transition focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <span className="font-semibold">
             {file ? file.name : "Choose a photo of your NUST ID"}
@@ -203,6 +205,7 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
   if (step === "confirm") {
     return (
       <div className="flex flex-col gap-4">
+        <Steps labels={STEP_LABELS} current={2} />
         {scanNote && <Alert tone="info">{scanNote}</Alert>}
         <Field label="Full name" htmlFor="name" error={fieldErrors.name}>
           <Input
@@ -250,6 +253,7 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+      <Steps labels={STEP_LABELS} current={3} />
       <Choice
         name="gender"
         legend="Gender"
