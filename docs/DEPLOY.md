@@ -2,6 +2,16 @@
 
 I cannot reach Vercel from the build sandbox, so these steps are done once in the browser.
 
+## Which address to use
+
+Two Vercel projects are connected to this repository: `nust-carpooling-system` and
+`nust-carpooling-system-dbzr`. Both build every push. **Use `https://nust-carpooling-system-dbzr.vercel.app`**: it is the live address named in `docs/LAUNCH.md`. Set `NEXT_PUBLIC_APP_URL` to the same address.
+
+- **Production** is always the latest commit on `main`.
+- **Preview** is every other branch (for example `resdesign`). Preview links never change what students see.
+- Long links with random text, such as `nust-carpooling-system-dbzr-<random>-me-bacb.vercel.app`, are frozen snapshots of one push. They keep serving old code forever; do not bookmark them.
+- Register, use "Forgot password" and log in on the **same** address. A second project can have its own environment variables and database, so an account made on one may not exist on the other.
+
 ## 1. Import the project
 
 1. Sign in at https://vercel.com with GitHub (Hobby plan, no card).
