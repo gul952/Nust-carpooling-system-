@@ -17,7 +17,7 @@ export type FoundPlace = {
   detail: string;
   lat: number;
   lng: number;
-  source: "LIST" | "MAP";
+  source: "LIST" | "MAP" | "COORDS";
 };
 
 export type ListedPlace = {

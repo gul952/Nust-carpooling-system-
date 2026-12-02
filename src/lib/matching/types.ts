@@ -1,5 +1,6 @@
 import type { LatLng } from "@/lib/geo";
 import type { Day, Direction } from "@/lib/trips/schedule";
+import type { Weights } from "./priorities";
 
 /**
  * Plain data the matching engine works on. It has no database or network access, so every rule is
@@ -50,6 +51,8 @@ export type MatchTrip = {
   seatsAvailable: number | null;
   fareMin: number;
   fareMax: number;
+  /** The owner's score weights, from their ranking of what matters most. Missing = the site defaults. */
+  weights?: Weights;
 };
 
 export type Leg = "TO_NUST" | "FROM_NUST";

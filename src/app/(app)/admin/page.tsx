@@ -23,9 +23,9 @@ function Tile({ label, value, href }: { label: string; value: number; href: stri
   return (
     <Link
       href={href}
-      className="border-border bg-surface hover:border-brand rounded-md border p-4"
+      className="border-border bg-surface hover:bg-tint border-t-brand rounded-md border border-t-4 p-4"
     >
-      <p className="text-2xl font-bold">{value}</p>
+      <p className="text-brand font-serif text-3xl font-bold">{value}</p>
       <p className="text-muted text-sm">{label}</p>
     </Link>
   );

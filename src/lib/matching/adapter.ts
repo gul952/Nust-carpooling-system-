@@ -1,5 +1,7 @@
+import { modeAllows } from "@/lib/profile/mode";
 import { locationRoles } from "@/lib/trips/locations";
 import type { Direction } from "@/lib/trips/schedule";
+import { isValidRanking, weightsFromRanking } from "./priorities";
 import type { CampusSide, HomeSpot, MatchTrip, Slot } from "./types";
 
 /**
@@ -24,6 +26,10 @@ export type MatchRow = {
     gender: "MALE" | "FEMALE";
     accountStatus: "ACTIVE" | "INACTIVE" | "REMOVED";
     emailVerifiedAt: Date | null;
+    /** What the student chose in their profile. A trip on a side it closes is never matched. */
+    mode?: "OFFER" | "FIND" | "EITHER" | null;
+    /** What matters most to them, best first. Empty or missing = the site's default weights. */
+    matchPriorities?: string[];
     departmentCode: string;
     batch: number;
     degreeLevel: "BACHELORS" | "MASTERS";
@@ -59,10 +65,12 @@ export function eventHasPassed(eventDate: Date | null, now: Date = new Date()): 
 
 /**
  * Database row to engine input. Returns null for a trip the engine cannot use: no fare, no home or
- * campus location yet (so incomplete trips are never matched), or a one-time trip whose day has
- * already passed (so finished events stop appearing).
+ * campus location yet (so incomplete trips are never matched), a one-time trip whose day has
+ * already passed (so finished events stop appearing), or a trip on a side the student's profile
+ * no longer offers (someone who switched to "Offer a ride" stops being found as a rider).
  */
 export function toMatchTrip(row: MatchRow, now: Date = new Date()): MatchTrip | null {
+  if (!modeAllows(row.student.mode, row.role)) return null;
   if (row.fareMin === null || row.fareMax === null) return null;
   if (row.tripType === "ONE_TIME" && eventHasPassed(row.eventDate, now)) return null;
   const roles = locationRoles(row.direction);
@@ -129,5 +137,8 @@ export function toMatchTrip(row: MatchRow, now: Date = new Date()): MatchTrip | 
     seatsAvailable: row.seatsAvailable,
     fareMin: row.fareMin,
     fareMax: row.fareMax,
+    ...(isValidRanking(row.student.matchPriorities)
+      ? { weights: weightsFromRanking(row.student.matchPriorities) }
+      : {}),
   };
 }

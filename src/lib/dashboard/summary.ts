@@ -3,9 +3,11 @@ import type { AnonymousCard } from "@/lib/matching/cards";
 import { eventHasPassed } from "@/lib/matching/adapter";
 import { listMyMatches, type MatchItem } from "@/lib/matching/reveal";
 import { findMatchFeed, type MatchFeed } from "@/lib/matching/service";
+import { modeAllows } from "@/lib/profile/mode";
 import { describeSchedule } from "@/lib/trips/schedule";
 
 type SlotLike = Parameters<typeof describeSchedule>[0][number];
+import { expireStaleRequests } from "@/lib/matching/expiry";
 import { listTrips } from "@/lib/trips/service";
 
 export type DashSide = "PROVIDER" | "SEEKER";
@@ -43,6 +45,8 @@ export type SideSummary = {
 export type DashboardSummary = {
   sides: SideSummary[];
   totals: { needsReply: number; confirmed: number };
+  /** Trips on a side the student's profile has switched off. They are kept, but not shown or matched. */
+  hiddenTrips: number;
 };
 
 type TripLike = {
@@ -59,18 +63,15 @@ type TripLike = {
 const OPEN = ["REQUEST_SENT", "PENDING", "SYSTEM_SUGGESTED"];
 const SUGGESTED_SHOWN = 3;
 
-/** Which sides a student sees: the ones their choice allows, plus any side that already has trips. */
-export function visibleSides(
-  mode: "OFFER" | "FIND" | "EITHER" | null,
-  trips: { role: "OFFER" | "FIND" }[],
-): DashSide[] {
+/**
+ * Which sides a student sees: exactly the ones their choice allows. Switching to "Offer a ride"
+ * removes the rider side, even if it still has old trips (those are kept, just not shown).
+ */
+export function visibleSides(mode: "OFFER" | "FIND" | "EITHER" | null): DashSide[] {
+  if (!mode) return [];
   const sides: DashSide[] = [];
-  const wantProvider =
-    mode === "OFFER" || mode === "EITHER" || trips.some((t) => t.role === "OFFER");
-  const wantSeeker =
-    mode === "FIND" || mode === "EITHER" || trips.some((t) => t.role === "FIND");
-  if (wantProvider) sides.push("PROVIDER");
-  if (wantSeeker) sides.push("SEEKER");
+  if (modeAllows(mode, "OFFER")) sides.push("PROVIDER");
+  if (modeAllows(mode, "FIND")) sides.push("SEEKER");
   return sides;
 }
 
@@ -85,7 +86,7 @@ export function summarize(
   items: MatchItem[],
   now: Date = new Date(),
 ): DashboardSummary {
-  const sides = visibleSides(mode, trips).map((side): SideSummary => {
+  const sides = visibleSides(mode).map((side): SideSummary => {
     const mine = trips.filter((t) => sideOfRole(t.role) === side);
     const endedIds = new Set(
       mine
@@ -128,10 +129,8 @@ export function summarize(
       draftTrips: mine.filter((t) => t.status === "DRAFT").length,
       suggested: ranked.slice(0, SUGGESTED_SHOWN),
       suggestedTotal: ranked.length,
-      needsReply: sideItems.filter((i) => OPEN.includes(i.status) && i.actions.accept)
-        .length,
-      waiting: sideItems.filter((i) => OPEN.includes(i.status) && !i.actions.accept)
-        .length,
+      needsReply: sideItems.filter((i) => i.awaitingYou).length,
+      waiting: sideItems.filter((i) => OPEN.includes(i.status) && !i.awaitingYou).length,
       matched: sideItems.filter((i) => i.status === "MUTUALLY_ACCEPTED"),
       confirmed: sideItems.filter((i) => i.status === "CONFIRMED"),
     };
@@ -142,6 +141,7 @@ export function summarize(
       needsReply: sides.reduce((n, s) => n + s.needsReply, 0),
       confirmed: sides.reduce((n, s) => n + s.confirmed.length, 0),
     },
+    hiddenTrips: mode ? trips.filter((t) => !modeAllows(mode, t.role)).length : 0,
   };
 }
 
@@ -154,10 +154,14 @@ export async function getDashboardSummary(
     accountStatus: string;
   },
 ): Promise<DashboardSummary> {
+  await expireStaleRequests(db, student.id);
   const trips = await listTrips(db, student.id);
-  // An inactive student is hidden from matching, so they see no suggestions either.
+  // An inactive student is hidden from matching, so they see no suggestions either. Trips on a
+  // side the profile switched off are not matched, so they are not looked up at all.
   const active =
-    student.accountStatus === "ACTIVE" ? trips.filter((t) => t.status === "ACTIVE") : [];
+    student.accountStatus === "ACTIVE"
+      ? trips.filter((t) => t.status === "ACTIVE" && modeAllows(student.mode, t.role))
+      : [];
   const [feeds, items] = await Promise.all([
     Promise.all(active.map((t) => findMatchFeed(db, student.id, t.id))),
     listMyMatches(db, student.id),

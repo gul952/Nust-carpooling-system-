@@ -2,7 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Input } from "@/components/ui";
-import { QUICK_GROUP_TITLE, QUICK_PLACES, type QuickGroup } from "@/lib/quick-places";
+import { QUICK_PLACES } from "@/lib/quick-places";
+import { parseCoordinates } from "@/lib/place-match";
 import {
   MIN_QUERY_LENGTH,
   cleanQuery,
@@ -16,16 +17,17 @@ import {
 const COOLDOWN_MS = 1200; // OpenStreetMap's public search allows about one search a second
 
 /**
- * "Search for a place" above the map. Our own sectors and NUST places show up instantly as you
- * type; pressing Search also asks OpenStreetMap, which knows streets, markets and neighbourhoods all
- * over Islamabad and Rawalpindi. Choosing a result drops the pin there; the student can then drag
- * it to the exact spot.
+ * One box for placing the pin: a place name OR coordinates. Our own sectors and NUST places show up
+ * instantly as you type; pressing Search also asks OpenStreetMap, which knows streets, markets and
+ * neighbourhoods all over Islamabad and Rawalpindi. Typing coordinates ("33.6425, 72.9930") offers
+ * to drop the pin exactly there. Choosing a result drops the pin; the student can then drag it to
+ * the exact spot.
  */
 export function PlaceSearch({
   places,
   onChoose,
-  label = "Search for a place",
-  hint = "For example: Saddar, Bahria Town Phase 4, Commercial Market, a school, a mosque.",
+  label = "Search for a place, or enter coordinates",
+  hint = "A place name (Saddar, Bahria Town Phase 4, a school, a mosque) or latitude and longitude, like 33.6425, 72.9930.",
 }: {
   places: readonly ListedPlace[];
   onChoose: (p: FoundPlace) => void;
@@ -43,7 +45,8 @@ export function PlaceSearch({
   // Sectors, NUST places and the popular places are searched together, instantly.
   const everything = useMemo(() => [...places, ...quickAsListed(QUICK_PLACES)], [places]);
   const local = useMemo(() => searchListed(everything, query), [everything, query]);
-  const tooShort = cleanQuery(query) === null;
+  const coords = useMemo(() => parseCoordinates(query), [query]);
+  const tooShort = cleanQuery(query) === null || coords !== null;
 
   useEffect(
     () => () => {
@@ -52,6 +55,19 @@ export function PlaceSearch({
     },
     [],
   );
+
+  function placeAtCoordinates() {
+    if (!coords?.point) return;
+    const { lat, lng } = coords.point;
+    choose({
+      id: `coords:${lat},${lng}`,
+      name: `${lat.toFixed(5)}, ${lng.toFixed(5)}`,
+      detail: "Coordinates",
+      lat,
+      lng,
+      source: "COORDS",
+    });
+  }
 
   async function search() {
     if (tooShort || busy || coolingDown) return;
@@ -108,53 +124,20 @@ export function PlaceSearch({
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault();
-              void search();
+              if (coords?.point) placeAtCoordinates();
+              else void search();
             }
           }}
         />
         <Button
           type="button"
           variant="secondary"
-          onClick={() => void search()}
-          disabled={tooShort || busy || coolingDown}
+          onClick={() => (coords?.point ? placeAtCoordinates() : void search())}
+          disabled={coords?.point ? false : tooShort || busy || coolingDown}
         >
-          {busy ? "Searching…" : "Search"}
+          {busy ? "Searching…" : coords?.point ? "Place pin" : "Search"}
         </Button>
       </div>
-
-      <details className="border-border rounded-md border px-3 py-2 text-sm">
-        <summary className="cursor-pointer font-medium">
-          Popular places (Rawalpindi, stations, hostels near NUST)
-        </summary>
-        <div className="mt-3 flex flex-col gap-4">
-          {(Object.keys(QUICK_GROUP_TITLE) as QuickGroup[]).map((g) => (
-            <fieldset key={g}>
-              <legend className="mb-1.5 font-medium">{QUICK_GROUP_TITLE[g]}</legend>
-              <div className="flex flex-wrap gap-2">
-                {QUICK_PLACES.filter((q) => q.group === g).map((q) => (
-                  <button
-                    key={q.id}
-                    type="button"
-                    className="border-border bg-surface hover:bg-background rounded-full border px-3 py-1.5"
-                    onClick={() =>
-                      choose({
-                        id: q.id,
-                        name: q.name,
-                        detail: QUICK_GROUP_TITLE[g],
-                        lat: q.lat,
-                        lng: q.lng,
-                        source: "LIST",
-                      })
-                    }
-                  >
-                    {q.name}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          ))}
-        </div>
-      </details>
 
       <div aria-live="polite" className="flex flex-col gap-2">
         {local.length > 0 && (
@@ -189,13 +172,24 @@ export function PlaceSearch({
             Nothing found. Try a shorter name, or tap the map to place the pin yourself.
           </p>
         )}
+        {coords?.outside && (
+          <p className="text-danger text-sm">
+            Those coordinates are outside the Islamabad / Rawalpindi area.
+          </p>
+        )}
+        {coords?.point && (
+          <p className="text-muted text-xs">
+            Press Place pin to put the pin at {coords.point.lat.toFixed(5)},{" "}
+            {coords.point.lng.toFixed(5)}.
+          </p>
+        )}
         {!tooShort && online === null && !busy && (
           <p className="text-muted text-xs">
             Press Search to look further, across Islamabad and Rawalpindi. Your search
             words are sent to OpenStreetMap.
           </p>
         )}
-        {query.length > 0 && tooShort && (
+        {query.length > 0 && tooShort && !coords && (
           <p className="text-muted text-xs">Type at least {MIN_QUERY_LENGTH} letters.</p>
         )}
       </div>

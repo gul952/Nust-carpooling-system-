@@ -1,5 +1,6 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import { AuthHttpError } from "@/lib/auth/http";
+import { REVEAL_STATUSES } from "@/lib/matching/status";
 import {
   LocationRuleError,
   buildLocationRows,
@@ -149,9 +150,33 @@ export async function updateTrip(
   });
 }
 
+/**
+ * Deletes one of the student's own trips, with any request still open on it. A trip that has a
+ * carpool both students agreed to cannot be deleted: that would silently cancel the other student's
+ * ride and lose the seat. The carpool has to be withdrawn first (from Requests), which tells them.
+ */
 export async function deleteTrip(db: PrismaClient, studentId: string, tripId: string) {
-  const result = await db.trip.deleteMany({ where: { id: tripId, studentId } });
-  if (result.count === 0) throw new TripError(404, "TRIP_NOT_FOUND", "Trip not found.");
+  const agreed = { status: { in: [...REVEAL_STATUSES] } };
+  const result = await db.trip.deleteMany({
+    where: {
+      id: tripId,
+      studentId,
+      NOT: {
+        OR: [{ providerMatches: { some: agreed } }, { seekerMatches: { some: agreed } }],
+      },
+    },
+  });
+  if (result.count === 1) return;
+  const exists = await db.trip.findFirst({
+    where: { id: tripId, studentId },
+    select: { id: true },
+  });
+  if (!exists) throw new TripError(404, "TRIP_NOT_FOUND", "Trip not found.");
+  throw new TripError(
+    409,
+    "HAS_CARPOOL",
+    "This trip has a confirmed carpool. Withdraw the carpool from Requests first, then you can delete the trip.",
+  );
 }
 
 // ───────────── Locations ─────────────

@@ -1,24 +1,22 @@
 import type { PrismaClient } from "@/generated/prisma/client";
 import type { Notifier } from "@/lib/notify";
-import { describeSchedule } from "@/lib/trips/schedule";
 import { TripError } from "@/lib/trips/service";
 import { toMatchTrip, type MatchRow } from "./adapter";
-import { describeAreas } from "./cards";
-import { matchTrips } from "./pair";
+import { MAX_OPEN_REQUESTS_PER_TRIP, expireStaleRequests } from "./expiry";
+import { matchTrips, type NoMatchReason, type PairMatch } from "./pair";
 import { bookedSlots, overlaps } from "./slots";
+import { attachPriorities } from "@/lib/profile/prefs-db";
 import { matchInclude } from "./service";
 import {
   StatusError,
   accept,
   cancel,
-  canReveal,
   confirm,
   decline,
   hasAccepted,
   newRequest,
   sideOf,
   takesSeat,
-  type MatchState,
 } from "./status";
 
 type Db = PrismaClient;
@@ -43,26 +41,68 @@ async function takeSeat(tx: Tx, providerTripId: string) {
     );
 }
 
-type Client = Pick<PrismaClient, "match" | "trip">;
+type Client = Pick<
+  PrismaClient,
+  "match" | "trip" | "$queryRawUnsafe" | "$executeRawUnsafe"
+>;
 
 const dateOf = (d: Date | null) => (d ? d.toISOString().slice(0, 10) : null);
 
-/** The slots one stored match covers, or null when it can no longer be computed (finished event, paused trip...). */
+type Live =
+  | { ok: true; result: PairMatch; eventDate: string | null }
+  | { ok: false; reason: NoMatchReason | "UNAVAILABLE" };
+
+/**
+ * The pair as it stands right now, from fresh rows. A trip may have been paused, edited or finished
+ * since the request was made, or a student may have switched off a side in their profile, so a stored
+ * match is never trusted on its own: the engine is asked again.
+ */
+async function livePair(
+  client: Client,
+  m: { providerTripId: string; seekerTripId: string },
+  now: Date,
+  opts: { asBooked?: boolean } = {},
+): Promise<Live> {
+  // One after the other, on purpose. This also runs inside transactions, where both reads share a
+  // single connection, and a connection answers one query at a time (sending two at once is
+  // deprecated in `pg` and will stop working in pg 9).
+  const p = await client.trip.findUnique({
+    where: { id: m.providerTripId },
+    include: matchInclude,
+  });
+  const s = await client.trip.findUnique({
+    where: { id: m.seekerTripId },
+    include: matchInclude,
+  });
+  if (!p || !s) return { ok: false, reason: "UNAVAILABLE" };
+  await attachPriorities(client, [p, s]);
+  // A carpool that is already confirmed still holds its days even if a trip was paused afterwards,
+  // so for booking purposes only the schedule and places matter, not whether the trips are live.
+  const row = (r: typeof p): MatchRow =>
+    opts.asBooked
+      ? ({ ...r, student: { ...r.student, mode: "EITHER" } } as unknown as MatchRow)
+      : (r as unknown as MatchRow);
+  let a = toMatchTrip(row(p), now);
+  let b = toMatchTrip(row(s), now);
+  if (!a || !b) return { ok: false, reason: "UNAVAILABLE" };
+  if (opts.asBooked) {
+    a = { ...a, status: "ACTIVE", accountActive: true, seatsAvailable: 1 };
+    b = { ...b, status: "ACTIVE", accountActive: true };
+  }
+  const r = matchTrips(a, b);
+  return r.match
+    ? { ok: true, result: r, eventDate: dateOf(p.eventDate) }
+    : { ok: false, reason: r.reason };
+}
+
+/** The slots one stored carpool covers, or null when it can no longer be worked out. */
 async function slotsOfMatch(
   client: Client,
   m: { providerTripId: string; seekerTripId: string },
   now: Date,
 ): Promise<string[] | null> {
-  const [p, s] = await Promise.all([
-    client.trip.findUnique({ where: { id: m.providerTripId }, include: matchInclude }),
-    client.trip.findUnique({ where: { id: m.seekerTripId }, include: matchInclude }),
-  ]);
-  if (!p || !s) return null;
-  const a = toMatchTrip(p as MatchRow, now);
-  const b = toMatchTrip(s as MatchRow, now);
-  if (!a || !b) return null;
-  const r = matchTrips(a, b);
-  return r.match ? bookedSlots(r, dateOf(p.eventDate)) : null;
+  const live = await livePair(client, m, now, { asBooked: true });
+  return live.ok ? bookedSlots(live.result, live.eventDate) : null;
 }
 
 /**
@@ -158,6 +198,8 @@ export async function requestMatch(
   now: Date = new Date(),
 ): Promise<RequestOutcome> {
   return guarded(async () => {
+    // An old unanswered request between these two must not block asking again.
+    await expireStaleRequests(db, actor.id, now);
     const [mine, other] = await Promise.all([
       db.trip.findFirst({
         where: { id: myTripId, studentId: actor.id },
@@ -169,6 +211,7 @@ export async function requestMatch(
       }),
     ]);
     if (!mine || !other) throw NOT_AVAILABLE();
+    await attachPriorities(db, [mine, other]);
     const a = toMatchTrip(mine as MatchRow, now);
     const b = toMatchTrip(other as MatchRow, now);
     if (!a || !b) throw NOT_AVAILABLE();
@@ -197,6 +240,19 @@ export async function requestMatch(
           });
         if (!existing) {
           await free();
+          const open = await tx.match.count({
+            where: {
+              status: "REQUEST_SENT",
+              requestedById: actor.id,
+              OR: [{ providerTripId: myTripId }, { seekerTripId: myTripId }],
+            },
+          });
+          if (open >= MAX_OPEN_REQUESTS_PER_TRIP)
+            throw new TripError(
+              409,
+              "TOO_MANY_REQUESTS",
+              `You already have ${MAX_OPEN_REQUESTS_PER_TRIP} requests waiting for an answer on this trip. Wait for a reply, or withdraw one first.`,
+            );
           const created = await tx.match.create({
             data: {
               ...key,
@@ -271,6 +327,25 @@ const CONFLICT = () =>
     "This match just changed. Please refresh and try again.",
   );
 
+/** Accepting needs the pair to still be a match; saying no or leaving never does. */
+const CHANGED = () =>
+  new TripError(
+    409,
+    "MATCH_CHANGED",
+    "This match is not available right now. One of the trips was paused, changed or has ended, or a student's profile changed. You can decline it, or leave it in case it becomes available again.",
+  );
+
+/** Throws unless the pair still matches. A full ride is left for the seat check, which says so more clearly. */
+async function assertStillMatches(
+  client: Client,
+  m: { providerTripId: string; seekerTripId: string },
+  now: Date,
+): Promise<Live> {
+  const live = await livePair(client, m, now);
+  if (!live.ok && live.reason !== "FULL") throw CHANGED();
+  return live;
+}
+
 /** Accept or decline a request you received. Both accepting reveals the profiles. */
 export async function respondToMatch(
   db: Db,
@@ -281,18 +356,19 @@ export async function respondToMatch(
   now: Date = new Date(),
 ): Promise<{ matchId: string; status: string }> {
   return guarded(async () => {
+    await expireStaleRequests(db, actor.id, now);
     const m = await ownMatch(db, actor, matchId);
     const patch =
       action === "ACCEPT" ? accept(m, actor.id, now) : decline(m, actor.id, now);
     if (Object.keys(patch).length === 0) return { matchId, status: m.status };
     await db.$transaction(async (tx) => {
-      if (takesSeat(patch)) {
-        await lockSeeker(tx, m.seekerStudentId);
-        const slots = await slotsOfMatch(tx, m, now);
-        if (slots)
+      if (action === "ACCEPT") {
+        if (takesSeat(patch)) await lockSeeker(tx, m.seekerStudentId);
+        const live = await assertStillMatches(tx, m, now);
+        if (takesSeat(patch) && live.ok)
           await assertSeekerFree(tx, {
             seekerStudentId: m.seekerStudentId,
-            slots,
+            slots: bookedSlots(live.result, live.eventDate),
             excludeMatchId: m.id,
             actorIsSeeker: m.seekerStudentId === actor.id,
             now,
@@ -310,6 +386,14 @@ export async function respondToMatch(
       await tell(notify, {
         type: "CONFIRMED",
         to: await recipients(db, [m.providerStudentId, m.seekerStudentId]),
+      });
+    else if (action === "ACCEPT")
+      // A pairing an administrator suggested has two open sides: tell the other student that one side said yes.
+      await tell(notify, {
+        type: "REQUESTED",
+        to: await recipients(db, [
+          m.providerStudentId === actor.id ? m.seekerStudentId : m.providerStudentId,
+        ]),
       });
     return { matchId, status };
   });
@@ -332,11 +416,11 @@ export async function confirmMatch(
     if (Object.keys(patch).length === 0) return { matchId, status: m.status };
     await db.$transaction(async (tx) => {
       await lockSeeker(tx, m.seekerStudentId);
-      const slots = await slotsOfMatch(tx, m, now);
-      if (slots)
+      const live = await assertStillMatches(tx, m, now);
+      if (live.ok)
         await assertSeekerFree(tx, {
           seekerStudentId: m.seekerStudentId,
-          slots,
+          slots: bookedSlots(live.result, live.eventDate),
           excludeMatchId: m.id,
           actorIsSeeker: m.seekerStudentId === actor.id,
           now,

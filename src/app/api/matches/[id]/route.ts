@@ -4,7 +4,7 @@ import { requireCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { cancelMatch, confirmMatch, respondToMatch } from "@/lib/matching/requests";
 import { enforce } from "@/lib/auth/rate-guard";
-import { createNotifier } from "@/lib/notify";
+import { createDeferredNotifier } from "@/lib/notify-after";
 import { RULES } from "@/lib/rate-limit";
 
 const schema = z.object({ action: z.enum(["ACCEPT", "DECLINE", "CONFIRM", "CANCEL"]) });
@@ -16,7 +16,7 @@ export const POST = apiRoute(async (request, ctx: RouteContext<"/api/matches/[id
   const { action } = await parseBody(request, schema);
   await enforce(getDb(), RULES.matchAction, student.id);
   const db = getDb();
-  const notify = createNotifier();
+  const notify = createDeferredNotifier();
   const result =
     action === "CONFIRM"
       ? await confirmMatch(db, student, id, notify)

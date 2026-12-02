@@ -1,4 +1,5 @@
 import { SCORE_WEIGHTS } from "@/config/app";
+import type { Weights } from "./priorities";
 import { formatMinutes } from "@/lib/trips/schedule";
 import type { DestinationFactor, LocationFactor, TimeFactor } from "./factors";
 import { TUNING } from "./tuning";
@@ -15,17 +16,18 @@ export type Factors = {
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
 /**
- * The compatibility percentage: each factor (0 to 1) times its weight (35/30/20/10/5, see
- * src/config/app.ts). Gender is not here: it is a hard filter, never a score.
+ * The compatibility percentage: each factor (0 to 1) times its weight. The default weights are
+ * 35/30/20/10/5 (src/config/app.ts); a pair uses the blend of what each student said matters most
+ * (priorities.ts). Gender is not here: it is a hard filter, never a score.
  */
-export function weightedScore(f: Factors): number {
-  const total = Object.values(SCORE_WEIGHTS).reduce((a, b) => a + b, 0);
+export function weightedScore(f: Factors, weights: Weights = SCORE_WEIGHTS): number {
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
   const raw =
-    clamp01(f.location) * SCORE_WEIGHTS.location +
-    clamp01(f.time) * SCORE_WEIGHTS.time +
-    clamp01(f.destination) * SCORE_WEIGHTS.destination +
-    clamp01(f.vehicle) * SCORE_WEIGHTS.vehicle +
-    clamp01(f.fare) * SCORE_WEIGHTS.fare;
+    clamp01(f.location) * weights.location +
+    clamp01(f.time) * weights.time +
+    clamp01(f.destination) * weights.destination +
+    clamp01(f.vehicle) * weights.vehicle +
+    clamp01(f.fare) * weights.fare;
   return Math.round((raw / total) * 100);
 }
 
@@ -68,7 +70,10 @@ export function explainTime(providerMinutes: number, time: TimeFactor): ExplainL
  * plan allows ("pickup areas approximately 1.1 km apart").
  */
 export function explainPlace(
-  d: Pick<LegDetails, "leg" | "location" | "destination" | "vehicle">,
+  d: Pick<LegDetails, "leg" | "location" | "destination" | "vehicle"> & {
+    /** The fare ranges miss each other by a little (within the tolerance). */
+    fareClose?: boolean;
+  },
 ): ExplainLine[] {
   const lines: ExplainLine[] = [];
   const where = d.leg === "TO_NUST" ? "Pickup" : "Drop-off";
@@ -98,7 +103,12 @@ export function explainPlace(
       ? { ok: true, text: "Vehicle preference compatible" }
       : { ok: false, text: "Vehicle differs from the preferred one" },
   );
-  lines.push({ ok: true, text: "Fare ranges overlap" }); // the numbers are private and never shown
+  // the numbers are private and never shown
+  lines.push(
+    d.fareClose
+      ? { ok: false, text: "Fare ranges are close but do not overlap" }
+      : { ok: true, text: "Fare ranges overlap" },
+  );
   return lines;
 }
 

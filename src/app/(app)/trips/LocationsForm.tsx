@@ -2,9 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { Alert, Button, Choice, Field, Input, Select } from "@/components/ui";
+import { Alert, Button, Choice, Field, Select } from "@/components/ui";
 import { DistanceControl } from "@/components/DistanceControl";
 import { LocationMap } from "@/components/LocationMap";
+import { PlacePicker } from "@/components/PlacePicker";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { NUST_CENTER } from "@/config/app";
 import { inServiceArea, type LatLng } from "@/lib/geo";
@@ -19,7 +20,6 @@ import {
 import {
   effectiveRadius,
   stateToLocationsPayload,
-  type AnchorKind,
   type LocationsFormState,
 } from "@/lib/trips/locations-form";
 import type { Direction } from "@/lib/trips/schedule";
@@ -40,8 +40,6 @@ type Props = {
   initial: LocationsFormState;
 };
 
-const CAMPUS_CHIP_LIMIT = 24;
-
 const natural = (a: PlaceOption, b: PlaceOption) =>
   a.name.localeCompare(b.name, undefined, { numeric: true });
 
@@ -53,7 +51,6 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
   const [problems, setProblems] = useState<string[]>([]);
   const [geoNote, setGeoNote] = useState<string | null>(null);
   const [campusQ, setCampusQ] = useState("");
-  const [showAll, setShowAll] = useState<Record<string, boolean>>({});
 
   const sectors = useMemo(
     () => places.filter((p) => p.kind === "SECTOR").sort(natural),
@@ -89,16 +86,27 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
     [s.regions, byCode],
   );
 
-  const matches = q.trim()
-    ? sectors
-        .filter(
-          (p) =>
-            p.name.toLowerCase().includes(q.trim().toLowerCase()) &&
-            !s.regions.includes(p.code) &&
-            p.code !== s.sectorCode,
-        )
-        .slice(0, 8)
-    : [];
+  const extraItems = useMemo(
+    () => sectors.filter((p) => p.code !== s.sectorCode),
+    [sectors, s.sectorCode],
+  );
+  const campusGroups = useMemo(
+    () =>
+      (
+        [
+          ["NUST_GATE", "Gates"],
+          ["NUST_DEPARTMENT", "Schools and departments"],
+          ["NUST_LANDMARK", "Landmarks"],
+        ] as const
+      )
+        .map(([kind, title]) => ({
+          title,
+          items: places.filter((p) => p.kind === kind).sort(natural),
+        }))
+        .filter((g) => g.items.length > 0),
+    [places],
+  );
+  const campusItems = useMemo(() => campusGroups.flatMap((g) => g.items), [campusGroups]);
 
   function useMyLocation() {
     setGeoNote(null);
@@ -109,39 +117,29 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
         if (!inServiceArea(p))
           return setGeoNote("That location is outside the Islamabad / Rawalpindi area.");
-        patch({ pin: p });
+        patch({ pin: p, label: "" });
       },
       () => setGeoNote("We couldn't get your location. Tap the map to place the pin."),
       { enableHighAccuracy: true, timeout: 10000 },
     );
   }
 
-  const campus = (kind: string) => places.filter((p) => p.kind === kind).sort(natural);
-  /** Chips for one kind: filtered by the search box, chosen ones first, long lists cut short with a "show all". */
-  const visibleCampus = (kind: string) => {
-    const all = campus(kind);
-    const q = campusQ.trim().toLowerCase();
-    const filtered = q ? all.filter((p) => p.name.toLowerCase().includes(q)) : all;
-    if (q || showAll[kind] || filtered.length <= CAMPUS_CHIP_LIMIT)
-      return { list: filtered, hidden: 0 };
-    const chosen = filtered.filter((p) => s.campusPlaces.includes(p.code));
-    const rest = filtered.filter((p) => !s.campusPlaces.includes(p.code));
-    const list = [...chosen, ...rest].slice(
-      0,
-      Math.max(CAMPUS_CHIP_LIMIT, chosen.length),
-    );
-    return { list, hidden: filtered.length - list.length };
-  };
-  const toggleCampus = (code: string) =>
-    patch({
-      campusPlaces: s.campusPlaces.includes(code)
-        ? s.campusPlaces.filter((c) => c !== code)
-        : [...s.campusPlaces, code],
-    });
-
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setProblems([]);
+    const loose: string[] = [];
+    if (q.trim())
+      loose.push(
+        `“${q.trim()}” has not been added. Choose one of the suggested sectors.`,
+      );
+    if (!s.anywhere && campusQ.trim())
+      loose.push(
+        `“${campusQ.trim()}” has not been added. Choose one of the suggested places.`,
+      );
+    if (loose.length) {
+      setProblems(loose);
+      return;
+    }
     const payload = stateToLocationsPayload(s);
     const check = locationsInputSchema.safeParse(payload);
     if (!check.success) {
@@ -163,24 +161,26 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
       : copy.withRadiusLabel(radiusLabel(numericRadius ?? 2000));
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-10" noValidate>
-      <section aria-labelledby="home" className="flex flex-col gap-6">
+    <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
+      <section
+        aria-labelledby="home"
+        className="border-border border-t-brand bg-surface flex flex-col gap-6 rounded-md border border-t-4 p-5"
+      >
         <div>
-          <h2 id="home" className="text-lg font-semibold">
+          <h2 id="home" className="text-xl font-semibold">
             {copy.title}
           </h2>
           <p className="text-muted text-sm">{copy.help}</p>
         </div>
 
         <div className="flex flex-col gap-4">
-          <Choice<AnchorKind>
+          <Choice<"SECTOR" | "CUSTOM">
             name="anchorKind"
             legend="Your main spot"
-            columns={3}
-            value={s.anchorKind}
+            columns={2}
+            value={s.anchorKind === "SECTOR" ? "SECTOR" : "CUSTOM"}
             options={[
               { value: "SECTOR", label: "Choose a sector" },
-              { value: "MAP_POINT", label: "Pin on the map" },
               { value: "CUSTOM", label: "Custom place" },
             ]}
             onChange={(anchorKind) => patch({ anchorKind })}
@@ -207,38 +207,30 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
             </Field>
           ) : (
             <div className="flex flex-col gap-3">
-              {s.anchorKind === "CUSTOM" && (
-                <Field
-                  label="Name of the place"
-                  htmlFor="custom-label"
-                  hint="For example: Near Sitara Market, Bahria Town Phase 4"
-                >
-                  <Input
-                    id="custom-label"
-                    value={s.label}
-                    onChange={(e) => patch({ label: e.target.value })}
-                  />
-                </Field>
-              )}
+              <p className="text-muted text-sm">
+                Search for a place, type coordinates, tap the map, or use your current
+                location. Then drag the pin to the exact spot.
+              </p>
               <PlaceSearch
                 places={places}
                 onChoose={(p) =>
                   patch({
                     pin: { lat: p.lat, lng: p.lng },
-                    ...(s.anchorKind === "CUSTOM" && !s.label.trim()
-                      ? { label: p.name }
-                      : {}),
+                    label: p.source === "COORDS" ? "" : p.name,
                   })
                 }
               />
-              <p className="text-muted text-sm">
-                Or tap the map to drop a pin. Then drag it to the exact spot.
-                {s.pin ? " Pin placed." : ""}
-              </p>
-              <div>
+              <div className="flex flex-wrap items-center gap-3">
                 <Button type="button" variant="secondary" onClick={useMyLocation}>
                   Use my current location
                 </Button>
+                <p className="text-muted text-sm" aria-live="polite">
+                  {s.pin
+                    ? s.label.trim()
+                      ? `Pin placed at ${s.label.trim()}.`
+                      : "Pin placed."
+                    : "No pin yet."}
+                </p>
               </div>
               {geoNote && <Alert tone="info">{geoNote}</Alert>}
             </div>
@@ -256,54 +248,19 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         />
 
         <div className="flex flex-col gap-3">
-          <div>
-            <label htmlFor="extra" className="text-sm font-medium">
-              {copy.extraTitle} (optional)
-            </label>
-            <p className="text-muted text-xs">{copy.extraHelp}</p>
-          </div>
-          {s.regions.length > 0 && (
-            <ul className="flex flex-wrap gap-2" aria-label="Selected sectors">
-              {s.regions.map((c) => (
-                <li key={c}>
-                  <button
-                    type="button"
-                    onClick={() => patch({ regions: s.regions.filter((x) => x !== c) })}
-                    aria-label={`Remove ${byCode.get(c)?.name ?? c}`}
-                    className="border-brand bg-brand/5 hover:bg-brand/10 rounded-full border px-3 py-1 text-sm"
-                  >
-                    {byCode.get(c)?.name ?? c} ✕
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <Input
+          <PlacePicker
             id="extra"
+            label={`${copy.extraTitle} (optional)`}
+            help={copy.extraHelp}
             placeholder={copy.searchPlaceholder}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            autoComplete="off"
+            items={extraItems}
+            selected={s.regions}
+            onChange={(regions) => patch({ regions })}
+            text={q}
+            onText={setQ}
+            max={8}
+            browseLabel="Browse all sectors"
           />
-          {matches.length > 0 && (
-            <ul className="flex flex-wrap gap-2">
-              {matches.map((p) => (
-                <li key={p.code}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (s.regions.length < 8)
-                        patch({ regions: [...s.regions, p.code] });
-                      setQ("");
-                    }}
-                    className="border-border bg-surface hover:bg-background rounded-full border px-3 py-1 text-sm"
-                  >
-                    + {p.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
 
           {s.regions.length > 0 && (
             <Choice<RegionMode>
@@ -338,9 +295,12 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         )}
       </section>
 
-      <section aria-labelledby="campus" className="flex flex-col gap-4">
+      <section
+        aria-labelledby="campus"
+        className="border-border border-t-brand bg-surface flex flex-col gap-4 rounded-md border border-t-4 p-5"
+      >
         <div>
-          <h2 id="campus" className="text-lg font-semibold">
+          <h2 id="campus" className="text-xl font-semibold">
             {campusText.title}
           </h2>
           <p className="text-muted text-sm">{campusText.help}</p>
@@ -356,71 +316,19 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
           onChange={(v) => patch({ anywhere: v === "yes" })}
         />
         {!s.anywhere && (
-          <div className="flex flex-col gap-4">
-            <Field
-              label="Find a place at NUST"
-              htmlFor="campus-filter"
-              hint="Type part of a name, for example a hostel, a cafe or a school."
-            >
-              <Input
-                id="campus-filter"
-                value={campusQ}
-                autoComplete="off"
-                onChange={(e) => setCampusQ(e.target.value)}
-              />
-            </Field>
-            {(
-              [
-                ["NUST_GATE", "Gates"],
-                ["NUST_DEPARTMENT", "Schools and departments"],
-                ["NUST_LANDMARK", "Landmarks"],
-              ] as const
-            ).map(([kind, title]) => {
-              const { list, hidden } = visibleCampus(kind);
-              if (list.length === 0) return null;
-              return (
-                <fieldset key={kind}>
-                  <legend className="mb-1.5 text-sm font-medium">{title}</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {list.map((p) => {
-                      const on = s.campusPlaces.includes(p.code);
-                      return (
-                        <label
-                          key={p.code}
-                          className={`has-[:focus-visible]:outline-brand cursor-pointer rounded-full border px-3 py-1.5 text-sm has-[:focus-visible]:outline-2 ${
-                            on
-                              ? "border-brand bg-brand text-brand-foreground"
-                              : "border-border bg-surface hover:bg-background"
-                          }`}
-                        >
-                          <input
-                            type="checkbox"
-                            className="sr-only"
-                            checked={on}
-                            onChange={() => toggleCampus(p.code)}
-                          />
-                          {p.name}
-                        </label>
-                      );
-                    })}
-                    {hidden > 0 && (
-                      <button
-                        type="button"
-                        onClick={() => setShowAll((c) => ({ ...c, [kind]: true }))}
-                        className="text-brand rounded-full px-3 py-1.5 text-sm underline"
-                      >
-                        Show all {list.length + hidden}
-                      </button>
-                    )}
-                  </div>
-                </fieldset>
-              );
-            })}
-            {campusQ.trim() &&
-              (["NUST_GATE", "NUST_DEPARTMENT", "NUST_LANDMARK"] as const).every(
-                (k) => visibleCampus(k).list.length === 0,
-              ) && <p className="text-muted text-sm">No place at NUST matches that.</p>}
-          </div>
+          <PlacePicker
+            id="campus-filter"
+            label="Find a place at NUST"
+            help="Type part of a name, for example a hostel, a cafe or a school. Choose up to 6."
+            items={campusItems}
+            groups={campusGroups}
+            selected={s.campusPlaces}
+            onChange={(campusPlaces) => patch({ campusPlaces })}
+            text={campusQ}
+            onText={setCampusQ}
+            max={6}
+            browseLabel="Browse all places at NUST"
+          />
         )}
       </section>
 

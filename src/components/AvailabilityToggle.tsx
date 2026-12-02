@@ -6,7 +6,14 @@ import { Alert } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
 
 /** Account-level carpool availability. Inactive hides you from new matches; nothing is deleted. */
-export function AvailabilityToggle({ initialActive }: { initialActive: boolean }) {
+export function AvailabilityToggle({
+  initialActive,
+  compact = false,
+}: {
+  initialActive: boolean;
+  /** One short line with the switch first, for the status strip on the dashboard. */
+  compact?: boolean;
+}) {
   const router = useRouter();
   const [active, setActive] = useState(initialActive);
   const [busy, setBusy] = useState(false);
@@ -30,12 +37,14 @@ export function AvailabilityToggle({ initialActive }: { initialActive: boolean }
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-4">
+      <div
+        className={`flex items-center gap-4 ${compact ? "flex-row-reverse justify-end" : "justify-between"}`}
+      >
         <div>
-          <p className="font-medium" id="availability-label">
+          <p className="font-semibold" id="availability-label">
             Carpool availability: {active ? "Active" : "Inactive"}
           </p>
-          <p className="text-muted text-sm">
+          <p className={`text-muted ${compact ? "text-xs" : "text-sm"}`}>
             {active
               ? "You can appear in new match suggestions."
               : "You are hidden from new matches. Your account and trips are kept."}
@@ -49,7 +58,7 @@ export function AvailabilityToggle({ initialActive }: { initialActive: boolean }
           disabled={busy}
           onClick={toggle}
           className={`focus-visible:outline-brand relative h-7 w-12 shrink-0 rounded-full transition focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 ${
-            active ? "bg-success" : "bg-muted/50"
+            active ? "bg-success" : "bg-field"
           }`}
         >
           <span

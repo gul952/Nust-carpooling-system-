@@ -164,7 +164,7 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
         <section aria-labelledby="week" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 id="week" className="text-lg font-semibold">
+              <h2 id="week" className="text-xl font-semibold">
                 Your week
               </h2>
               <p className="text-muted text-sm">
@@ -183,7 +183,7 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
             return (
               <div
                 key={d}
-                className={`rounded-md border p-4 ${day.on ? "border-brand/50 bg-surface" : "border-border bg-surface"}`}
+                className={`rounded-md border p-4 transition-colors ${day.on ? "border-brand bg-tint/40" : "border-border bg-surface"}`}
               >
                 <label className="flex min-h-9 cursor-pointer items-center gap-3 font-medium">
                   <input
@@ -224,7 +224,7 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
         </section>
       ) : (
         <section aria-labelledby="event" className="flex flex-col gap-4">
-          <h2 id="event" className="text-lg font-semibold">
+          <h2 id="event" className="text-xl font-semibold">
             The event
           </h2>
           <Field
@@ -279,7 +279,7 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
           ))}
         </Alert>
       )}
-      <div className="flex gap-2">
+      <div className="border-border flex gap-2 border-t pt-5">
         <Button type="button" variant="secondary" onClick={() => router.push("/trips")}>
           Cancel
         </Button>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Chip, buttonClass } from "@/components/ui";
 import { postJson } from "@/lib/api-client";
 
 /** "Request match" on an anonymous card. Once a request exists the card points to the Requests page instead. */
@@ -22,9 +23,9 @@ export function RequestButton({
 
   if (status || sent)
     return (
-      <p className="text-sm">
-        <span className="font-medium">Request in progress.</span>{" "}
-        <Link href="/requests" className="text-brand underline">
+      <p className="flex flex-wrap items-center gap-3 text-sm">
+        <Chip tone="warning">Request in progress</Chip>
+        <Link href="/requests" className="text-brand font-semibold underline">
           Open Requests
         </Link>
       </p>
@@ -50,7 +51,7 @@ export function RequestButton({
         type="button"
         onClick={send}
         disabled={busy}
-        className="bg-brand text-brand-foreground inline-flex min-h-11 items-center justify-center rounded-md px-4 text-sm font-semibold disabled:opacity-50"
+        className={buttonClass("primary")}
       >
         {busy ? "Sending…" : "Request match"}
       </button>
