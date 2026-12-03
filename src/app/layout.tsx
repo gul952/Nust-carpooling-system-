@@ -44,10 +44,21 @@ const sans = localFont({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "A NUST-exclusive carpool matching platform. Find students travelling your way.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
   title: { default: APP_NAME, template: `%s · ${APP_NAME}` },
-  description:
-    "A NUST-exclusive carpool matching platform. Find students travelling your way.",
+  description: DESCRIPTION,
+  // Link previews (chat apps, social media) show a proper title and description.
+  openGraph: {
+    title: APP_NAME,
+    description: DESCRIPTION,
+    type: "website",
+    siteName: APP_NAME,
+  },
+  twitter: { card: "summary", title: APP_NAME, description: DESCRIPTION },
 };
 
 export const viewport: Viewport = { themeColor: "#0e3b5f" };
