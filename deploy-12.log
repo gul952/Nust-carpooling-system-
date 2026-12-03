@@ -1,7 +1,7 @@
 Loaded Prisma config from prisma.config.ts.
 
 Prisma schema loaded from prisma/schema.prisma.
-Datasource "db": PostgreSQL database "neondb", schema "public" at "ep-late-wildflower-b3147rt7.c-4.ap-southeast-1.aws.neon.tech"
+Datasource "db": PostgreSQL database "neondb", schema "public" at "<neon-host>"
 
 13 migrations found in prisma/migrations
 
