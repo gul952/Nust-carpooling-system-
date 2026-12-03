@@ -27,6 +27,7 @@ if not os.path.exists(path):
 text = open(path, errors="replace").read()
 text = re.sub(r"postgres(?:ql)?://\S+", "postgres://***", text)  # scrub connection strings
 text = re.sub(r"npg_[A-Za-z0-9]+", "***", text)                  # scrub Neon passwords
+text = re.sub(r"[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.neon\.tech", "<neon-host>", text)  # hide the DB host name
 text = text[-60000:]
 
 # Ensure the branch exists (create from the default branch head if not).

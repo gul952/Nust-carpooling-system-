@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AMBIENT_ROUTES,
   MAP_H,
@@ -30,6 +30,32 @@ export function MapStage() {
   const active = stopForPath(pathname);
   const motionOn = stage.motion === "on";
 
+  // Performance: the map is decoration behind a blurred sheet, so it must never compete with the page
+  // itself. It is mounted only once the browser has finished loading and is idle (or after 2 s at
+  // the latest). The page's text, forms and buttons are then interactive before the 1 MB map is
+  // fetched, decoded and animated. See docs/PERFORMANCE.md.
+  const [armed, setArmed] = useState(false);
+  useEffect(() => {
+    if (!motionOn || armed) return;
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const arm = () => {
+      const run = () => !cancelled && setArmed(true);
+      if ("requestIdleCallback" in window)
+        idleId = window.requestIdleCallback(run, { timeout: 2000 });
+      else timer = setTimeout(run, 300);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", arm);
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timer) clearTimeout(timer);
+    };
+  }, [motionOn, armed]);
+
   const root = useRef<HTMLDivElement>(null);
   const world = useRef<HTMLDivElement>(null);
   const car = useRef<SVGGElement>(null);
@@ -39,7 +65,7 @@ export function MapStage() {
 
   // Size the world for this screen and keep a point of the map in the middle of the screen.
   useEffect(() => {
-    if (!motionOn) {
+    if (!motionOn || !armed) {
       here.current.stop = null; // when the map comes back it starts from the current page
       return;
     }
@@ -141,7 +167,7 @@ export function MapStage() {
       cleanup();
       setStage({ travel: false });
     };
-  }, [pathname, motionOn]);
+  }, [pathname, motionOn, armed]);
 
   // Escape brings the page back from the map-only view.
   useEffect(() => {
@@ -158,7 +184,7 @@ export function MapStage() {
     router.push(href);
   };
 
-  if (!motionOn) return null;
+  if (!motionOn || !armed) return null;
 
   return (
     <>
@@ -178,6 +204,8 @@ export function MapStage() {
             width={MAP_W}
             height={MAP_H}
             loading="lazy"
+            decoding="async"
+            fetchPriority="low"
           />
           <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
             <path

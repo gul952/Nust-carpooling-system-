@@ -1,53 +1,152 @@
 # NUST Carpool
 
-A NUST-exclusive, ID-verified carpool **matching** platform. Students offer rides, find rides, or do both, for regular commutes and one-time events. Matches stay anonymous until both sides accept.
+A NUST-exclusive, ID-verified carpool **matching** platform (CS344 Web Engineering group project).
+Students offer rides, find rides, or do both, for regular weekly commutes and one-time events.
+Matches stay **anonymous until both sides accept**; then names and university emails are revealed
+so the two students can agree the details.
 
-See [`docs/SPEC.md`](docs/SPEC.md) for the full rules, [`PROGRESS.md`](PROGRESS.md) for build status, and [`DECISIONS.md`](DECISIONS.md) for why things are the way they are.
+- **Live site:** <https://nust-carpooling-system-dbzr.vercel.app>
+- **Repository:** `gul952/Nust-carpooling-system-` (branches: `main` = production, `redesign`, `ci-logs`)
+- **Group:** CS344 Group `<GROUP NUMBER>`: Fatima Nisar, Gulwarina Muska Saleem, Zahra Abbas
 
-## Stack (all free, no card)
+| Read next                                    | What it is                                                   |
+| -------------------------------------------- | ------------------------------------------------------------ |
+| [`docs/SPEC.md`](docs/SPEC.md)               | The requirements (condensed SRS) every feature is traced to  |
+| [`PROGRESS.md`](PROGRESS.md)                 | What was built, part by part, and how it was verified        |
+| [`DECISIONS.md`](DECISIONS.md)               | 150+ numbered design decisions with the reason for each      |
+| [`docs/SECURITY.md`](docs/SECURITY.md)       | Protections, rate limits, headers and what is _not_ covered  |
+| [`docs/TESTING.md`](docs/TESTING.md)         | The 15 fake test students and how to try every matching rule |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Lighthouse results and the improvements made                 |
 
-Next.js · TypeScript · Tailwind · Postgres (Neon) + Prisma · Leaflet + OpenStreetMap · Tesseract.js · Vitest · Vercel Hobby · Gmail SMTP
+## Features
 
-## Getting started
+- **Registration with ID scan:** the NUST ID card is read **in the browser** (Tesseract.js); the photo is never uploaded. A 6-digit code emailed to the NUST address verifies the account.
+- **Trips:** regular (per-day grid with time and flexibility) or one-time event; pickup and drop-off by sector, map pin or custom place; vehicle, seats and a private fare range.
+- **Matching engine:** hard filters (same gender, seats, fare overlap, direction, event date) then a weighted score (location, time, destination, vehicle, fare) with a plain-language explanation.
+- **Anonymous cards, request / accept workflow:** one side requests, the other accepts, and that confirms the carpool, takes a seat and reveals both profiles.
+- **Dashboards and Admin:** per-role dashboards; admins search profiles, deactivate/remove (soft), and send pairings that both students must accept.
+- **Public pages:** Home, How it works, Log in, Register, Forgot password.
+
+## Tech stack
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL on Neon · Prisma 7 (`@prisma/adapter-pg`, `pg`) · Zod 4 · Nodemailer (Gmail SMTP) · Leaflet + OpenStreetMap · Tesseract.js · Geist font package · Vitest · Playwright · PGlite (in-memory Postgres for tests) · ESLint · Prettier · GitHub Actions · Vercel.
+
+## Setup and run (local)
+
+**Requirements:** Node.js 22.x, npm, and a free [Neon](https://neon.tech) Postgres project (or any Postgres 15+).
 
 ```bash
+# 1. Install dependencies (also runs `prisma generate` via postinstall)
 npm install
-cp .env.example .env.local   # fill in later parts as needed
-npm run dev                  # http://localhost:3000
+
+# 2. Create your environment file and fill it in (see the table below)
+cp .env.example .env.local
+
+# 3. Create the tables: applies all 13 migrations in prisma/migrations
+npx prisma migrate deploy
+
+# 4. Seed reference data: 20 departments and 179 places (75 sectors, 6 gates, 16 departments, 82 landmarks)
+npm run db:seed
+
+# 5. (Optional) add 15 fake, verified test students so you can try matching immediately
+#    Paste docs/test-accounts/seed.sql into the Neon SQL Editor and run it. See docs/TESTING.md.
+
+# 6. Start the site
+npm run dev            # http://localhost:3000
 ```
+
+> `prisma migrate deploy` and the seed read `DIRECT_URL` (falling back to `DATABASE_URL`).
+> If `prisma generate` cannot download its engine in a locked-down network, run it from a normal
+> connection once; the generated client lands in `src/generated` (git-ignored).
+
+### Environment variables
+
+Copy `.env.example` to `.env.local`. **Real values go only in `.env.local` / Vercel / GitHub Secrets, never in the repository.**
+
+| Variable                | Required           | Meaning                                                      |
+| ----------------------- | ------------------ | ------------------------------------------------------------ |
+| `DATABASE_URL`          | yes                | Neon **pooled** connection string (used by the running app)  |
+| `DIRECT_URL`            | for migrate / seed | Neon **direct** connection string                            |
+| `AUTH_SECRET`           | yes                | 32+ character random string (`openssl rand -base64 32`)      |
+| `SMTP_HOST`/`SMTP_PORT` | for email          | `smtp.gmail.com` / `465`                                     |
+| `SMTP_USER`/`SMTP_PASS` | for email          | Dedicated Gmail account and its 16-character App Password    |
+| `EMAIL_FROM`            | for email          | Sender shown on emails                                       |
+| `NEXT_PUBLIC_APP_URL`   | yes                | Public site address (email links, robots.txt, link previews) |
+| `ADMIN_EMAILS`          | optional           | Comma-separated NUST emails that become admins               |
+| `EXTRA_EMAIL_DOMAINS`   | optional           | Extra allowed email domains                                  |
+
+Without `SMTP_*` the site still runs and you can log in; registering and "forgot password" then say the email could not be sent.
+
+## Test accounts
+
+Registration needs a real NUST mailbox, so for demos and marking use the **15 pre-verified fake students** in [`docs/test-accounts/seed.sql`](docs/test-accounts/seed.sql) (addresses `<name>@carpool-test.seecs.edu.pk`, a domain that does not exist, so no email can reach anyone).
+
+| Log in as                                     | Role / what it shows                       |
+| --------------------------------------------- | ------------------------------------------ |
+| `driver1@carpool-test.seecs.edu.pk`           | Provider, G-13/1, Mon to Fri, 3 seats      |
+| `rider1@carpool-test.seecs.edu.pk`            | Seeker, G-13/2: matches Gul 94%, Aisha 90% |
+| `either1@carpool-test.seecs.edu.pk`           | "Either" student: provider and seeker tabs |
+| `event1` / `event2@carpool-test.seecs.edu.pk` | One-time event pair (Career Fair)          |
+| `new@carpool-test.seecs.edu.pk`               | Fresh account: first-time setup screen     |
+
+Shared test password: `Test-Carpool-2026!` (these are throw-away demo accounts; remove them with `docs/test-accounts/cleanup.sql`). No admin test account is shipped; put your own NUST email in `ADMIN_EMAILS`. The full "who is who" table is in [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Scripts
 
-| Command             | What it does                    |
-| ------------------- | ------------------------------- |
-| `npm run dev`       | Start the dev server            |
-| `npm test`          | Run unit tests                  |
-| `npm run e2e`       | Run the browser tests           |
-| `npm run typecheck` | TypeScript check                |
-| `npm run lint`      | ESLint                          |
-| `npm run format`    | Prettier                        |
-| `npm run check`     | Typecheck + lint + test + build |
+| Command                                       | What it does                                                        |
+| --------------------------------------------- | ------------------------------------------------------------------- |
+| `npm run dev`                                 | Development server                                                  |
+| `npm run build` / `npm start`                 | Production build and server                                         |
+| `npm test`                                    | **Unit + integration tests** (Vitest, in-memory Postgres, no setup) |
+| `npm run test:coverage`                       | Same, with coverage                                                 |
+| `npm run e2e:install` then `npm run e2e`      | **Browser tests** (Playwright) against a throw-away database        |
+| `npm run typecheck` / `lint` / `format:check` | Static checks (all run in CI)                                       |
+| `npm run check`                               | typecheck + lint + test + build                                     |
+| `npm run db:seed`                             | Seed departments and places                                         |
+| `npm run db:validate`                         | Validate `schema.prisma`                                            |
 
-## Database
+## Testing
 
-Postgres on Neon. See [`docs/DATABASE.md`](docs/DATABASE.md). Migrations and seeding run from the **Actions** tab (_DB · Deploy_), using the `DATABASE_URL` and `DIRECT_URL` repository secrets.
+```bash
+npm test          # 45 test files, 735 tests (matching engine, auth, requests, privacy, admin, migrations, security audit)
+npm run e2e       # 31 browser tests: log in, match, request, accept, switch role, phone layout
+```
 
-## Data attribution
+Integration tests run a real Prisma client over an in-memory Postgres (PGlite), so no external database is needed. CI (`.github/workflows/ci.yml`) runs format check, typecheck, lint, tests and build on every push and pull request.
 
-Place coordinates: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL). Maps shown in the app (Leaflet with OpenStreetMap tiles) must keep the OpenStreetMap attribution visible.
+## Deployment (Vercel + Neon)
 
-## Using it
+1. Import the GitHub repository in Vercel (framework preset Next.js; build command is `vercel-build`, which runs `prisma generate && next build`).
+2. Add the environment variables above (Project > Settings > Environment Variables). Set `NEXT_PUBLIC_APP_URL` to the Vercel address.
+3. Migrate and seed Neon from GitHub: **Actions > "DB · Deploy (migrate + seed)" > Run workflow**. It uses the `DATABASE_URL` and `DIRECT_URL` repository secrets and writes a scrubbed log to the `ci-logs` branch.
+4. Check `/api/health` returns `{"status":"ok"}`, then register or log in.
 
-Students register with a NUST ID and email, say whether they offer or find rides, create a regular or one-time trip, and see anonymous matches. One side requests, the other accepts, and that confirms the carpool and reveals both profiles. Administrators (emails in `ADMIN_EMAILS`) search profiles and send pairings that both students must accept. Details: [`docs/REQUESTS.md`](docs/REQUESTS.md), [`docs/DASHBOARD.md`](docs/DASHBOARD.md), [`docs/ADMIN.md`](docs/ADMIN.md).
+`vercel.json` pins the function region to Singapore (`sin1`) next to the Neon database. `main` is production; every other branch gets a preview deployment. Full steps and troubleshooting: [`docs/DEPLOY.md`](docs/DEPLOY.md); go-live checklist: [`docs/LAUNCH.md`](docs/LAUNCH.md).
 
-## Maps and places
+## Security note: no secrets are committed
 
-Maps, place search and many place names are (c) OpenStreetMap contributors, ODbL (<https://www.openstreetmap.org/copyright>). See [`docs/LOCATIONS.md`](docs/LOCATIONS.md).
+No passwords, API keys, tokens or connection strings are stored in this repository. `.env*` files are git-ignored; only `.env.example` (empty values) is committed; production secrets live in Vercel and GitHub Actions secrets, and CI logs are scrubbed of connection strings before they are published. A scan of the repository for connection strings, tokens, private keys and `KEY=value` assignments found only throw-away local test values (`postgres:postgres@127.0.0.1`, an in-memory test database). Security measures are described in [`docs/SECURITY.md`](docs/SECURITY.md).
 
-## Security and launch
+## Libraries and credits
 
-[`docs/SECURITY.md`](docs/SECURITY.md) explains the protections and what is not covered. [`docs/LAUNCH.md`](docs/LAUNCH.md) is the checklist to go live.
+| Library                                                                                          | Used for                                               | Licence                             |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ----------------------------------- |
+| [Next.js](https://nextjs.org), [React](https://react.dev)                                        | Framework, routing, server-side rendering, API routes  | MIT                                 |
+| [TypeScript](https://www.typescriptlang.org)                                                     | Type safety                                            | Apache-2.0                          |
+| [Tailwind CSS](https://tailwindcss.com)                                                          | Styling                                                | MIT                                 |
+| [Prisma](https://www.prisma.io) + `@prisma/adapter-pg`, [`pg`](https://node-postgres.com)        | ORM, migrations, parameterised queries                 | Apache-2.0 / MIT                    |
+| [Neon](https://neon.tech)                                                                        | Hosted PostgreSQL                                      | service                             |
+| [Zod](https://zod.dev)                                                                           | Server-side input validation                           | MIT                                 |
+| [Nodemailer](https://nodemailer.com)                                                             | Sending verification and match emails (Gmail SMTP)     | MIT-0                               |
+| [Leaflet](https://leafletjs.com)                                                                 | Interactive map                                        | BSD-2-Clause                        |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright)                                         | Map tiles, place coordinates, place search (Nominatim) | ODbL (c) OpenStreetMap contributors |
+| [Tesseract.js](https://tesseract.projectnaptha.com)                                              | In-browser OCR of the NUST ID card                     | Apache-2.0                          |
+| [Geist](https://vercel.com/font)                                                                 | Font package                                           | OFL                                 |
+| Newsreader and Libre Franklin                                                                    | Self-hosted web fonts (`src/app/fonts`)                | OFL                                 |
+| [Vitest](https://vitest.dev), [Playwright](https://playwright.dev), [PGlite](https://pglite.dev) | Unit, integration, browser tests, in-memory Postgres   | MIT / Apache-2.0                    |
+| ESLint, Prettier                                                                                 | Linting and formatting                                 | MIT                                 |
+| [Vercel](https://vercel.com), GitHub Actions                                                     | Hosting, CI/CD                                         | service                             |
 
-## Authentication
+Map data attribution: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. The attribution is kept visible wherever a map is shown.
 
-See [`docs/AUTH.md`](docs/AUTH.md). Deployment steps and environment variables: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+AI tools were used for learning and debugging; every team member can explain the submitted code.
