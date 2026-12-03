@@ -26,9 +26,9 @@ Two Vercel projects are connected to this repository: `nust-carpooling-system` a
 | `AUTH_SECRET`         | Any random string of 32+ characters (e.g. `openssl rand -base64 32`). Keep it private.         |
 | `SMTP_HOST`           | `smtp.gmail.com`                                                                               |
 | `SMTP_PORT`           | `465`                                                                                          |
-| `SMTP_USER`           | `carpool000@gmail.com`                                                                         |
+| `SMTP_USER`           | `your-sender-address@gmail.com`                                                                |
 | `SMTP_PASS`           | The Gmail **app password** (16 characters, no spaces)                                          |
-| `EMAIL_FROM`          | `NUST Carpool <carpool000@gmail.com>`                                                          |
+| `EMAIL_FROM`          | `NUST Carpool <your-sender-address@gmail.com>`                                                 |
 | `NEXT_PUBLIC_APP_URL` | Your Vercel URL, e.g. `https://nust-carpool.vercel.app`                                        |
 | `ADMIN_EMAILS`        | Comma-separated NUST emails that should become admins                                          |
 | `EXTRA_EMAIL_DOMAINS` | Optional, comma-separated extra allowed email domains                                          |
