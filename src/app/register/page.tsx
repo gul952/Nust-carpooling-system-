@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { AuthShell } from "@/components/AuthShell";
+import { RedirectIfSignedIn } from "@/components/RedirectIfSignedIn";
 import { DEPARTMENTS } from "@/config/departments";
 import { RegisterWizard } from "./RegisterWizard";
 
@@ -11,6 +13,9 @@ export default function RegisterPage() {
       title="Create your account"
       subtitle="Scan your NUST ID, confirm your details, and verify your university email."
     >
+      <Suspense fallback={null}>
+        <RedirectIfSignedIn />
+      </Suspense>
       <RegisterWizard departments={DEPARTMENTS} />
     </AuthShell>
   );

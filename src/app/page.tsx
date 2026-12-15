@@ -33,7 +33,16 @@ async function Actions() {
   return <SignedOutActions />;
 }
 
-function SignedOutActions() {
+function SignedOutActions({ placeholder = false }: { placeholder?: boolean }) {
+  // The placeholder keeps the buttons' space while the session is read, without showing a
+  // signed-in student the "Get started / Log in" buttons for a moment.
+  if (placeholder)
+    return (
+      <span aria-hidden className="invisible flex gap-3">
+        <span className={buttonClass("primary", "px-6")}>Get started</span>
+        <span className={buttonClass("secondary", "px-6")}>Log in</span>
+      </span>
+    );
   return (
     <>
       <Link href="/register" className={buttonClass("primary", "px-6")}>
@@ -63,7 +72,7 @@ export default function Home() {
                 one-time event. Matches stay anonymous until you both agree.
               </p>
               <div className="mt-6 flex min-h-11 flex-wrap gap-3">
-                <Suspense fallback={<SignedOutActions />}>
+                <Suspense fallback={<SignedOutActions placeholder />}>
                   <Actions />
                 </Suspense>
               </div>
