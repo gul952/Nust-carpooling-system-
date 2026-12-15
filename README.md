@@ -157,9 +157,9 @@ Map data attribution: (c) [OpenStreetMap](https://www.openstreetmap.org/copyrigh
 
 ## Use of AI tools
 
-We used an AI coding assistant (Claude, by Anthropic) while building this project, to help write and debug code, tests and documentation. This is visible in the history and we have left it as it is:
+We used an AI coding assistant (Claude, by Anthropic) throughout development. It wrote code, tests and documentation in numbered parts (see `AGENTS.md` and `PROGRESS.md`); the team decided what to build, tried each part, gave feedback and committed the result. This is visible in the history and we have left it as it is:
 
-- 12 commits show **Claude** as the author, including the one that added this section. They include the step sidebar and first-time tour, the final UX pass (menu badges, live requests, undo, contact, fare and match filters), the sidebar refresh fixes, the Show button on password fields, rate limits on the last three open routes, the `.env.local` fix for migrations and the seed, and documentation and performance updates.
+- 13 commits show **Claude** as the author, including the two that wrote this section. They include the step sidebar and first-time tour, the final UX pass (menu badges, live requests, undo, contact, fare and match filters), the sidebar refresh fixes, the Show button on password fields, rate limits on the last three open routes, the `.env.local` fix for migrations and the seed, and documentation and performance updates.
 - Other commits that the assistant helped with end in a `Co-Authored-By: Claude` line.
 
 Every change was checked with the unit, integration and browser tests in this repository and by hand in the browser before it was merged. Each team member is responsible for being able to explain the code that was submitted.
