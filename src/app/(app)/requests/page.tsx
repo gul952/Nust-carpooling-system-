@@ -4,20 +4,17 @@ import { redirect } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 import { MatchActions } from "@/components/MatchActions";
 import { MatchCard } from "@/components/MatchCard";
+import { ContactButtons } from "@/components/ContactButtons";
+import { LiveUpdates } from "@/components/nav/LiveUpdates";
 import { RefreshButton } from "@/components/RefreshButton";
 import { Tabs } from "@/components/Tabs";
-import {
-  Alert,
-  CheckIcon,
-  Chip,
-  Disclosure,
-  PageHeader,
-  buttonClass,
-} from "@/components/ui";
+import { Alert, CheckIcon, Chip, Disclosure, PageHeader } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { listMyMatches, type MatchItem } from "@/lib/matching/reveal";
+import { getRequestsStamp } from "@/lib/nav/counts";
 import { DIRECTION_LABEL } from "@/lib/trips/schedule";
+import { formatFareRange } from "@/lib/trips/vehicle-fare";
 
 export const metadata: Metadata = { title: "Requests" };
 
@@ -123,6 +120,20 @@ function Item({ item }: { item: MatchItem }) {
   }
   const p = item.other.profile;
   const confirmed = item.status === "CONFIRMED";
+  const fare = p.trip.fare ? formatFareRange(p.trip.fare.min, p.trip.fare.max) : null;
+  const tripName = p.trip.event
+    ? `${p.trip.event.name} (${p.trip.event.date})`
+    : "regular commute";
+  const emailBody = [
+    `Hi ${p.name.split(" ")[0]},`,
+    "",
+    `We matched on NUST Carpool for the ${tripName}, ${DIRECTION_LABEL[p.trip.direction].toLowerCase()}.`,
+    ...(p.trip.schedule.length > 0 ? ["", ...p.trip.schedule] : []),
+    "",
+    "Could we agree the exact pickup point, timing and fare?",
+    "",
+    "Thanks!",
+  ].join("\n");
   return (
     <article className="border-border bg-surface border-t-success rounded-md border border-t-4 p-4 sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-4">
@@ -168,6 +179,14 @@ function Item({ item }: { item: MatchItem }) {
           {p.email}
         </a>
       </p>
+      {fare && (
+        <p className="mt-1 text-sm">
+          <span className="text-muted">
+            {p.trip.role === "OFFER" ? "Their fare: " : "They'd pay: "}
+          </span>
+          <span className="font-semibold">{fare}</span>
+        </p>
+      )}
 
       <Disclosure summary="Trip details" className="mt-1">
         <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[8rem_1fr]">
@@ -197,22 +216,27 @@ function Item({ item }: { item: MatchItem }) {
               ? `${p.trip.vehicle.type === "MOTORBIKE" ? "Motorbike" : "Car"} · ${p.trip.vehicle.seatsAvailable} seat${p.trip.vehicle.seatsAvailable === 1 ? "" : "s"} free`
               : "Looking for a ride"}
           </dd>
+          {fare && (
+            <>
+              <dt className="text-muted">Fare range</dt>
+              <dd>{fare}</dd>
+            </>
+          )}
         </dl>
       </Disclosure>
 
       <div className="mt-3">
         <Alert tone="info">
           Shown only because you both accepted. Agree the exact pickup point, timing and
-          fare by email.
+          fare by email; the email below opens already written.
         </Alert>
       </div>
       <div className="mt-3 flex flex-wrap items-start gap-3">
-        <a
-          className={buttonClass("primary")}
-          href={`mailto:${p.email}?subject=NUST%20Carpool`}
-        >
-          Contact via university email
-        </a>
+        <ContactButtons
+          email={p.email}
+          subject="NUST Carpool: our carpool"
+          body={emailBody}
+        />
         <MatchActions matchId={item.id} actions={item.actions} cancelKind="matched" />
       </div>
     </article>
@@ -223,6 +247,7 @@ async function RequestsContent() {
   const student = await getCurrentStudent();
   if (!student) redirect("/login");
   const items = await listMyMatches(getDb(), student.id);
+  const stamp = await getRequestsStamp(getDb(), student.id);
   const updatedAt = new Date().toISOString();
   const isOpen = (i: MatchItem) =>
     ["REQUEST_SENT", "PENDING", "SYSTEM_SUGGESTED"].includes(i.status);
@@ -253,6 +278,7 @@ async function RequestsContent() {
         action={<RefreshButton updatedAt={updatedAt} />}
       />
       <div className="mt-6">
+        <LiveUpdates watch="requests" since={stamp} />
         <Tabs
           label="Requests"
           initial={

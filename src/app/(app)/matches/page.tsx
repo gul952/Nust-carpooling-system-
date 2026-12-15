@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { MatchCard } from "@/components/MatchCard";
+import { MatchList } from "@/components/MatchList";
 import { MarkMatchesSeen } from "@/components/MarkMatchesSeen";
+import { LiveUpdates } from "@/components/nav/LiveUpdates";
 import { RefreshButton } from "@/components/RefreshButton";
-import { RequestButton } from "@/components/RequestButton";
 import { Tabs } from "@/components/Tabs";
 import { TripSwitcher } from "@/components/TripSwitcher";
 import { EmptyState, PageHeader, buttonClass } from "@/components/ui";
@@ -13,6 +13,7 @@ import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import type { AnonymousCard } from "@/lib/matching/cards";
 import { findMatchFeed } from "@/lib/matching/service";
+import { countNew } from "@/lib/nav/counts";
 import { modeAllows } from "@/lib/profile/mode";
 import { tripLabel, tripNumbers } from "@/lib/trips/label";
 import { listTrips } from "@/lib/trips/service";
@@ -104,6 +105,7 @@ async function MatchesContent() {
       />
 
       <div className="mt-6">
+        <LiveUpdates watch="matches" since={String(countNew(feeds))} />
         {sides.length > 1 ? (
           <Tabs
             label="Matches by side"
@@ -177,18 +179,5 @@ function TripMatches({ trip, feed, role }: Section) {
 }
 
 function CardList({ cards, tripId }: { cards: AnonymousCard[]; tripId: string }) {
-  return (
-    <ul className="grid items-start gap-4 xl:grid-cols-2">
-      {cards.map((c) => (
-        <li key={c.tripId}>
-          <MatchCard
-            card={c}
-            footer={
-              <RequestButton myTripId={tripId} otherTripId={c.tripId} status={c.status} />
-            }
-          />
-        </li>
-      ))}
-    </ul>
-  );
+  return <MatchList cards={cards} tripId={tripId} />;
 }

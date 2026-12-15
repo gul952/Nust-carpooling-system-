@@ -6,6 +6,7 @@ import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
 import { locationsStateFromRows } from "@/lib/trips/locations-form";
 import { getPlaces } from "@/lib/trips/places-cache";
+import { tripMissingSteps } from "@/lib/trips/completeness";
 import { DIRECTION_LABEL } from "@/lib/trips/schedule";
 import { TripError, getOwnedTrip, getTripLocations } from "@/lib/trips/service";
 import { LocationsForm } from "../../LocationsForm";
@@ -66,6 +67,10 @@ async function Content({
         direction={trip.direction}
         places={places}
         initial={locationsStateFromRows(trip.direction, rows)}
+        canActivate={
+          trip.status === "DRAFT" &&
+          tripMissingSteps(trip).every((s) => s === "LOCATIONS")
+        }
       />
     </>
   );

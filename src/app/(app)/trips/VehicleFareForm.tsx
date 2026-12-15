@@ -107,7 +107,8 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        void save(false);
+        // Enter does what the main (rightmost) button does.
+        void save(canActivate && !live);
       }}
       className="flex flex-col gap-6"
       noValidate
@@ -268,22 +269,23 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
         <Button type="button" variant="secondary" onClick={() => router.push("/trips")}>
           Skip for now
         </Button>
-        <Button
-          type="submit"
-          variant={canActivate && !live ? "secondary" : "primary"}
-          disabled={busy}
-          className="flex-1"
-        >
-          {busy ? "Saving…" : live ? "Save changes" : "Save"}
-        </Button>
-        {canActivate && !live && (
-          <Button
-            type="button"
-            disabled={busy}
-            className="flex-1"
-            onClick={() => void save(true)}
-          >
-            Save and activate trip
+        {canActivate && !live ? (
+          <>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={busy}
+              onClick={() => void save(false)}
+            >
+              Save only
+            </Button>
+            <Button type="submit" disabled={busy} className="flex-1">
+              {busy ? "Saving…" : "Save and activate trip"}
+            </Button>
+          </>
+        ) : (
+          <Button type="submit" disabled={busy} className="flex-1">
+            {busy ? "Saving…" : live ? "Save changes" : "Save"}
           </Button>
         )}
       </div>

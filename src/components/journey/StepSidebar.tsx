@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NavBadge } from "@/components/nav/NavBadge";
 import { STOPS, stopForPath } from "@/components/stage/route";
 import { stepLocks } from "@/lib/journey/steps";
 import { useMe } from "./me";
@@ -40,7 +41,12 @@ export function StepSidebar() {
             <>
               <i aria-hidden>{done ? "✓" : i + 1}</i>
               <span className="stepbar-text">
-                <span className="stepbar-label">{s.label}</span>
+                <span className="stepbar-label">
+                  {s.label}
+                  {(s.key === "matches" || s.key === "requests") && (
+                    <NavBadge kind={s.key} className="ml-1.5 align-[1px]" />
+                  )}
+                </span>
                 <span className="stepbar-hint">{lock.open ? HINTS[i] : lock.reason}</span>
               </span>
               {!lock.open && (

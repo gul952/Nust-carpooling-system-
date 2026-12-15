@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NavBadge } from "@/components/nav/NavBadge";
 
 const stroke = {
   fill: "none",
@@ -36,6 +37,7 @@ const TABS = [
     href: "/matches",
     tour: "step-matches",
     label: "Matches",
+    badge: "matches" as const,
     icon: (
       <>
         <circle cx="9" cy="9" r="3" {...stroke} />
@@ -48,6 +50,7 @@ const TABS = [
     href: "/requests",
     tour: "step-requests",
     label: "Requests",
+    badge: "requests" as const,
     icon: (
       <>
         <path d="M4 13h4l1.5 3h5L16 13h4" {...stroke} />
@@ -80,9 +83,14 @@ export function TabBar() {
           data-tour={t.tour}
           aria-current={pathname.startsWith(t.href) ? "page" : undefined}
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-            {t.icon}
-          </svg>
+          <span className="relative">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
+              {t.icon}
+            </svg>
+            {"badge" in t && t.badge && (
+              <NavBadge kind={t.badge} className="absolute -top-1.5 -right-2.5" />
+            )}
+          </span>
           {t.label}
         </Link>
       ))}
