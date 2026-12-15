@@ -22,9 +22,9 @@ export function PasswordInput({
       <Button
         type="button"
         variant="secondary"
+        className="w-20 shrink-0"
         aria-pressed={shown}
         aria-controls={id}
-        aria-label={shown ? "Hide password" : "Show password"}
         onClick={() => setShown((s) => !s)}
       >
         {shown ? "Hide" : "Show"}

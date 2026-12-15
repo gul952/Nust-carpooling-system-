@@ -9,15 +9,12 @@ import { type Page, expect, test } from "@playwright/test";
 
 async function expectToggleWorks(page: Page, field: string, buttonIndex = 0) {
   const input = page.locator(`#${field}`);
-  const button = page.getByRole("button", { name: /show password/i }).nth(buttonIndex);
+  const button = page.getByRole("button", { name: "Show", exact: true }).nth(buttonIndex);
   await expect(button).toBeVisible();
   await expect(input).toHaveAttribute("type", "password");
   await button.click();
   await expect(input).toHaveAttribute("type", "text");
-  await page
-    .getByRole("button", { name: /hide password/i })
-    .first()
-    .click();
+  await page.getByRole("button", { name: "Hide", exact: true }).first().click();
   await expect(input).toHaveAttribute("type", "password");
 }
 
@@ -31,7 +28,7 @@ test("reset page: both password boxes keep Show after a too-short password", asy
   await page.getByRole("button", { name: "Change password" }).click();
   await expect(page.getByText(/10 characters/).first()).toBeVisible();
 
-  await expect(page.getByRole("button", { name: /show password/i })).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "Show", exact: true })).toHaveCount(2);
   await expectToggleWorks(page, "password", 0);
   await expectToggleWorks(page, "confirm", 1);
 });
