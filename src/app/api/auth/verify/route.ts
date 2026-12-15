@@ -8,8 +8,9 @@ import { getDb } from "@/lib/db";
 import { RULES, clientIp } from "@/lib/rate-limit";
 
 export const POST = apiRoute(async (request) => {
-  const input = await parseBody(request, verifySchema);
+  // Count the address first, so even malformed requests are limited.
   await enforce(getDb(), RULES.verify, clientIp(request));
+  const input = await parseBody(request, verifySchema);
   const { token, expiresAt } = await verifyEmail(getAuthDeps(), input);
   await setSessionCookie(token, expiresAt);
   return jsonOk();

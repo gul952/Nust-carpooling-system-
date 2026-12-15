@@ -13,13 +13,14 @@ import { RULES, clientIp, hit, reset } from "@/lib/rate-limit";
  * successful login clears the pair, so a real student is not locked out by their own typos.
  */
 export const POST = apiRoute(async (request) => {
-  const input = await parseBody(request, loginSchema);
   const db = getDb();
   const ip = clientIp(request);
+  // Count the address first, so even malformed requests are limited.
+  await enforce(db, RULES.loginIp, ip);
+  const input = await parseBody(request, loginSchema);
   const email = input.email.trim().toLowerCase();
   const pair = `${ip}|${email}`;
 
-  await enforce(db, RULES.loginIp, ip);
   await enforcePeek(db, RULES.loginIpEmail, pair);
   await enforcePeek(db, RULES.loginEmail, email);
 

@@ -36,6 +36,10 @@ export const RULES = {
   /** Accept, decline and cancel presses. */
   matchAction: { name: "match-action", max: 120, windowSeconds: HOUR },
   admin: { name: "admin-action", max: 300, windowSeconds: HOUR },
+  /** Any other change a signed-in student makes (trips, profile, settings). Far above normal use. */
+  studentWrite: { name: "student-write", max: 300, windowSeconds: HOUR },
+  /** Reading the match feed, which runs the matching engine, so it costs more than a page. */
+  matchFeed: { name: "match-feed", max: 600, windowSeconds: HOUR },
 } satisfies Record<string, Rule>;
 
 export type Verdict = { allowed: boolean; count: number; retryAfterSeconds: number };

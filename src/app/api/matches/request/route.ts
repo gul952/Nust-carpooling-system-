@@ -15,8 +15,8 @@ const schema = z.object({
 /** POST /api/matches/request: ask to carpool from an anonymous card. The server re-checks the pair. */
 export const POST = apiRoute(async (request) => {
   const student = await requireCurrentStudent();
-  const { tripId, otherTripId } = await parseBody(request, schema);
   await enforce(getDb(), RULES.matchRequest, student.id);
+  const { tripId, otherTripId } = await parseBody(request, schema);
   const result = await requestMatch(
     getDb(),
     student,

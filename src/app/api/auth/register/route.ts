@@ -7,8 +7,9 @@ import { getDb } from "@/lib/db";
 import { RULES, clientIp } from "@/lib/rate-limit";
 
 export const POST = apiRoute(async (request) => {
-  const input = await parseBody(request, registerSchema);
+  // Count the address first, so even malformed requests are limited.
   await enforce(getDb(), RULES.register, clientIp(request));
+  const input = await parseBody(request, registerSchema);
   const { email } = await registerStudent(getAuthDeps(), input);
   return jsonOk({ email });
 });

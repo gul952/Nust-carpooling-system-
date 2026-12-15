@@ -45,6 +45,33 @@ const RATE_LIMITED_PUBLIC = [
 const GET_EXEMPT = ["api/health/route.ts", "api/auth/me/route.ts"];
 
 describe("API routes", () => {
+  it("every route except health, me and logout is rate limited, before the body is read", () => {
+    const exempt = [
+      "api/health/route.ts",
+      "api/auth/me/route.ts",
+      "api/auth/logout/route.ts",
+    ];
+    for (const f of routes) {
+      if (exempt.includes(rel(f))) continue;
+      const s = src(f);
+      expect(s, `${rel(f)} must call enforce()`).toMatch(/await enforce\(/);
+      const body = s.indexOf("parseBody(request");
+      if (body >= 0)
+        expect(
+          s.indexOf("await enforce("),
+          `${rel(f)}: limit before parseBody`,
+        ).toBeLessThan(body);
+    }
+  });
+
+  it("admin routes check the admin role before reading the body", () => {
+    for (const f of routes.filter((r) => rel(r).startsWith("api/admin/"))) {
+      const s = src(f);
+      expect(s, `${rel(f)} must call requireAdmin()`).toMatch(/requireAdmin\(\)/);
+      expect(s.indexOf("requireAdmin()")).toBeLessThan(s.indexOf("parseBody(request"));
+    }
+  });
+
   it("finds the routes (guards against the scan silently covering nothing)", () => {
     expect(routes.length).toBeGreaterThanOrEqual(20);
     for (const p of Object.keys(PUBLIC_ROUTES)) expect(routes.map(rel)).toContain(p);
@@ -53,9 +80,10 @@ describe("API routes", () => {
   it("every route outside the public list requires a signed-in student", () => {
     for (const f of routes) {
       if (rel(f) in PUBLIC_ROUTES) continue;
-      expect(src(f), `${rel(f)} must call requireCurrentStudent()`).toMatch(
-        /requireCurrentStudent\(\)/,
-      );
+      expect(
+        src(f),
+        `${rel(f)} must call requireCurrentStudent() or requireAdmin()`,
+      ).toMatch(/require(CurrentStudent|Admin)\(\)/);
     }
   });
 
