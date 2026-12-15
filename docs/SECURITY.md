@@ -34,6 +34,10 @@ Counters live in the database (`RateLimitBucket`), so they hold across all serve
 | Request match, one student | 40 per hour        | Every request                                                       |
 | Accept / decline / cancel  | 120 per hour       | Every press                                                         |
 | Admin actions, one admin   | 300 per hour       | Every action                                                        |
+| Other changes, one student | 300 per hour       | Trips, profile and settings (create, edit, delete, pause, toggles)  |
+| Match feed and Requests    | 600 per hour       | Each read (the feed runs the matching engine)                       |
+
+Every limit is checked **before the request body is read**, so malformed or oversized requests are counted too. Admin routes check the administrator role first (**403** for a student, before any input is looked at), then the limit, then the body. `src/lib/security/audit.test.ts` fails CI if a route skips any of this. Place search has no API route: the browser asks OpenStreetMap directly, one search per button press.
 
 A blocked request gets HTTP 429, the message "Too many attempts. Please wait a little and try again.", `retryAfterSeconds` in the body and a `Retry-After` header. An attacker hammering one student's email from their own address cannot stop that student logging in from a different address.
 
@@ -45,7 +49,13 @@ A blocked request gets HTTP 429, the message "Too many attempts. Please wait a l
 
 ## Dependencies
 
-At the time of writing, `npm audit --omit=dev` shows **no critical and no moderate** findings after upgrading Next.js to 16.4.1 (its image-optimisation and server-action advisories), zod, nodemailer and fast-uri. **Four "high" findings remain, all inside Prisma's own tool chain** (`prisma`, `@prisma/config`, `deepmerge-ts`, `mysql2`). They do not apply to this app: no MySQL is used, and the config reader only ever reads our own `prisma.config.ts`. They are left because the owner pinned Prisma 7.10.0 exactly; revisit when a patched 7.x is chosen. Re-run `npm audit --omit=dev` before launch.
+On 2026-12-15 Next.js was updated to **16.5.1** and Prisma to **7.10.1**, and `npm audit fix` updated `cross-spawn` (a critical Windows-only advisory, build tooling). `npm audit --omit=dev` now lists **3 high** findings, all the same `effect` package inside Prisma's command-line config loader (`prisma` > `@prisma/config` > `effect`, a ReDoS in a schema feature we never call). It runs only when a developer or CI runs `prisma` commands, never in the deployed site; the only fix today is a breaking Prisma downgrade, so it is accepted and should be re-checked when Prisma 7.11 ships.
+
+## Checked on 2026-12-15 (prompt 1 review)
+
+- **Secrets:** all 151 commits on every branch (including `ci-logs`) searched for GitHub tokens, Neon passwords (`npg_`), connection strings with passwords, SMTP and auth secrets, private keys and cloud keys. Nothing real found: only the documented throw-away local values (`postgres:postgres@127.0.0.1`, `postgres:shadow@localhost`). Old `ci-logs` history still shows the production Neon **host name** (no password).
+- **Vercel:** no variable starts with `NEXT_PUBLIC_`, so no secret can reach the browser bundle (the only `NEXT_PUBLIC_` name in the code is the public site address). Every variable is set for "Production and Preview", which means **preview deployments use the production database**; see `docs/DEPLOY.md` for moving previews to the `testing-matching` Neon branch. `NEXT_PUBLIC_APP_URL` is not set on Vercel (the code falls back safely, but set it).
+- **Neon (production branch):** 13 of 13 migrations applied, 3 real students, **no test accounts**. One role (`neondb_owner`), which the app also uses: a separate least-privilege role for the app is recommended. No IP allow-list (free plan). Password hashes are scrypt, codes and session tokens are stored hashed; no plain-text secrets in the tables.
 
 ## Not covered, on purpose or not yet
 

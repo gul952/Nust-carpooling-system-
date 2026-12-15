@@ -12,9 +12,9 @@ const schema = z.object({ action: z.enum(["ACCEPT", "DECLINE", "CONFIRM", "CANCE
 /** POST /api/matches/[id]: answer, confirm or cancel one of your own matches. */
 export const POST = apiRoute(async (request, ctx: RouteContext<"/api/matches/[id]">) => {
   const student = await requireCurrentStudent();
+  await enforce(getDb(), RULES.matchAction, student.id);
   const { id } = await ctx.params;
   const { action } = await parseBody(request, schema);
-  await enforce(getDb(), RULES.matchAction, student.id);
   const db = getDb();
   const notify = createDeferredNotifier();
   const result =

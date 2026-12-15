@@ -43,3 +43,15 @@ export async function requireCurrentStudent() {
   if (!student) throw new AuthHttpError(401, "UNAUTHENTICATED", "Please log in.");
   return student;
 }
+
+/**
+ * For admin route handlers: 401 when signed out, 403 when signed in but not an administrator.
+ * Checked before the request body is read, so a student never learns anything about admin input.
+ * (Every admin service function checks the role again.)
+ */
+export async function requireAdmin() {
+  const student = await requireCurrentStudent();
+  if (student.role !== "ADMIN")
+    throw new AuthHttpError(403, "FORBIDDEN", "Administrators only.");
+  return student;
+}

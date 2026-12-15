@@ -35,9 +35,21 @@ Two Vercel projects are connected to this repository: `nust-carpooling-system` a
 
 The database itself is migrated and seeded from GitHub (**Actions → DB · Deploy**), not from Vercel.
 
+## Which Neon project is the real one
+
+There are **two Neon accounts** in the team. The database the site and GitHub Actions use is the project **`carpool`** (Singapore, `aws-ap-southeast-1`, endpoint `ep-late-wildflower-…`), production branch. Another account has an **empty** project (`old-wind-…`, US East / Ohio, created 2026-11-22) that nothing connects to; opening that one is why "Neon shows no tables". Check the endpoint name: the region and the `ep-…` id must match the host in the `DATABASE_URL` you put in Vercel and in the GitHub secrets. `/api/health` reports `database.status`: `ok` (tables found), `no_tables` (connected to an empty database) or `unreachable`.
+
+Branches in `carpool`: `production` (live), `backup-2026-12-15-before-fixes` (snapshot before the 2026-12-15 deploy, no compute), `testing-matching` (a copy with the 15 test accounts loaded; use it for previews and manual tests).
+
+### Previews on the testing branch (recommended)
+
+1. Neon → `carpool` → Branches → `testing-matching` → **Connect**: copy the pooled and the direct connection strings.
+2. Vercel → project → Settings → Environment Variables: edit `DATABASE_URL` and untick **Preview** (keep Production). Add a new `DATABASE_URL` for **Preview only** with the testing branch's pooled string (and `DIRECT_URL` with the direct one).
+3. Redeploy any preview. Production is untouched.
+
 ## 3. Check it
 
-- Open `/api/health`: should return `{"status":"ok"}`.
+- Open `/api/health`: should return `"status":"ok"` with `"database":{"status":"ok","migrations":13,...}`.
 - Register with a real NUST email and confirm the code email arrives.
 
 ## Free-tier limits to remember

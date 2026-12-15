@@ -8,8 +8,9 @@ import { RULES, clientIp } from "@/lib/rate-limit";
 
 // Always answers ok, whether or not the email has an unverified account.
 export const POST = apiRoute(async (request) => {
-  const { email } = await parseBody(request, resendSchema);
+  // Count the address first, so even malformed requests are limited.
   await enforce(getDb(), RULES.resend, clientIp(request));
+  const { email } = await parseBody(request, resendSchema);
   await resendVerificationCode(getAuthDeps(), email);
   return jsonOk();
 });

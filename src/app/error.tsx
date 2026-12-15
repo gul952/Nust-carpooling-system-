@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { PublicHeader } from "@/components/PublicHeader";
+import { AccountLinksClient } from "@/components/AccountLinksClient";
+import { PublicHeaderFrame } from "@/components/PublicHeaderFrame";
 import { Sheet } from "@/components/stage/Sheet";
 import { buttonClass } from "@/components/ui";
 
@@ -14,7 +15,9 @@ export default function ErrorPage({
 }) {
   return (
     <>
-      <PublicHeader />
+      <PublicHeaderFrame>
+        <AccountLinksClient />
+      </PublicHeaderFrame>
       <Sheet>
         <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center gap-4 px-6 py-16 text-center">
           <h1 className="text-3xl font-semibold tracking-tight">Something went wrong</h1>

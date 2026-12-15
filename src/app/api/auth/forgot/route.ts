@@ -13,9 +13,10 @@ import { RULES, clientIp } from "@/lib/rate-limit";
  * timing say whether the account exists.
  */
 export const POST = apiRoute(async (request) => {
+  // Count the address first, so even malformed requests are limited.
+  await enforce(getDb(), RULES.forgotIp, clientIp(request));
   const { email } = await parseBody(request, forgotSchema);
   const db = getDb();
-  await enforce(db, RULES.forgotIp, clientIp(request));
   await enforce(db, RULES.forgotEmail, email);
   const { deliver } = await requestPasswordReset(getAuthDeps(), email);
   if (deliver) after(deliver);

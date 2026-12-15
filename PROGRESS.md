@@ -237,6 +237,14 @@ Done: Popular places block removed; "Choose a sector" and "Custom place" (one bo
 
 Also done, in the same round: the ranking screen (first setup and profile), the "New" badge, and the opt-in strong-match email (see `docs/MATCHING.md` section 13). They read and write the four new `Student` columns with plain SQL, so they did not need the Prisma client to be regenerated.
 
+## Prompt 1 review (2026-12-15, branch `fix/session-buttons-db-security`)
+
+- **Bug 1, "Welcome" logs you out:** it never did. The session stayed valid, but every public page (home, how it works, log in, register, 404, error) always drew the signed-out header. The public header now reads the session and shows Dashboard and Log out; log in and register send a signed-in student to the dashboard; the home buttons no longer flash the signed-out version (decision 152).
+- **Bug 2, grey login button that still works:** the button was greyed out while React thought the fields were empty, but a browser autofill fills them without telling React, and the first click releases the autofilled values, so the "disabled" button worked. The four auth forms (log in, verify, forgot, reset) now keep the button enabled, read the values from the form when it is sent, show a message next to any missing field, and a submit lock stops double submits (decision 153).
+- **Bug 3, Neon shows no tables:** the wrong Neon account/project was being looked at (see `docs/DEPLOY.md`). Production has all 13 migrations. `/api/health` now checks the database (decision 154).
+- **Security:** limits on every write and on the match feed, limits before parsing, admin 403 before input (decision 155); Next.js 16.5.1, Prisma 7.10.1, cross-spawn patched; secrets scan of all branches clean.
+- **Tests:** 745 unit and integration tests, 53 browser tests (16 new: bugs 1 and 2, and multi-user matching).
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, after the owner has checked the redesigned `redesign` branch on a Vercel preview and merged it.

@@ -29,7 +29,7 @@ so the two students can agree the details.
 
 ## Tech stack
 
-Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL on Neon · Prisma 7 (`@prisma/adapter-pg`, `pg`) · Zod 4 · Nodemailer (Gmail SMTP) · Leaflet + OpenStreetMap · Tesseract.js · Geist font package · Vitest · Playwright · PGlite (in-memory Postgres for tests) · ESLint · Prettier · GitHub Actions · Vercel.
+Next.js 16.5 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · PostgreSQL on Neon · Prisma 7 (`@prisma/adapter-pg`, `pg`) · Zod 4 · Nodemailer (Gmail SMTP) · Leaflet + OpenStreetMap · Tesseract.js · Geist font package · Vitest · Playwright · PGlite (in-memory Postgres for tests) · ESLint · Prettier · GitHub Actions · Vercel.
 
 ## Setup and run (local)
 
@@ -108,8 +108,8 @@ Shared test password: `Test-Carpool-2026!` (these are throw-away demo accounts; 
 ## Testing
 
 ```bash
-npm test          # 45 test files, 735 tests (matching engine, auth, requests, privacy, admin, migrations, security audit)
-npm run e2e       # 31 browser tests: log in, match, request, accept, switch role, phone layout
+npm test          # 47 test files, 745 tests (matching engine, auth, requests, privacy, admin, migrations, security audit, health check)
+npm run e2e       # 53 browser tests (+4 screenshot-capture specs skipped unless GUIDE=1): log in, sessions, match, request, accept, races for the last seat, admin pairing, error statuses, phone layout
 ```
 
 Integration tests run a real Prisma client over an in-memory Postgres (PGlite), so no external database is needed. CI (`.github/workflows/ci.yml`) runs format check, typecheck, lint, tests and build on every push and pull request.
@@ -119,7 +119,7 @@ Integration tests run a real Prisma client over an in-memory Postgres (PGlite), 
 1. Import the GitHub repository in Vercel (framework preset Next.js; build command is `vercel-build`, which runs `prisma generate && next build`).
 2. Add the environment variables above (Project > Settings > Environment Variables). Set `NEXT_PUBLIC_APP_URL` to the Vercel address.
 3. Migrate and seed Neon from GitHub: **Actions > "DB · Deploy (migrate + seed)" > Run workflow**. It uses the `DATABASE_URL` and `DIRECT_URL` repository secrets and writes a scrubbed log to the `ci-logs` branch.
-4. Check `/api/health` returns `{"status":"ok"}`, then register or log in.
+4. Check `/api/health` returns `"status":"ok"` and `"database":{"status":"ok","migrations":13,...}`. `no_tables` means the site is connected to an empty database (wrong Neon project or branch); see [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 `vercel.json` pins the function region to Singapore (`sin1`) next to the Neon database. `main` is production; every other branch gets a preview deployment. Full steps and troubleshooting: [`docs/DEPLOY.md`](docs/DEPLOY.md); go-live checklist: [`docs/LAUNCH.md`](docs/LAUNCH.md).
 

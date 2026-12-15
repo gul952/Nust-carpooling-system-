@@ -1,30 +1,28 @@
-import Link from "next/link";
-import { Brand } from "@/components/Brand";
-import { MotionToggle } from "@/components/stage/MotionToggle";
+import { Suspense } from "react";
+import { AccountLinks, SignedOutLinks } from "@/components/AccountLinks";
+import { PublicHeaderFrame } from "@/components/PublicHeaderFrame";
+import { getCurrentStudent } from "@/lib/auth/session-cookie";
 
-/** Header for pages that do not need a sign-in: home, log in, register and password pages. */
+/**
+ * Header for the public pages (home, how it works, log in, register, password pages, 404).
+ *
+ * These pages are open to everyone, but a signed-in student who visits them (for example by
+ * clicking "Welcome" in the route menu) must still SEE that they are signed in. So the right-hand
+ * buttons depend on the session: "Dashboard" and "Log out" when signed in, "Log in" and "Register"
+ * when not. The session is read at request time, behind Suspense; until it arrives an invisible
+ * copy of the buttons holds their space, so nobody sees the wrong buttons flash.
+ */
 export function PublicHeader() {
   return (
-    <header className="site-header">
-      <Brand href="/" />
-      <nav aria-label="Main" className="ml-auto flex items-center gap-2">
-        <Link
-          href="/how-it-works"
-          className="hidden rounded px-3 py-2 text-sm font-medium text-white hover:underline md:inline-block"
-        >
-          How it works
-        </Link>
-        <Link href="/login" className="header-btn">
-          Log in
-        </Link>
-        <Link
-          href="/register"
-          className="bg-accent text-night inline-flex min-h-9 items-center rounded-[3px] px-3 text-xs font-bold whitespace-nowrap hover:brightness-95"
-        >
-          Register
-        </Link>
-        <MotionToggle />
-      </nav>
-    </header>
+    <PublicHeaderFrame>
+      <Suspense fallback={<SignedOutLinks placeholder />}>
+        <SessionLinks />
+      </Suspense>
+    </PublicHeaderFrame>
   );
+}
+
+async function SessionLinks() {
+  const student = await getCurrentStudent();
+  return <AccountLinks signedIn={student !== null} />;
 }
