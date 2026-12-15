@@ -21,6 +21,8 @@ To remove them: paste `docs/test-accounts/cleanup.sql` and run it. It deletes ev
 
 ### A separate Neon branch (recommended when real students exist)
 
+**Already done (2026-12-15):** the branch `testing-matching` in the `carpool` project holds these 15 accounts. Point a preview at it as described in `docs/DEPLOY.md`.
+
 1. In Neon, **Branches → Create branch** from your main branch (call it `testing`). It starts as a copy of your data.
 2. On that branch, run the migration file `prisma/migrations/20261121120000_student_motion_preference/migration.sql` in the SQL Editor, then `seed.sql`.
 3. In Vercel, **Settings → Environment Variables**: add `DATABASE_URL` and `DIRECT_URL` for the **Preview** environment only, using the new branch's connection strings. Redeploy the `redesign` branch. The preview now uses the copy; production is untouched.
@@ -70,4 +72,4 @@ Then it scores out of 100: where they live 35, times 30, where in NUST 20, vehic
 ## Other tests
 
 - `npm test` runs every automated test (matching rules, requests, privacy, trips, admin, the test accounts above) against an in-memory database. No setup is needed.
-- `npm run e2e` drives a real browser against a fresh database seeded with these same accounts (see `e2e/README.md`).
+- `npm run e2e` drives a real browser against a fresh database seeded with these same accounts (see `e2e/README.md`). `e2e/multi-user.spec.ts` runs several students at once in separate browser sessions: score order, privacy before and after accepting, two riders racing for the last seat, two drivers accepting the same rider at once, decline and withdraw, 7-day expiry, past events, availability, Either, administrator pairing and the 401/403/404/422/429 answers.
