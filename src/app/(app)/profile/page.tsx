@@ -16,13 +16,14 @@ import { MODE_LABEL, type Mode } from "@/lib/profile/labels";
 import { getPrefs } from "@/lib/profile/prefs-db";
 import { getModeImpact } from "@/lib/profile/service";
 import { DetailsForm } from "./DetailsForm";
+import { TourButton } from "@/components/journey/TourButton";
 
 export const metadata: Metadata = { title: "Profile" };
 
 export default function ProfilePage() {
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-6 sm:px-8">
-      <PageHeader title="Your profile" />
+      <PageHeader title="Your profile" action={<TourButton />} />
       <Suspense
         fallback={
           <div

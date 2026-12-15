@@ -14,6 +14,7 @@ const stroke = {
 const TABS = [
   {
     href: "/dashboard",
+    tour: "step-dashboard",
     label: "Home",
     icon: (
       <path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" {...stroke} />
@@ -21,6 +22,7 @@ const TABS = [
   },
   {
     href: "/trips",
+    tour: "step-trips",
     label: "Trips",
     icon: (
       <>
@@ -32,6 +34,7 @@ const TABS = [
   },
   {
     href: "/matches",
+    tour: "step-matches",
     label: "Matches",
     icon: (
       <>
@@ -43,6 +46,7 @@ const TABS = [
   },
   {
     href: "/requests",
+    tour: "step-requests",
     label: "Requests",
     icon: (
       <>
@@ -53,6 +57,7 @@ const TABS = [
   },
   {
     href: "/profile",
+    tour: "step-account",
     label: "Profile",
     icon: (
       <>
@@ -67,11 +72,12 @@ const TABS = [
 export function TabBar() {
   const pathname = usePathname();
   return (
-    <nav aria-label="Main" className="tabbar">
+    <nav aria-label="Main" className="tabbar" data-tour="steps">
       {TABS.map((t) => (
         <Link
           key={t.href}
           href={t.href}
+          data-tour={t.tour}
           aria-current={pathname.startsWith(t.href) ? "page" : undefined}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>

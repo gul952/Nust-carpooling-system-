@@ -44,7 +44,10 @@ test.describe("the screens", () => {
     await expect(page.locator(".stage-world img")).toHaveCount(1);
     const box = (await page.locator(".sheet").boundingBox())!;
     const view = page.viewportSize()!;
-    expect(box.width).toBeGreaterThan(view.width * 0.9);
+    // It fills the space beside the step sidebar.
+    const side = (await page.locator("nav.stepbar").boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(side.width);
+    expect(box.width).toBeGreaterThan((view.width - side.width) * 0.9);
     expect(box.height).toBeGreaterThan(view.height * 0.8);
     // The map behind it is blurred, not hidden.
     const veil = await page
