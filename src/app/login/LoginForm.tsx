@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Alert, Button, Field, Input } from "@/components/ui";
+import { PasswordInput } from "@/components/PasswordInput";
 import { postJson } from "@/lib/api-client";
 import { type FieldErrors, checkLogin, formText } from "@/lib/forms/checks";
 import { useSubmitLock } from "@/lib/forms/submit-lock";
@@ -18,7 +19,6 @@ export function LoginForm() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fields, setFields] = useState<FieldErrors>({});
   const { busy, run } = useSubmitLock();
@@ -72,26 +72,14 @@ export function LoginForm() {
         />
       </Field>
       <Field label="Password" htmlFor="password" error={fields.password}>
-        <div className="flex gap-2">
-          <Input
-            id="password"
-            name="password"
-            type={showPassword ? "text" : "password"}
-            autoComplete="current-password"
-            aria-invalid={fields.password ? true : undefined}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button
-            type="button"
-            variant="secondary"
-            aria-pressed={showPassword}
-            aria-controls="password"
-            onClick={() => setShowPassword((s) => !s)}
-          >
-            {showPassword ? "Hide" : "Show"}
-          </Button>
-        </div>
+        <PasswordInput
+          id="password"
+          name="password"
+          autoComplete="current-password"
+          aria-invalid={fields.password ? true : undefined}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
       </Field>
       {error && <Alert>{error}</Alert>}
       <Button type="submit" disabled={busy}>

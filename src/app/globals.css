@@ -480,3 +480,10 @@ body:has(.admin-root) {
 .leaflet-container {
   font-family: var(--font-sans);
 }
+
+/* Password fields use our own Show / Hide button (PasswordInput). Edge's built-in eye icon
+   vanishes once the field loses focus, so hide it to keep one control that is always there. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
