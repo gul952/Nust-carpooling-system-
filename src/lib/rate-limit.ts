@@ -40,6 +40,11 @@ export const RULES = {
   studentWrite: { name: "student-write", max: 300, windowSeconds: HOUR },
   /** Reading the match feed, which runs the matching engine, so it costs more than a page. */
   matchFeed: { name: "match-feed", max: 600, windowSeconds: HOUR },
+  /**
+   * The cheap open routes (health check, "who am I", logout), per address. Very generous because a
+   * whole campus can share one address and "who am I" runs on page loads; it only stops floods.
+   */
+  openIp: { name: "open-ip", max: 3000, windowSeconds: 15 * MIN },
 } satisfies Record<string, Rule>;
 
 export type Verdict = { allowed: boolean; count: number; retryAfterSeconds: number };

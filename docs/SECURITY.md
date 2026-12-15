@@ -23,19 +23,23 @@ What protects students, how it is checked, and what is **not** covered. Plain la
 
 Counters live in the database (`RateLimitBucket`), so they hold across all serverless instances. Keys are salted hashes: the table never holds a raw address or email. If the table cannot be reached the limiter **lets the request through** and logs it (availability for real students matters more than a counter).
 
-| Rule                       | Limit              | Counts                                                              |
-| -------------------------- | ------------------ | ------------------------------------------------------------------- |
-| Login, one address + email | 8 per 15 minutes   | **Wrong passwords only.** A successful login clears it              |
-| Login, one email anywhere  | 40 per hour        | Wrong passwords only (slow, spread-out attacks)                     |
-| Login, one address         | 300 per 15 minutes | Every attempt (floods; generous because a campus shares an address) |
-| Registration, one address  | 60 per hour        | Every attempt                                                       |
-| Code check, one address    | 300 per 15 minutes | Every attempt (each code also allows only 5 tries)                  |
-| Resend code, one address   | 60 per hour        | Every attempt (each email also has its own cooldown and hourly cap) |
-| Request match, one student | 40 per hour        | Every request                                                       |
-| Accept / decline / cancel  | 120 per hour       | Every press                                                         |
-| Admin actions, one admin   | 300 per hour       | Every action                                                        |
-| Other changes, one student | 300 per hour       | Trips, profile and settings (create, edit, delete, pause, toggles)  |
-| Match feed and Requests    | 600 per hour       | Each read (the feed runs the matching engine)                       |
+| Rule                       | Limit               | Counts                                                              |
+| -------------------------- | ------------------- | ------------------------------------------------------------------- |
+| Login, one address + email | 8 per 15 minutes    | **Wrong passwords only.** A successful login clears it              |
+| Login, one email anywhere  | 40 per hour         | Wrong passwords only (slow, spread-out attacks)                     |
+| Login, one address         | 300 per 15 minutes  | Every attempt (floods; generous because a campus shares an address) |
+| Registration, one address  | 60 per hour         | Every attempt                                                       |
+| Code check, one address    | 300 per 15 minutes  | Every attempt (each code also allows only 5 tries)                  |
+| Resend code, one address   | 60 per hour         | Every attempt (each email also has its own cooldown and hourly cap) |
+| Request match, one student | 40 per hour         | Every request                                                       |
+| Accept / decline / cancel  | 120 per hour        | Every press                                                         |
+| Admin actions, one admin   | 300 per hour        | Every action                                                        |
+| Other changes, one student | 300 per hour        | Trips, profile and settings (create, edit, delete, pause, toggles)  |
+| Match feed and Requests    | 600 per hour        | Each read (the feed runs the matching engine)                       |
+| Forgot password, address   | 60 per hour         | Every ask                                                           |
+| Forgot password, one email | 10 per hour         | Every ask, from anywhere                                            |
+| Reset with code, address   | 300 per 15 minutes  | Every attempt (each code also allows only 5 tries)                  |
+| Health, "who am I", logout | 3000 per 15 minutes | Every request, per address (only stops floods)                      |
 
 Every limit is checked **before the request body is read**, so malformed or oversized requests are counted too. Admin routes check the administrator role first (**403** for a student, before any input is looked at), then the limit, then the body. `src/lib/security/audit.test.ts` fails CI if a route skips any of this. Place search has no API route: the browser asks OpenStreetMap directly, one search per button press.
 
@@ -56,6 +60,13 @@ On 2026-12-15 Next.js was updated to **16.5.1** and Prisma to **7.10.1**, and `n
 - **Secrets:** all 151 commits on every branch (including `ci-logs`) searched for GitHub tokens, Neon passwords (`npg_`), connection strings with passwords, SMTP and auth secrets, private keys and cloud keys. Nothing real found: only the documented throw-away local values (`postgres:postgres@127.0.0.1`, `postgres:shadow@localhost`). Old `ci-logs` history still shows the production Neon **host name** (no password).
 - **Vercel:** no variable starts with `NEXT_PUBLIC_`, so no secret can reach the browser bundle (the only `NEXT_PUBLIC_` name in the code is the public site address). Every variable is set for "Production and Preview", which means **preview deployments use the production database**; see `docs/DEPLOY.md` for moving previews to the `testing-matching` Neon branch. `NEXT_PUBLIC_APP_URL` is not set on Vercel (the code falls back safely, but set it).
 - **Neon (production branch):** 13 of 13 migrations applied, 3 real students, **no test accounts**. One role (`neondb_owner`), which the app also uses: a separate least-privilege role for the app is recommended. No IP allow-list (free plan). Password hashes are scrypt, codes and session tokens are stored hashed; no plain-text secrets in the tables.
+
+## Checked on 2026-12-15 (security pass)
+
+- **Every API route is now rate limited**, including the three that were left open before (`/api/health`, `/api/auth/me`, `/api/auth/logout`). The audit test no longer has an exception list for rate limits or for the `apiGet` wrapper.
+- Each route was read again: every non-public route gets the student from the session (never from the body), trips and matches are looked up together with the owner's id, admin routes check the role before reading input, and every body goes through a zod schema.
+- Live site probed without signing in: protected reads answer 401, writes without our origin answer 403, `/.env` and `/.git/config` are 404, and the browser JavaScript holds no connection string, Neon host or SMTP/auth secret.
+- gitleaks over all 269 commits on every branch and every pull request head found nothing; PR descriptions and comments hold no secrets either. The production Neon host name still appears in old `ci-logs` logs (no password); deleting that branch removes it.
 
 ## Not covered, on purpose or not yet
 

@@ -41,18 +41,12 @@ const RATE_LIMITED_PUBLIC = [
   "api/auth/forgot/route.ts",
   "api/auth/reset/route.ts",
 ];
-// Routes allowed to skip the apiGet wrapper (they set their own headers).
-const GET_EXEMPT = ["api/health/route.ts", "api/auth/me/route.ts"];
+// Routes allowed to skip the apiGet wrapper (none any more: health and me use it too).
+const GET_EXEMPT: string[] = [];
 
 describe("API routes", () => {
-  it("every route except health, me and logout is rate limited, before the body is read", () => {
-    const exempt = [
-      "api/health/route.ts",
-      "api/auth/me/route.ts",
-      "api/auth/logout/route.ts",
-    ];
+  it("every route is rate limited, before the body is read", () => {
     for (const f of routes) {
-      if (exempt.includes(rel(f))) continue;
       const s = src(f);
       expect(s, `${rel(f)} must call enforce()`).toMatch(/await enforce\(/);
       const body = s.indexOf("parseBody(request");
@@ -130,7 +124,7 @@ describe("API routes", () => {
   });
 
   it("the signed-in profile endpoint is never cached", () => {
-    expect(src(path.join(ROOT, "api/auth/me/route.ts"))).toMatch(/no-store/);
+    expect(src(path.join(ROOT, "api/auth/me/route.ts"))).toMatch(/apiGet\(/);
   });
 
   it("admin routes go through the admin service, which checks the role itself", () => {
