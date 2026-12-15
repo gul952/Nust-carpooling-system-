@@ -21,8 +21,8 @@ Read this first at the start of every part. Update it at the end of every part.
 | 10   | Request workflow and reveal      | ✅ Done |
 | 11   | Student dashboards               | ✅ Done |
 | 12   | Admin                            | ✅ Done |
-| 13   | Landing page and polish          | ⬜      |
-| 14   | Security, testing and launch     | ⬜      |
+| 13   | Landing page and polish          | ✅ Done |
+| 14   | Security, testing and launch     | ✅ Done |
 
 ## Part 0: Foundation (done)
 
@@ -54,7 +54,7 @@ The Prisma schema engine cannot download in the dev sandbox, so migrations are p
 1. Edit `prisma/schema.prisma`, run `npx prisma validate`, push to `main`.
 2. Dispatch **DB · Generate migration** with a snake_case name. It commits `prisma/migrations/<timestamp>_<name>/` to `main`.
 3. `git pull`, add any hand-written CHECK constraints as a further migration, extend `tests/migrations.test.ts`.
-4. Dispatch **DB · Deploy**. Read the result in `ci-logs` (`deploy-N.log`).
+4. Dispatch **DB · Deploy**. Read the result in the run's log on the Actions tab.
 
 ## Part 2: Registration and verification (done)
 

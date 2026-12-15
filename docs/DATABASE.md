@@ -36,4 +36,4 @@ Postgres on Neon (free plan, Singapore). Schema: `prisma/schema.prisma`. Migrati
 
 - Seed and migrate through the **DB · Deploy** workflow (Actions tab). Seeding is idempotent.
 - After editing the schema use **DB · Generate migration**; see `PROGRESS.md` for the full steps.
-- Read workflow output in the `ci-logs` branch (`deploy-N.log`).
+- Read workflow output in the run's log on the Actions tab (a scrubbed copy is also saved as `deploy-N.log` on a `ci-logs` branch, created when needed).

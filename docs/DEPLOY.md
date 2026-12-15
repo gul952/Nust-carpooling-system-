@@ -65,7 +65,7 @@ Gmail about 500 emails a day; Neon free 0.5 GB and it sleeps when idle (first re
 - **Missing environment variables.** `DATABASE_URL`, `AUTH_SECRET` and the SMTP variables must be set for the **Production** environment (see above). A missing value fails at request time, not at build time.
 - **Deployment limits.** Vercel Hobby allows a limited number of deployments per day. Every push to any branch counts, so avoid needless pushes.
 
-**Failed deployments for the `ci-logs` branch.** `ci-logs` only holds workflow log files (written by the DB, OSM and email workflows) and has no app, so Vercel cannot build it. It is excluded in `vercel.json` (`git.deploymentEnabled`) and by a `vercel.json` on that branch. To be certain, also set Vercel → Settings → Git → **Ignored Build Step** to _Run my Bash script_ with:
+**Failed deployments for the `ci-logs` branch.** The DB, OSM and email workflows save scrubbed copies of their logs to a `ci-logs` branch (they create it if it is missing; it was deleted after the final checks). It has no app, so Vercel cannot build it. It is excluded in `vercel.json` (`git.deploymentEnabled`) and by a `vercel.json` on that branch. To be certain, also set Vercel → Settings → Git → **Ignored Build Step** to _Run my Bash script_ with:
 
 ```
 [ "$VERCEL_GIT_COMMIT_REF" != "main" ]

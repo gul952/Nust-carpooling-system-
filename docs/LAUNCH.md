@@ -6,7 +6,7 @@ Go through it top to bottom. Items marked **owner** need the owner's accounts.
 
 - [ ] **owner:** Run the Actions workflow **DB · Deploy** so the newest migration (`add_rate_limit_bucket`) reaches Neon. Until it runs the app still works (the rate limiter lets requests through when its table is missing, and logs it), but limits are not enforced.
 - [ ] The migrations `add_rate_limit_bucket` and `add_password_reset` must both be applied. Until `add_password_reset` is, "Forgot password" cannot store a code (it fails quietly for the student).
-- [ ] After the run, read the scrubbed log on the `ci-logs` branch: it should say the migrations applied and the drift check passed.
+- [ ] After the run, read the run's log on the Actions tab: it should say the migrations applied and the drift check passed.
 
 ## 2. Vercel settings (Production environment) — **owner**
 

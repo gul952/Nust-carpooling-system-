@@ -6,8 +6,8 @@ Matches stay **anonymous until both sides accept**; then names and university em
 so the two students can agree the details.
 
 - **Live site:** <https://nust-carpooling-system-dbzr.vercel.app>
-- **Repository:** `gul952/Nust-carpooling-system-` (branches: `main` = production, `resdesign`, `ci-logs`, plus one branch per pull request)
-- **Group:** CS344 Group `<GROUP NUMBER>`: Fatima Nisar, Gulwarina Muska Saleem, Zahra Abbas
+- **Repository:** `gul952/Nust-carpooling-system-` (branches: `main` = production, `resdesign`, plus one branch per pull request)
+- **Group:** CS344: Fatima Nisar, Gulwarina Muska Saleem, Zahra Abbas
 
 | Read next                                    | What it is                                                   |
 | -------------------------------------------- | ------------------------------------------------------------ |
@@ -89,7 +89,13 @@ Registration needs a real NUST mailbox, so for demos and marking use the **15 pr
 | `event1` / `event2@carpool-test.seecs.edu.pk` | One-time event pair (Career Fair)          |
 | `new@carpool-test.seecs.edu.pk`               | Fresh account: first-time setup screen     |
 
-Shared test password: `Test-Carpool-2026!` (these are throw-away demo accounts; remove them with `docs/test-accounts/cleanup.sql`). No admin test account is shipped; put your own NUST email in `ADMIN_EMAILS`. The full "who is who" table is in [`docs/TESTING.md`](docs/TESTING.md).
+Shared test password: `Test-Carpool-2026!` (these are throw-away demo accounts; remove them with `docs/test-accounts/cleanup.sql`). No admin test account is shipped; put your own NUST email in `ADMIN_EMAILS`. To try the admin pages locally with a test account, run this once against your local database and log in again:
+
+```sql
+UPDATE "Student" SET role = 'ADMIN' WHERE email = 'event3@carpool-test.seecs.edu.pk';
+```
+
+The full "who is who" table is in [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Scripts
 
@@ -118,7 +124,7 @@ Integration tests run a real Prisma client over an in-memory Postgres (PGlite), 
 
 1. Import the GitHub repository in Vercel (framework preset Next.js; build command is `vercel-build`, which runs `prisma generate && next build`).
 2. Add the environment variables above (Project > Settings > Environment Variables). Set `NEXT_PUBLIC_APP_URL` to the Vercel address.
-3. Migrate and seed Neon from GitHub: **Actions > "DB · Deploy (migrate + seed)" > Run workflow**. It uses the `DATABASE_URL` and `DIRECT_URL` repository secrets and writes a scrubbed log to the `ci-logs` branch.
+3. Migrate and seed Neon from GitHub: **Actions > "DB · Deploy (migrate + seed)" > Run workflow**. It uses the `DATABASE_URL` and `DIRECT_URL` repository secrets. Read the result in the run's log on the Actions tab (the workflow also saves a scrubbed copy to a `ci-logs` branch, which it creates if it is missing).
 4. Check `/api/health` returns `"status":"ok"` and `"database":{"status":"ok","migrations":13,...}`. `no_tables` means the site is connected to an empty database (wrong Neon project or branch); see [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 `vercel.json` pins the function region to Singapore (`sin1`) next to the Neon database. `main` is production; every other branch gets a preview deployment. Full steps and troubleshooting: [`docs/DEPLOY.md`](docs/DEPLOY.md); go-live checklist: [`docs/LAUNCH.md`](docs/LAUNCH.md).
@@ -149,4 +155,11 @@ No passwords, API keys, tokens or connection strings are stored in this reposito
 
 Map data attribution: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL. The attribution is kept visible wherever a map is shown.
 
-AI tools were used for learning and debugging; every team member can explain the submitted code.
+## Use of AI tools
+
+We used an AI coding assistant (Claude, by Anthropic) while building this project, to help write and debug code, tests and documentation. This is visible in the history and we have left it as it is:
+
+- 12 commits show **Claude** as the author, including the one that added this section. They include the step sidebar and first-time tour, the final UX pass (menu badges, live requests, undo, contact, fare and match filters), the sidebar refresh fixes, the Show button on password fields, rate limits on the last three open routes, the `.env.local` fix for migrations and the seed, and documentation and performance updates.
+- Other commits that the assistant helped with end in a `Co-Authored-By: Claude` line.
+
+Every change was checked with the unit, integration and browser tests in this repository and by hand in the browser before it was merged. Each team member is responsible for being able to explain the code that was submitted.

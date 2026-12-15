@@ -57,7 +57,7 @@ On 2026-12-15 Next.js was updated to **16.5.1** and Prisma to **7.10.1**, and `n
 
 ## Checked on 2026-12-15 (prompt 1 review)
 
-- **Secrets:** all 151 commits on every branch (including `ci-logs`) searched for GitHub tokens, Neon passwords (`npg_`), connection strings with passwords, SMTP and auth secrets, private keys and cloud keys. Nothing real found: only the documented throw-away local values (`postgres:postgres@127.0.0.1`, `postgres:shadow@localhost`). Old `ci-logs` history still shows the production Neon **host name** (no password).
+- **Secrets:** all 151 commits on every branch (including the `ci-logs` log branch, since deleted) searched for GitHub tokens, Neon passwords (`npg_`), connection strings with passwords, SMTP and auth secrets, private keys and cloud keys. Nothing real found: only the documented throw-away local values (`postgres:postgres@127.0.0.1`, `postgres:shadow@localhost`).
 - **Vercel:** no variable starts with `NEXT_PUBLIC_`, so no secret can reach the browser bundle (the only `NEXT_PUBLIC_` name in the code is the public site address). Every variable is set for "Production and Preview", which means **preview deployments use the production database**; see `docs/DEPLOY.md` for moving previews to the `testing-matching` Neon branch. `NEXT_PUBLIC_APP_URL` is not set on Vercel (the code falls back safely, but set it).
 - **Neon (production branch):** 13 of 13 migrations applied, 3 real students, **no test accounts**. One role (`neondb_owner`), which the app also uses: a separate least-privilege role for the app is recommended. No IP allow-list (free plan). Password hashes are scrypt, codes and session tokens are stored hashed; no plain-text secrets in the tables.
 
@@ -66,7 +66,7 @@ On 2026-12-15 Next.js was updated to **16.5.1** and Prisma to **7.10.1**, and `n
 - **Every API route is now rate limited**, including the three that were left open before (`/api/health`, `/api/auth/me`, `/api/auth/logout`). The audit test no longer has an exception list for rate limits or for the `apiGet` wrapper.
 - Each route was read again: every non-public route gets the student from the session (never from the body), trips and matches are looked up together with the owner's id, admin routes check the role before reading input, and every body goes through a zod schema.
 - Live site probed without signing in: protected reads answer 401, writes without our origin answer 403, `/.env` and `/.git/config` are 404, and the browser JavaScript holds no connection string, Neon host or SMTP/auth secret.
-- gitleaks over all 269 commits on every branch and every pull request head found nothing; PR descriptions and comments hold no secrets either. The production Neon host name still appears in old `ci-logs` logs (no password); deleting that branch removes it.
+- gitleaks over all 269 commits on every branch and every pull request head found nothing; PR descriptions and comments hold no secrets either. The production Neon host name appeared in old logs on the `ci-logs` branch (no password); that branch has since been deleted.
 
 ## Not covered, on purpose or not yet
 
