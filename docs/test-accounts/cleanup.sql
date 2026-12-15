@@ -9,6 +9,11 @@
 
 BEGIN;
 
+-- Audit rows written BY a test account (only possible if one was made an administrator while
+-- testing) would otherwise block the delete below. Actions done TO test accounts are kept.
+DELETE FROM "AdminAction" WHERE "adminId" IN
+  (SELECT "id" FROM "Student" WHERE "email" LIKE '%@carpool-test.seecs.edu.pk');
+
 DELETE FROM "Student" WHERE "email" LIKE '%@carpool-test.seecs.edu.pk';
 
 COMMIT;
