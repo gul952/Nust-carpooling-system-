@@ -44,7 +44,12 @@ export async function signedIn(
   browser: Browser,
   baseURL: string,
   local: string,
-  options: { motion?: "on" | "off"; viewport?: { width: number; height: number } } = {},
+  options: {
+    motion?: "on" | "off";
+    viewport?: { width: number; height: number };
+    /** Let the first-visit guided tour appear. Off by default so it does not cover other tests. */
+    tour?: boolean;
+  } = {},
 ): Promise<Person> {
   const context = await browser.newContext({
     baseURL,
@@ -63,6 +68,18 @@ export async function signedIn(
     headers: { Origin: new URL(baseURL).origin },
   });
   expect(res.ok(), `log in as ${local}`).toBe(true);
+  if (!options.tour) {
+    // Mark the tour as already seen for this account, the same way the site remembers it.
+    const me = await context.request.get("/api/auth/me");
+    const { student } = (await me.json()) as { student: { id: string } };
+    await context.addInitScript((id) => {
+      try {
+        localStorage.setItem(`nc-tour-done:${id}`, "1");
+      } catch {
+        /* private mode */
+      }
+    }, student.id);
+  }
   return { context, page: await context.newPage() };
 }
 

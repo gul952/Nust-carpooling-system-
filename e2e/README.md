@@ -48,13 +48,14 @@ queries that arrive at the same moment. Neon (real Postgres) does not have that 
 
 ## What is covered
 
-| File                | Checks                                                                                                                                                                                         |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `layout.spec.ts`    | Log in shows only the form; no footer bar; animation on = blurred map behind a large window and the car drives between stops; animation off = a plain site that never downloads the map; phone |
-| `profile.spec.ts`   | First-time setup saves the animation choice on the account; switching Either to Offer hides the rider side everywhere, after a warning that names what gets withdrawn                          |
-| `matching.spec.ts`  | What each test account sees on Matches (and why the others see nothing); request, accept, cancel; Withdraw on both sides and Decline on one; a full ride; Refresh                              |
-| `declutter.spec.ts` | "Why this match" is closed until opened; Edit menu; a trip with a confirmed carpool cannot be deleted and says why; one tab per side with a count of what needs an answer                      |
-| `health.spec.ts`    | Every public and signed-in page, with animation on and off, loads without a console error or warning and without a failed or error response                                                    |
+| File                | Checks                                                                                                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `layout.spec.ts`    | Log in shows only the form; no footer bar; animation on = blurred map behind a large window and the car drives between stops; animation off = a plain site that never downloads the map; phone                                              |
+| `profile.spec.ts`   | First-time setup saves the animation choice on the account; switching Either to Offer hides the rider side everywhere, after a warning that names what gets withdrawn                                                                       |
+| `matching.spec.ts`  | What each test account sees on Matches (and why the others see nothing); request, accept, cancel; Withdraw on both sides and Decline on one; a full ride; Refresh                                                                           |
+| `declutter.spec.ts` | "Why this match" is closed until opened; Edit menu; a trip with a confirmed carpool cannot be deleted and says why; one tab per side with a count of what needs an answer                                                                   |
+| `journey.spec.ts`   | Step sidebar on the left with the current step highlighted, locked steps for a new student, tab bar on phones; first-visit tour appears once, can be skipped, walks through every step, replays from Profile, and waits until setup is done |
+| `health.spec.ts`    | Every public and signed-in page, with animation on and off, loads without a console error or warning and without a failed or error response                                                                                                 |
 
 ## Writing more
 

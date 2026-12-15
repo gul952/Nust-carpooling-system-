@@ -18,8 +18,9 @@ test("bug 1: Welcome keeps a signed-in student signed in, after refresh and back
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  // Click "Welcome" in the route menu (it goes to the home page).
-  await header(page)
+  // Click "Welcome" in the step sidebar (it goes to the home page).
+  await page
+    .locator("nav.stepbar")
     .getByRole("link", { name: /Welcome/ })
     .click();
   await expect(page).toHaveURL(/\/$/);

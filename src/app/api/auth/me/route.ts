@@ -9,6 +9,10 @@ export const GET = apiGet(async (request) => {
   await enforce(getDb(), RULES.openIp, clientIp(request));
   const s = await getCurrentStudent();
   if (!s) return jsonError(401, "UNAUTHENTICATED", "Not signed in.");
+  // How far along the journey the student is, for the step sidebar (which steps are open yet).
+  const finishedTrips = await getDb().trip.count({
+    where: { studentId: s.id, status: { not: "DRAFT" } },
+  });
   // Own profile only; never exposes password hash or internal fields.
   return Response.json({
     ok: true,
@@ -25,5 +29,6 @@ export const GET = apiGet(async (request) => {
       accountStatus: s.accountStatus,
       emailVerified: true,
     },
+    progress: { hasMode: s.mode !== null, finishedTrips },
   });
 });

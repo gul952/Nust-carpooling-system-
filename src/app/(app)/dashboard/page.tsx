@@ -103,6 +103,7 @@ async function DashboardContent() {
       {/* One quiet strip for the two settings people change, instead of two big cards. */}
       <section
         aria-label="Your settings"
+        data-tour="dashboard-settings"
         className="border-border bg-background/60 mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 rounded-md border px-4 py-3"
       >
         <AvailabilityToggle compact initialActive={student.accountStatus === "ACTIVE"} />
