@@ -51,6 +51,41 @@ test.describe("step sidebar", () => {
     await context.close();
   });
 
+  test("finishing setup opens My trips in the sidebar without reloading", async ({
+    browser,
+    baseURL,
+  }) => {
+    const { context, page } = await signedIn(browser, baseURL!, "new");
+    await page.goto("/dashboard");
+    const side = page.locator("nav.stepbar");
+    await expect(side.getByRole("link", { name: /My trips/ })).toHaveCount(0);
+    await content(page).getByText("Find a ride").first().click();
+    await content(page).getByRole("button", { name: "Continue" }).click();
+    await expect(side.getByRole("link", { name: /My trips/ })).toBeVisible();
+    // Matches still waits for a finished trip.
+    await expect(side.getByText("Add a trip first").first()).toBeVisible();
+    await context.close();
+  });
+
+  test("Save and continue on a new trip goes on to Locations, and the fare note fits the rider", async ({
+    browser,
+    baseURL,
+  }) => {
+    const { context, page } = await signedIn(browser, baseURL!, "rider2");
+    await page.goto("/trips/new");
+    const main = content(page);
+    await main.getByLabel("Monday").check();
+    const times = main.locator('input[type="time"]');
+    await times.nth(0).fill("08:00");
+    await times.nth(1).fill("16:30");
+    await main.getByRole("button", { name: "Save and continue" }).click();
+    await expect(page).toHaveURL(/\/trips\/[^/]+\/locations$/);
+    await page.goto(page.url().replace(/locations$/, "vehicle"));
+    await expect(content(page).getByText("What you would pay per ride.")).toBeVisible();
+    await expect(content(page).getByText(/willing to receive/)).toHaveCount(0);
+    await context.close();
+  });
+
   test("phones keep the bottom tab bar and hide the sidebar", async ({
     browser,
     baseURL,

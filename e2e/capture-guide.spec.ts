@@ -266,12 +266,7 @@ test("adding a trip, from the first form to Activate", async ({ browser, baseURL
   ]);
   await page.getByRole("button", { name: "Save and continue" }).click();
 
-  // A new trip is a draft with a checklist; the Locations link continues it.
-  await expect(page).toHaveURL(/\/trips$/);
-  await content(page)
-    .getByRole("link", { name: /Locations/ })
-    .first()
-    .click();
+  // Save and continue goes straight on to step 2, Locations.
   await expect(page).toHaveURL(/\/locations$/);
   await page.locator("#sector").selectOption({ label: "G-13/1" });
   await page.locator("#extra").fill("g13/2");

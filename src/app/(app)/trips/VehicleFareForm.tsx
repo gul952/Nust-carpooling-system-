@@ -6,7 +6,7 @@ import { Alert, Button, Choice, Field, Input } from "@/components/ui";
 import { postJson, putJson } from "@/lib/api-client";
 import {
   FARE_PRIVACY_NOTE,
-  FARE_UNIT_NOTE,
+  fareUnitNote,
   MAX_CAR_SEATS,
   formatFareRange,
   makeVehicleFareSchema,
@@ -210,7 +210,7 @@ export function VehicleFareForm({ tripId, role, initial, canActivate, live }: Pr
             {copy.fareTitle}
           </h2>
           <p className="text-muted text-sm">{copy.fareHelp}</p>
-          <p className="text-muted text-xs">{FARE_UNIT_NOTE}</p>
+          <p className="text-muted text-xs">{fareUnitNote(role)}</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label={copy.minLabel} htmlFor="fare-min">

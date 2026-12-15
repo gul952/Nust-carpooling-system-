@@ -125,10 +125,14 @@ export function TripForm({
       }
     }
     setBusy(false);
-    if (res.ok) {
-      router.push("/trips");
-      router.refresh();
-    } else setProblems([res.error.message]);
+    if (!res.ok) {
+      setProblems([res.error.message]);
+      return;
+    }
+    // A new trip carries straight on to step 2 (Locations), as "Save and continue" says.
+    const newId = !tripId ? (res.data as { id?: string }).id : undefined;
+    router.push(newId ? `/trips/${newId}/locations` : "/trips");
+    router.refresh();
   }
 
   return (
