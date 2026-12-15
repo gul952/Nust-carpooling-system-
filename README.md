@@ -108,8 +108,8 @@ Shared test password: `Test-Carpool-2026!` (these are throw-away demo accounts; 
 ## Testing
 
 ```bash
-npm test          # 47 test files, 745 tests (matching engine, auth, requests, privacy, admin, migrations, security audit, health check)
-npm run e2e       # 53 browser tests (+4 screenshot-capture specs skipped unless GUIDE=1): log in, sessions, match, request, accept, races for the last seat, admin pairing, error statuses, phone layout
+npm test          # 50 test files, 764 tests (matching engine, auth, requests, privacy, admin, migrations, security audit, health check)
+npm run e2e       # 68 browser tests (+4 screenshot-capture specs skipped unless GUIDE=1): log in, sessions, match, request, accept, races for the last seat, admin pairing, error statuses, phone layout
 ```
 
 Integration tests run a real Prisma client over an in-memory Postgres (PGlite), so no external database is needed. CI (`.github/workflows/ci.yml`) runs format check, typecheck, lint, tests and build on every push and pull request.
