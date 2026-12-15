@@ -6,6 +6,7 @@ import { ActionMenu, menuItem } from "@/components/ActionMenu";
 import { Tabs } from "@/components/Tabs";
 import { TripStatusButton } from "@/components/TripStatusButton";
 import {
+  Alert,
   CheckIcon,
   Chip,
   Disclosure,
@@ -180,7 +181,7 @@ function TripCard({ t, n }: { t: Trip; n: number | undefined }) {
               {" · "}
             </span>
             Fare {formatFareRange(t.fareMin, t.fareMax)}
-            <span className="text-muted"> (only you can see this)</span>
+            <span className="text-muted"> (shown only to students you both accept)</span>
           </p>
         )}
       </Disclosure>
@@ -207,6 +208,12 @@ async function TripsContent() {
   // Trips on a side the profile switched off are kept, but not listed or matched.
   const trips = all.filter((t) => modeAllows(student.mode, t.role));
   const hidden = all.length - trips.length;
+  // With one trip its own card already says "Ready to activate"; with several, a finished draft is
+  // easy to miss (it may even be on the other tab), so it is also called out at the top.
+  const ready =
+    trips.length > 1
+      ? trips.filter((t) => t.status === "DRAFT" && tripMissingSteps(t).length === 0)
+      : [];
   const offers = trips.filter((t) => t.role === "OFFER");
   const finds = trips.filter((t) => t.role === "FIND");
 
@@ -235,6 +242,30 @@ async function TripsContent() {
           </Link>{" "}
           to see {hidden === 1 ? "it" : "them"} again.
         </p>
+      )}
+
+      {ready.length > 0 && (
+        <div className="mt-4" data-testid="ready-to-activate">
+          <Alert tone="warning">
+            <p className="font-semibold">
+              {ready.length === 1
+                ? "One trip is finished but not live yet."
+                : `${ready.length} trips are finished but not live yet.`}{" "}
+              Nobody can match with a trip until it is activated.
+            </p>
+            <ul className="mt-2 flex flex-col gap-2">
+              {ready.map((t) => (
+                <li key={t.id} className="flex flex-wrap items-center gap-3">
+                  <span>
+                    {numbers.get(t.id) ? `Trip ${numbers.get(t.id)}: ` : ""}
+                    {t.tripType === "ONE_TIME" ? t.eventName : "Regular commute"}
+                  </span>
+                  <TripStatusButton tripId={t.id} status={t.status} />
+                </li>
+              ))}
+            </ul>
+          </Alert>
+        </div>
       )}
 
       {trips.length === 0 ? (

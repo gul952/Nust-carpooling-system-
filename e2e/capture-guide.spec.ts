@@ -315,7 +315,7 @@ test("adding a trip, from the first form to Activate", async ({ browser, baseURL
     },
     { at: page.getByRole("button", { name: "Save and activate trip" }) },
   ]);
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save only" }).click();
 
   // The trips list, with the new draft waiting to be activated
   await expect(page).toHaveURL(/\/trips$/);

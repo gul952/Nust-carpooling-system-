@@ -45,6 +45,8 @@ export const RULES = {
    * whole campus can share one address and "who am I" runs on page loads; it only stops floods.
    */
   openIp: { name: "open-ip", max: 3000, windowSeconds: 15 * MIN },
+  /** The menu's unread numbers, read about once a minute while a page is open. */
+  navCounts: { name: "nav-counts", max: 600, windowSeconds: HOUR },
 } satisfies Record<string, Rule>;
 
 export type Verdict = { allowed: boolean; count: number; retryAfterSeconds: number };

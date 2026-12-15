@@ -245,6 +245,16 @@ Also done, in the same round: the ranking screen (first setup and profile), the 
 - **Security:** limits on every write and on the match feed, limits before parsing, admin 403 before input (decision 155); Next.js 16.5.1, Prisma 7.10.1, cross-spawn patched; secrets scan of all branches clean.
 - **Tests:** 745 unit and integration tests, 53 browser tests (16 new: bugs 1 and 2, and multi-user matching).
 
+## Final-stage UX pass (2026-12-15, branch `ux-improvements`)
+
+- Unread numbers on the phone menu for requests waiting for a reply and new matches (desktop menu follows with the step sidebar).
+- Requests and Matches notice changes made by other students and offer "Show it".
+- Undo for Decline and Withdraw (decision 157).
+- After both accept: the email opens already written, a Copy email button, and the other student's fare range (decision 156).
+- Sort and filter on Matches (best, new first, days in common; strength, vehicle, partial).
+- "Save and activate trip" on whichever step finishes a draft, and a notice on My trips for finished drafts.
+- Tests: 760 unit and integration tests and 58 browser tests pass, 4 skipped as before (5 new in `e2e/ux-improvements.spec.ts`).
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, after the owner has checked the redesigned `redesign` branch on a Vercel preview and merged it.

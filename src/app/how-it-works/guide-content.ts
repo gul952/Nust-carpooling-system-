@@ -137,8 +137,8 @@ export const GUIDE_STEPS: GuideStep[] = [
         alt: "The vehicle and fare page.",
         notes: [
           "Car or motorbike. Drivers also set the seats they can offer.",
-          "Your fare range. It stays private: nobody sees it, and two trips are only matched when the ranges overlap or are within Rs 50 of each other.",
-          "Save and activate trip makes the trip live straight away. Or press Save to keep it as a draft and activate it later.",
+          "Your fare range. Anonymous cards never show it, and two trips are only matched when the ranges overlap or are within Rs 50 of each other. Once you both accept, you each see the other's range.",
+          "Save and activate trip makes the trip live straight away (Enter does the same). Or press Save only to keep it as a draft and activate it later.",
         ],
       },
     ],
@@ -212,7 +212,7 @@ export const GUIDE_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "Who can see my fare, my name or my exact location?",
-    a: "Nobody before you both accept. Cards show a department, batch, general area and times. Your fare is never shown to anyone, and an exact pin is shown only as a general area such as “Near G-13”.",
+    a: "Nobody before you both accept. Cards show a department, batch, general area and times. Your fare is shown only to a student you have both accepted, and an exact pin is shown only as a general area such as “Near G-13”.",
   },
   {
     q: "What does a partial match mean?",

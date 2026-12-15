@@ -334,7 +334,7 @@ describe("what each student sees before both accept", () => {
 });
 
 describe("after both accept", () => {
-  it("confirms the carpool and reveals name, email and exact times, but never fares, pins or custom place names", async () => {
+  it("confirms the carpool and reveals name, email, exact times and the fare range, but never pins or custom place names", async () => {
     const { provider, seeker, pTrip, sTrip } = await pair();
     await requestMatch(tdb.prisma, seeker, sTrip, pTrip);
     const [m] = await rowsFor(seeker.id);
@@ -361,10 +361,23 @@ describe("after both accept", () => {
       email: "alice.bscs24seecs@seecs.edu.pk",
     });
     for (const item of [forProvider, forSeeker]) {
-      const json = JSON.stringify(item);
+      if (!item.other.revealed) throw new Error("not revealed");
+      // Once both accept, each sees the other's fare range (and only that) to agree a price.
+      const fare = item.other.profile.trip.fare;
+      expect(fare).not.toBeNull();
+      expect(fare!.min).toBeLessThanOrEqual(fare!.max);
+      const json = JSON.stringify({
+        ...item,
+        other: {
+          ...item.other,
+          profile: {
+            ...item.other.profile,
+            trip: { ...item.other.profile.trip, fare: null },
+          },
+        },
+      });
       expect(json).not.toContain(SECRET_LABEL);
       expect(json).not.toMatch(PRIVATE_NUMBERS);
-      expect(json.toLowerCase()).not.toContain("fare");
       // Nothing is left to confirm: the second accept did it.
       expect(item.actions.confirm).toBe(false);
       expect(item.actions.cancel).toBe(true);

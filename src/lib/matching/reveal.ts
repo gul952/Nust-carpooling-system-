@@ -23,8 +23,9 @@ import {
 
 /**
  * What a matched student may see about the other student, listed field by field. Names, the
- * university email, department, batch, degree and the trip's EXACT times are shown now. Fares,
- * map pins and custom place names stay private (the exact pickup point is agreed by email).
+ * university email, department, batch, degree, the trip's EXACT times and its fare range are shown
+ * now, so the two can agree a price quickly. Map pins and custom place names stay private (the
+ * exact pickup point is agreed by email).
  */
 export type RevealedProfile = {
   name: string;
@@ -44,6 +45,8 @@ export type RevealedProfile = {
       preference: string | null;
       seatsAvailable: number | null;
     };
+    /** The other student's fare range in PKR, shown only after both accept. */
+    fare: { min: number; max: number } | null;
   };
 };
 
@@ -163,6 +166,10 @@ export async function listMyMatches(
               preference: theirs.vehiclePreference,
               seatsAvailable: theirs.role === "OFFER" ? theirs.seatsAvailable : null,
             },
+            fare:
+              theirs.fareMin !== null && theirs.fareMax !== null
+                ? { min: theirs.fareMin, max: theirs.fareMax }
+                : null,
           },
         },
       };

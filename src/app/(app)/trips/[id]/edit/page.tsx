@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { PageHeader, Steps } from "@/components/ui";
 import { getCurrentStudent } from "@/lib/auth/session-cookie";
 import { getDb } from "@/lib/db";
+import { tripMissingSteps } from "@/lib/trips/completeness";
 import { formStateFromTrip } from "@/lib/trips/form";
 import { TripError, getOwnedTrip } from "@/lib/trips/service";
 import { TripForm } from "../../TripForm";
@@ -47,6 +48,9 @@ async function Content({ params }: { params: PageProps<"/trips/[id]/edit">["para
       canChooseRole={student.mode === "EITHER" && trip.status === "DRAFT"}
       defaultRole={trip.role}
       initial={formStateFromTrip(trip)}
+      canActivate={
+        trip.status === "DRAFT" && tripMissingSteps(trip).every((s) => s === "SCHEDULE")
+      }
     />
   );
 }

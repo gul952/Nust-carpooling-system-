@@ -289,8 +289,9 @@ describe("plan section 59: the regular commute, from sign-up to a confirmed carp
       email: "alice.bscs24seecs@seecs.edu.pk",
     });
     expect(forAlice.other.profile.trip.schedule.join(" ")).toContain("8:15 AM");
-    // The exact pickup point and the fare are left to the students: not in the profile.
-    expect(JSON.stringify([forAlice, forSara]).toLowerCase()).not.toContain("fare");
+    // Each now sees the other's fare range, to agree a price; the exact pickup point stays private.
+    expect(forAlice.other.profile.trip.fare).toEqual({ min: 350, max: 450 });
+    expect(forSara.other.profile.trip.fare).toEqual({ min: 400, max: 500 });
     expect(await seatsOf(aliceTrip)).toBe(1);
     // Her ride still has a seat, so it can serve another suitable passenger (plan section 22).
     const other = await signUp("Hina Ali", "hina.bscs24seecs@seecs.edu.pk", "FEMALE");

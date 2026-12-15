@@ -110,6 +110,6 @@ export function vehicleFareCopy(role: Side) {
 }
 
 export const FARE_PRIVACY_NOTE =
-  "Only you can see this. Other students never see your fare. We only use it to check that your ranges overlap.";
+  "Anonymous cards never show your fare; we use it to check that your ranges overlap. Once you and another student both accept, you each see the other's range so you can agree a price.";
 export const FARE_UNIT_NOTE =
   "What you will pay (or are willing to receive). Enter your lowest and your highest.";

@@ -9,7 +9,7 @@ import { PlacePicker } from "@/components/PlacePicker";
 import { PlaceSearch } from "@/components/PlaceSearch";
 import { NUST_CENTER } from "@/config/app";
 import { inServiceArea, type LatLng } from "@/lib/geo";
-import { putJson } from "@/lib/api-client";
+import { postJson, putJson } from "@/lib/api-client";
 import { campusCopy, homeCopy } from "@/lib/trips/location-copy";
 import {
   MIN_RADIUS_M,
@@ -38,12 +38,21 @@ type Props = {
   direction: Direction;
   places: PlaceOption[];
   initial: LocationsFormState;
+  /** A draft whose other steps are done: saving this step can also make it live. */
+  canActivate?: boolean;
 };
 
 const natural = (a: PlaceOption, b: PlaceOption) =>
   a.name.localeCompare(b.name, undefined, { numeric: true });
 
-export function LocationsForm({ tripId, role, direction, places, initial }: Props) {
+export function LocationsForm({
+  tripId,
+  role,
+  direction,
+  places,
+  initial,
+  canActivate = false,
+}: Props) {
   const router = useRouter();
   const [s, setS] = useState<LocationsFormState>(initial);
   const [q, setQ] = useState("");
@@ -124,7 +133,7 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
     );
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent, activate = canActivate) {
     e.preventDefault();
     setProblems([]);
     const loose: string[] = [];
@@ -148,11 +157,25 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
     }
     setBusy(true);
     const res = await putJson(`/api/trips/${tripId}/locations`, payload);
-    setBusy(false);
-    if (res.ok) {
+    if (!res.ok) {
+      setBusy(false);
+      setProblems([res.error.message]);
+      return;
+    }
+    if (activate) {
+      // This was the last step missing: make the trip live straight away.
+      const live = await postJson(`/api/trips/${tripId}/status`, { status: "ACTIVE" });
+      setBusy(false);
+      if (!live.ok) {
+        setProblems([live.error.message]);
+        return;
+      }
+      router.push("/trips");
+    } else {
+      setBusy(false);
       router.push(`/trips/${tripId}/vehicle`);
-      router.refresh();
-    } else setProblems([res.error.message]);
+    }
+    router.refresh();
   }
 
   const aroundLabel =
@@ -343,8 +366,22 @@ export function LocationsForm({ tripId, role, direction, places, initial }: Prop
         <Button type="button" variant="secondary" onClick={() => router.push("/trips")}>
           Skip for now
         </Button>
+        {canActivate && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={busy}
+            onClick={(e) => void submit(e, false)}
+          >
+            Save only
+          </Button>
+        )}
         <Button type="submit" disabled={busy} className="flex-1">
-          {busy ? "Saving…" : "Save and continue"}
+          {busy
+            ? "Saving…"
+            : canActivate
+              ? "Save and activate trip"
+              : "Save and continue"}
         </Button>
       </div>
     </form>

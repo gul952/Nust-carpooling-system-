@@ -45,8 +45,8 @@ Only the recipient declines; **either student can withdraw** an open request or 
 
 ## What is revealed
 
-Before both accept: the anonymous card from Part 9 and nothing else. After: name, university email (with a "contact via university email" link), department, batch, degree level, trip type, direction, the **exact** times, the general areas, vehicle and seats.
-**Never shown, even after reveal:** fares, map pins, custom place names. The exact pickup point and the fare are agreed by email (plan sections 41 and 42).
+Before both accept: the anonymous card from Part 9 and nothing else. After: name, university email (with a "contact via university email" button that opens an already written email, and a "Copy email" button), department, batch, degree level, trip type, direction, the **exact** times, the general areas, vehicle and seats, and the other student's **fare range** (added in the final UX pass so the price talk starts from real numbers).
+**Never shown, even after reveal:** map pins, custom place names. The exact pickup point is agreed by email (plan section 41).
 
 ## Emails (Gmail allows about 500 a day)
 

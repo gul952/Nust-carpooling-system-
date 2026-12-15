@@ -27,6 +27,8 @@ type Props = {
   defaultRole: "OFFER" | "FIND";
   tripId?: string;
   initial?: TripFormState;
+  /** Editing a draft whose other steps are done: saving can also make it live. */
+  canActivate?: boolean;
 };
 
 const parseFlex = (v: string): Flex => (v === "ANY" ? "ANY" : Number(v));
@@ -72,7 +74,13 @@ function TimeFlex({
   );
 }
 
-export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props) {
+export function TripForm({
+  canChooseRole,
+  defaultRole,
+  tripId,
+  initial,
+  canActivate = false,
+}: Props) {
   const router = useRouter();
   const [s, setS] = useState<TripFormState>(initial ?? emptyFormState(defaultRole));
   const [busy, setBusy] = useState(false);
@@ -95,7 +103,7 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
     });
   }
 
-  async function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent, activate = canActivate) {
     e.preventDefault();
     setProblems([]);
     const payload = stateToPayload(s);
@@ -108,6 +116,14 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
     const res = tripId
       ? await putJson(`/api/trips/${tripId}`, payload)
       : await postJson("/api/trips", payload);
+    if (res.ok && activate && tripId) {
+      const live = await postJson(`/api/trips/${tripId}/status`, { status: "ACTIVE" });
+      if (!live.ok) {
+        setBusy(false);
+        setProblems([live.error.message]);
+        return;
+      }
+    }
     setBusy(false);
     if (res.ok) {
       router.push("/trips");
@@ -283,8 +299,22 @@ export function TripForm({ canChooseRole, defaultRole, tripId, initial }: Props)
         <Button type="button" variant="secondary" onClick={() => router.push("/trips")}>
           Cancel
         </Button>
+        {canActivate && (
+          <Button
+            type="button"
+            variant="secondary"
+            disabled={busy}
+            onClick={(e) => void submit(e, false)}
+          >
+            Save only
+          </Button>
+        )}
         <Button type="submit" disabled={busy} className="flex-1">
-          {busy ? "Saving…" : "Save and continue"}
+          {busy
+            ? "Saving…"
+            : canActivate
+              ? "Save and activate trip"
+              : "Save and continue"}
         </Button>
       </div>
     </form>
