@@ -1,51 +1,77 @@
 # Performance and accessibility
 
-Lighthouse 13.6.0 on Google Chrome 158 (headless), run against a **production build served locally** (`next build && next start`, because the sandbox that ran the audit could not reach the public Vercel address). Categories: Performance, Accessibility, Best Practices, SEO. Mobile uses Lighthouse's default simulated slow-4G / 4x CPU slowdown; desktop uses its desktop profile. Each figure below is the **median of 3 runs**, original code against modified code, on the same machine.
+All figures were measured on **15 December 2026** with **Lighthouse 13.8.0** (command line) in headless **Chrome 158**, all four categories. Mobile uses Lighthouse's default profile (simulated slow 4G, 4× CPU slowdown); desktop uses `--preset=desktop`. Every page was run **three times** and the **median** is reported (the three performance scores are shown in brackets).
 
-## How to repeat the audit (3 steps, Chrome DevTools)
+## 1. Live site (final deployed version)
 
-1. Open the live site in Chrome (Incognito, extensions off), press **F12**, open the **Lighthouse** tab.
-2. Choose **Mobile** (then repeat with **Desktop**), tick all four categories, press **Analyze page load**.
-3. Repeat for `/`, `/how-it-works`, `/login`, `/register`, `/forgot-password`; run each three times and keep the median.
+Target: https://nust-carpooling-system-dbzr.vercel.app, production deployment of commit `ded93db` (pull request #4 merged).
 
-Command-line equivalent: `npm i -g lighthouse && lighthouse https://nust-carpooling-system-dbzr.vercel.app/ --view`.
+| Page               | Device  | Performance (3 runs) | Accessibility | Best Practices | SEO | Total blocking time (ms) | Largest Contentful Paint |
+| ------------------ | ------- | -------------------- | ------------- | -------------- | --- | ------------------------ | ------------------------ |
+| `/`                | Mobile  | 80 (76, 80, 81)      | 100           | 100            | 100 | 889                      | 0.93 s                   |
+| `/`                | Desktop | 97 (98, 97, 97)      | 100           | 100            | 100 | 139                      | 0.27 s                   |
+| `/how-it-works`    | Mobile  | 79 (79, 81, 78)      | 100           | 100            | 100 | 902                      | 1.07 s                   |
+| `/how-it-works`    | Desktop | 97 (97, 96, 97)      | 100           | 100            | 100 | 140                      | 0.40 s                   |
+| `/login`           | Mobile  | 80 (78, 81, 80)      | 100           | 100            | 100 | 872                      | 0.93 s                   |
+| `/login`           | Desktop | 97 (97, 97, 98)      | 100           | 100            | 100 | 142                      | 0.27 s                   |
+| `/register`        | Mobile  | 81 (81, 80, 83)      | 100           | 100            | 100 | 784                      | 0.93 s                   |
+| `/register`        | Desktop | 97 (97, 97, 97)      | 100           | 100            | 100 | 149                      | 0.27 s                   |
+| `/forgot-password` | Mobile  | 81 (81, 82, 81)      | 100           | 100            | 100 | 758                      | 0.92 s                   |
+| `/forgot-password` | Desktop | 96 (98, 93, 96)      | 100           | 100            | 100 | 160                      | 0.25 s                   |
 
-## Results (public pages, median of 3)
+**Summary:** desktop performance **96 to 97**, mobile performance **79 to 81**; Accessibility, Best Practices and SEO **100** on all five public pages on both devices. Cumulative Layout Shift is 0 everywhere.
 
-| Page               | Device  | Performance before → after | Accessibility | Best Practices | SEO | Total blocking time (ms) before → after |
-| ------------------ | ------- | -------------------------- | ------------- | -------------- | --- | --------------------------------------- |
-| `/`                | Mobile  | 75 → 77                    | 100           | 100            | 100 | 1426 → 1070                             |
-| `/how-it-works`    | Mobile  | 77 → 76                    | 100           | 100            | 100 | 1082 → 1242                             |
-| `/login`           | Mobile  | 74 → 78                    | 100           | 100            | 100 | 1439 → 1034                             |
-| `/register`        | Mobile  | 78 → 79                    | 100           | 100            | 100 | 1044 → 947                              |
-| `/forgot-password` | Mobile  | 75 → 76                    | 100           | 100            | 100 | 1288 → 1173                             |
-| `/`                | Desktop | 93 → 94                    | 100           | 100            | 100 | 220 → 194                               |
-| `/how-it-works`    | Desktop | 92 → 94                    | 100           | 100            | 100 | 215 → 199                               |
-| `/login`           | Desktop | 95 → 94                    | 100           | 100            | 100 | 186 → 198                               |
-| `/register`        | Desktop | 96 → 95                    | 100           | 100            | 100 | 165 → 179                               |
-| `/forgot-password` | Desktop | 92 → 93                    | 100           | 100            | 100 | 224 → 211                               |
+## 2. Before and after the improvements (same machine)
 
-Page weight fell by about 40 KB on every page (for example `/` 700 KB → 660 KB). Largest Contentful Paint was already 0.8 s on mobile and 0.2 s on desktop, and Cumulative Layout Shift was 0 everywhere.
+To check the improvement claims, the final code (`ded93db`) was compared with the same code with the two map changes reverted (`public/nust-map.svg` and `src/components/stage/MapStage.tsx` as they were before pull request #3). Both were built with `next build` and served locally with `next start` on the same machine, one at a time, three runs per page. An earlier "before" build of the original commit (Next.js 16.4.1) could not be used because Next.js now refuses to build that version ("affected by a known security vulnerability").
 
-## In plain language
+| Page               | Device  | Performance before → after | Total blocking time (ms) before → after | Page weight (KB) before → after |
+| ------------------ | ------- | -------------------------- | --------------------------------------- | ------------------------------- |
+| `/`                | Mobile  | 79 → 81                    | 942 → 802                               | 700 → 620                       |
+| `/how-it-works`    | Mobile  | 79 → 80                    | 896 → 877                               | 817 → 751                       |
+| `/login`           | Mobile  | 80 → 81                    | 895 → 800                               | 695 → 629                       |
+| `/register`        | Mobile  | 80 → 81                    | 868 → 781                               | 685 → 634                       |
+| `/forgot-password` | Mobile  | 80 → 81                    | 884 → 805                               | 695 → 629                       |
+| `/`                | Desktop | 96 → 97                    | 176 → 145                               | 700 → 620                       |
+| `/how-it-works`    | Desktop | 94 → 97                    | 192 → 154                               | 757 → 691                       |
+| `/login`           | Desktop | 96 → 96                    | 165 → 166                               | 711 → 631                       |
+| `/register`        | Desktop | 97 → 97                    | 147 → 143                               | 700 → 635                       |
+| `/forgot-password` | Desktop | 96 → 98                    | 168 → 134                               | 711 → 630                       |
 
-- **Accessibility 100, Best Practices 100, SEO 100** on every public page, before and after. Lighthouse found no missing labels, no contrast failures, no missing alt text, a valid viewport and a valid `lang`. (Automated checks cover roughly a third of accessibility problems; keyboard use, focus order and screen-reader wording are exercised by the project's own browser tests; a manual keyboard and screen-reader pass is still recommended.)
-- **Desktop performance is good (92 to 98).** The page is readable in about a quarter of a second.
-- **Mobile performance is "needs improvement" (about 75 to 80)**, and the reason is a single number: _total blocking time_ of about one second on a throttled phone. The text appears quickly (first paint 0.8 s) but for about a second afterwards the main thread is busy running React and Next.js JavaScript, so taps would feel delayed. That is a cost of the framework plus the animated campus-map background, not of images or fonts.
-- **What the changes achieved:** a smaller page and a lower blocking time on three of the five mobile pages (by 100 to 400 ms). On the other two pages the difference is within the run-to-run noise of about ±3 points, so we do not claim an improvement there.
+**Reading the results honestly:**
 
-## Improvements made
+- **Page weight fell on every page, by 50 to 80 KB** (for example `/` 700 → 620 KB). This comes from the optimised map image.
+- **Mobile total blocking time fell by 80 to 140 ms on four of the five pages** (`/`, `/login`, `/register`, `/forgot-password`). On `/how-it-works` the change (19 ms) is within run-to-run noise.
+- **Scores:** mobile performance rose by 1 or 2 points and desktop by 0 to 3 points. Single runs of the same page varied by up to 5 points (for example 98, 93 and 96), so differences this small are within run-to-run noise and **no score improvement is claimed**.
+- Accessibility, Best Practices and SEO were already 100 before and stay 100.
 
-| #   | Change                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Files                                     | Evidence                                                                            |
-| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------------------- |
-| 1   | **Optimised the map image.** The decorative campus map (`public/nust-map.svg`) was 1.5 MB. Running it through SVGO (coordinate precision 1 decimal, redundant markup removed) cut it to 1.25 MB (gzip 325 KB → 284 KB). Rendered at 1260 px wide the average per-pixel difference is 0.7 out of 255, which is invisible.                                                                                                                                                                                                         | `public/nust-map.svg`                     | −40 KB transferred on every page                                                    |
-| 2   | **Deferred the map until the page is ready.** The map sits behind a blurred sheet, so it is decoration, but it was being fetched, decoded and animated at the same time as the page's own content. `MapStage` now mounts only after the browser has finished loading and is idle (or after 2 s at most), and the image is marked `decoding="async"` and `fetchPriority="low"`. Page text, forms and buttons no longer compete with it. All 37 browser tests (including the "window over a blurred map" layout tests) still pass. | `src/components/stage/MapStage.tsx`       | Mobile blocking time on `/`, `/login`, `/register`: −100 to −400 ms                 |
-| 3   | **Search and sharing metadata.** Added `robots.txt` (public pages indexable; `/api`, dashboard, matches, requests, trips, profile and admin excluded) and Open Graph / Twitter card tags with `metadataBase`, so link previews show a proper title and description.                                                                                                                                                                                                                                                              | `src/app/robots.ts`, `src/app/layout.tsx` | SEO stays at 100; previews and crawling are now explicit (no score change expected) |
+## 3. Improvements made
 
-Considered and rejected after measuring: converting the "How it works" screenshots to WebP. The PNGs total 342 KiB and the WebP versions came out **larger** (358 to 477 KiB), so the PNGs stay. The images already declare width and height and load lazily, so they cause no layout shift.
+| #   | Change                                                                                                                                                                                                                                                                                | Files                                     | Evidence                                                 |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| 1   | **Optimised the map image.** The decorative campus map (`public/nust-map.svg`) went from 1.5 MB to 1.25 MB through SVGO (coordinates to one decimal, redundant markup removed). The difference is invisible at the size it is shown.                                                  | `public/nust-map.svg`                     | 50 to 80 KB less transferred on every page (table above) |
+| 2   | **Deferred the map until the page is ready.** The map is decoration behind a blurred sheet, so `MapStage` mounts it only after the browser is idle (or after 2 s at most), with `decoding="async"` and `fetchPriority="low"`. Page text, forms and buttons no longer compete with it. | `src/components/stage/MapStage.tsx`       | Mobile blocking time 80 to 140 ms lower on four pages    |
+| 3   | **Search and sharing metadata.** `robots.txt` (public pages indexable; API, dashboard, trips, matches, requests, profile and admin excluded) and Open Graph / Twitter card tags.                                                                                                      | `src/app/robots.ts`, `src/app/layout.tsx` | SEO stays 100; no score change expected or claimed       |
 
-## Remaining opportunities
+Considered and rejected after measuring: converting the How-it-works screenshots to WebP (the files came out larger).
 
-- Cut main-thread work on mobile: split the 1 MB map and its three animated cars into a separate route-level chunk, or replace the SVG `animateMotion` cars with CSS transforms.
-- `unused-javascript` (about 27 KiB) and `legacy-javascript` (about 14 KiB) are reported on every page; a modern-only browserslist target would trim the second.
-- Re-run the audit on the Vercel production URL (edge caching and Brotli compression make real numbers somewhat better than a local server).
+## 4. In plain language
+
+- **Desktop is fast (96 to 97):** the page is readable in about a quarter of a second.
+- **Mobile is "needs improvement" (79 to 81)** for one reason: about 0.8 to 0.9 s of total blocking time on a throttled phone. Text appears quickly (first paint about 0.9 s on the live site) but the main thread is then busy running React and Next.js code and the animated map, so taps could feel slightly delayed.
+- **Accessibility 100** means Lighthouse found no missing labels, contrast failures or missing alt text. Automated checks cover only part of accessibility; keyboard use and form messages are also exercised by the browser tests.
+
+## 5. Remaining opportunities
+
+- Cut main-thread work on mobile: load the map and its animated cars as a separate chunk, or replace SVG `animateMotion` with CSS transforms.
+- Lighthouse reports some unused and legacy JavaScript on every page; a modern-only browser target would trim the second.
+
+## 6. How to repeat
+
+```bash
+npm i -g lighthouse
+lighthouse https://nust-carpooling-system-dbzr.vercel.app/ --view                     # mobile
+lighthouse https://nust-carpooling-system-dbzr.vercel.app/ --preset=desktop --view    # desktop
+```
+
+Run each of `/`, `/how-it-works`, `/login`, `/register` and `/forgot-password` three times and keep the median. In Chrome DevTools: F12 → Lighthouse → choose Mobile or Desktop → Analyze page load (Incognito, extensions off).

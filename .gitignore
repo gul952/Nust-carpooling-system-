@@ -48,3 +48,7 @@ next-env.d.ts
 
 /test-results/
 /playwright-report/
+
+# python bytecode
+__pycache__/
+*.pyc
