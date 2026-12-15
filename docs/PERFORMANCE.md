@@ -4,22 +4,22 @@ All figures were measured on **15 December 2026** with **Lighthouse 13.8.0** (co
 
 ## 1. Live site (final deployed version)
 
-Target: https://nust-carpooling-system-dbzr.vercel.app, production deployment of commit `ded93db` (pull request #4 merged).
+Target: https://nust-carpooling-system-dbzr.vercel.app, the production deployment after pull requests #7 to #9 (last rate limits, step sidebar, final UX pass), measured on the evening of 15 December. An earlier run the same afternoon on commit `ded93db` gave desktop 96 to 97 and mobile 79 to 81. The small drop is within run-to-run noise plus the extra sidebar and menu-count code; no improvement or regression is claimed from it.
 
 | Page               | Device  | Performance (3 runs) | Accessibility | Best Practices | SEO | Total blocking time (ms) | Largest Contentful Paint |
 | ------------------ | ------- | -------------------- | ------------- | -------------- | --- | ------------------------ | ------------------------ |
-| `/`                | Mobile  | 80 (76, 80, 81)      | 100           | 100            | 100 | 889                      | 0.93 s                   |
-| `/`                | Desktop | 97 (98, 97, 97)      | 100           | 100            | 100 | 139                      | 0.27 s                   |
-| `/how-it-works`    | Mobile  | 79 (79, 81, 78)      | 100           | 100            | 100 | 902                      | 1.07 s                   |
-| `/how-it-works`    | Desktop | 97 (97, 96, 97)      | 100           | 100            | 100 | 140                      | 0.40 s                   |
-| `/login`           | Mobile  | 80 (78, 81, 80)      | 100           | 100            | 100 | 872                      | 0.93 s                   |
-| `/login`           | Desktop | 97 (97, 97, 98)      | 100           | 100            | 100 | 142                      | 0.27 s                   |
-| `/register`        | Mobile  | 81 (81, 80, 83)      | 100           | 100            | 100 | 784                      | 0.93 s                   |
-| `/register`        | Desktop | 97 (97, 97, 97)      | 100           | 100            | 100 | 149                      | 0.27 s                   |
-| `/forgot-password` | Mobile  | 81 (81, 82, 81)      | 100           | 100            | 100 | 758                      | 0.92 s                   |
-| `/forgot-password` | Desktop | 96 (98, 93, 96)      | 100           | 100            | 100 | 160                      | 0.25 s                   |
+| `/`                | Mobile  | 79 (79, 76, 79)      | 100           | 100            | 100 | 959                      | 0.93 s                   |
+| `/`                | Desktop | 96 (97, 96, 91)      | 100           | 100            | 100 | 172                      | 0.25 s                   |
+| `/how-it-works`    | Mobile  | 78 (78, 75, 81)      | 100           | 100            | 100 | 997                      | 1.05 s                   |
+| `/how-it-works`    | Desktop | 95 (97, 95, 92)      | 100           | 100            | 100 | 183                      | 0.43 s                   |
+| `/login`           | Mobile  | 77 (77, 77, 74)      | 100           | 100            | 100 | 1081                     | 0.93 s                   |
+| `/login`           | Desktop | 92 (97, 92, 91)      | 100           | 100            | 100 | 231                      | 0.25 s                   |
+| `/register`        | Mobile  | 77 (78, 77, 76)      | 100           | 100            | 100 | 1115                     | 0.92 s                   |
+| `/register`        | Desktop | 96 (96, 97, 91)      | 100           | 100            | 100 | 170                      | 0.27 s                   |
+| `/forgot-password` | Mobile  | 79 (75, 79, 80)      | 100           | 100            | 100 | 904                      | 0.90 s                   |
+| `/forgot-password` | Desktop | 91 (91, 97, 91)      | 100           | 100            | 100 | 234                      | 0.26 s                   |
 
-**Summary:** desktop performance **96 to 97**, mobile performance **79 to 81**; Accessibility, Best Practices and SEO **100** on all five public pages on both devices. Cumulative Layout Shift is 0 everywhere.
+**Summary:** desktop performance **91 to 96**, mobile performance **77 to 79**; Accessibility, Best Practices and SEO **100** on all five public pages on both devices. Cumulative Layout Shift is 0 everywhere.
 
 ## 2. Before and after the improvements (same machine)
 
@@ -57,8 +57,8 @@ Considered and rejected after measuring: converting the How-it-works screenshots
 
 ## 4. In plain language
 
-- **Desktop is fast (96 to 97):** the page is readable in about a quarter of a second.
-- **Mobile is "needs improvement" (79 to 81)** for one reason: about 0.8 to 0.9 s of total blocking time on a throttled phone. Text appears quickly (first paint about 0.9 s on the live site) but the main thread is then busy running React and Next.js code and the animated map, so taps could feel slightly delayed.
+- **Desktop is fast (91 to 96):** the page is readable in about a quarter of a second.
+- **Mobile is "needs improvement" (77 to 79)** for one reason: about 0.9 to 1.1 s of total blocking time on a throttled phone. Text appears quickly (first paint about 0.9 s on the live site) but the main thread is then busy running React and Next.js code and the animated map, so taps could feel slightly delayed.
 - **Accessibility 100** means Lighthouse found no missing labels, contrast failures or missing alt text. Automated checks cover only part of accessibility; keyboard use and form messages are also exercised by the browser tests.
 
 ## 5. Remaining opportunities

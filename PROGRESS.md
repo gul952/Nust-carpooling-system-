@@ -255,6 +255,13 @@ Also done, in the same round: the ranking screen (first setup and profile), the 
 - "Save and activate trip" on whichever step finishes a draft, and a notice on My trips for finished drafts.
 - Tests: 760 unit and integration tests and 58 browser tests pass, 4 skipped as before (5 new in `e2e/ux-improvements.spec.ts`).
 
+## Final checks (15 December, evening)
+
+- Fresh unzip of `main`, following only the README: 13 migrations, seed, 15 test students; format, typecheck and lint clean; 764 unit and integration tests (50 files) and 68 browser tests pass, 4 skipped; build OK.
+- Fixed on the way: migrations and the seed now read `.env.local` (PR #11); every password box keeps its Show button after an error (PR #6).
+- Lighthouse on the live site (median of 3): desktop 91 to 96, mobile 77 to 79, and 100 for accessibility, best practices and SEO on all five public pages (`docs/PERFORMANCE.md`).
+- Vercel previews use the Neon `testing-matching` branch; production uses the main database (checked after the PR #6 deploy).
+
 ## What is left
 
 Everything in `docs/LAUNCH.md`, after the owner has checked the redesigned `redesign` branch on a Vercel preview and merged it.
