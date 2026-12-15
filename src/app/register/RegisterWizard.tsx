@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 import { Alert, Button, Choice, Field, Input, Select, Steps } from "@/components/ui";
+import { PasswordInput } from "@/components/PasswordInput";
 import { postJson } from "@/lib/api-client";
 import {
   compareEmailWithDetails,
@@ -38,7 +39,6 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
   const [degreeTouched, setDegreeTouched] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -323,22 +323,12 @@ export function RegisterWizard({ departments }: { departments: Dept[] }) {
         error={fieldErrors.password}
         hint="At least 10 characters, with a letter and a number."
       >
-        <div className="flex gap-2">
-          <Input
-            id="password"
-            type={showPassword ? "text" : "password"}
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button
-            type="button"
-            variant="secondary"
-            onClick={() => setShowPassword((s) => !s)}
-          >
-            {showPassword ? "Hide" : "Show"}
-          </Button>
-        </div>
+        <PasswordInput
+          id="password"
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
       </Field>
       {error && <Alert>{error}</Alert>}
       <div className="flex gap-2">

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Alert, Button, Field, Input } from "@/components/ui";
+import { PasswordInput } from "@/components/PasswordInput";
 import { postJson } from "@/lib/api-client";
 import { type FieldErrors, checkReset, formText } from "@/lib/forms/checks";
 import { useSubmitLock } from "@/lib/forms/submit-lock";
@@ -92,22 +93,20 @@ export function ResetForm({ initialEmail }: { initialEmail: string }) {
         />
       </Field>
       <Field label="New password" htmlFor="password" error={fields.password}>
-        <Input
+        <PasswordInput
           id="password"
           name="password"
           aria-invalid={fields.password ? true : undefined}
-          type="password"
           autoComplete="new-password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
       </Field>
       <Field label="Repeat the new password" htmlFor="confirm" error={fields.confirm}>
-        <Input
+        <PasswordInput
           id="confirm"
           name="confirm"
           aria-invalid={fields.confirm ? true : undefined}
-          type="password"
           autoComplete="new-password"
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
