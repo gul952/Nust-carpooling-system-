@@ -6,7 +6,7 @@ Matches stay **anonymous until both sides accept**; then names and university em
 so the two students can agree the details.
 
 - **Live site:** <https://nust-carpooling-system-dbzr.vercel.app>
-- **Repository:** `gul952/Nust-carpooling-system-` (branches: `main` = production, `redesign`, `ci-logs`)
+- **Repository:** `gul952/Nust-carpooling-system-` (branches: `main` = production, `resdesign`, `ci-logs`, plus one branch per pull request)
 - **Group:** CS344 Group `<GROUP NUMBER>`: Fatima Nisar, Gulwarina Muska Saleem, Zahra Abbas
 
 | Read next                                    | What it is                                                   |
