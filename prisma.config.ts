@@ -1,3 +1,4 @@
+import "./prisma/load-env";
 import { defineConfig } from "prisma/config";
 
 // Migrations and CLI use the DIRECT (non-pooled) connection. The running app

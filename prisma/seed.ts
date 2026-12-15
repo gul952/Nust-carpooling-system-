@@ -1,3 +1,4 @@
+import "./load-env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import { DEPARTMENTS, PLACES, RETIRED_PLACE_CODES } from "./seed-data";
